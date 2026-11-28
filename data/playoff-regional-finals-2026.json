@@ -9,9 +9,9 @@
       "muenster",
       "mason"
     ],
-    "awaySchoolSlug": null,
-    "homeSchoolSlug": null,
-    "homeAwayConfirmed": false,
+    "awaySchoolSlug": "mason",
+    "homeSchoolSlug": "muenster",
+    "homeAwayConfirmed": true,
     "date": "2026-12-04",
     "kickoff": "2026-12-04T19:00:00-06:00",
     "venue": "Art Briles Stadium",
@@ -20,7 +20,7 @@
     "neutralSite": true,
     "broadcastLinks": [],
     "ticketUrl": null,
-    "primarySource": "https://www.davecampbells.com/articles/2026/11/07/txhsfb-playoffs-game-times-and-locations",
+    "primarySource": "https://www.muensterisd.net/post-details/~board/12026-27-greatthingsatmisd/post/muenster-hornet-football-regional-semifinal-champions",
     "secondarySource": "https://bigcountrypreps.com/2026/11/28/game-story-punchers-punch-their-ticket-to-regional-final-with-win-over-de-leon/"
   },
   {

@@ -7,7 +7,7 @@ create temporary table regional_schedule (
   away_parent text not null, home_parent text not null
 ) on commit drop;
 insert into regional_schedule values
-  ('2026-regional-final-2a-d1-ii-1', 'muenster', 'mason', '2026-regional-semifinal-2a-d1-ii-1', '2026-regional-semifinal-2a-d1-ii-2'),
+  ('2026-regional-final-2a-d1-ii-1', 'mason', 'muenster', '2026-regional-semifinal-2a-d1-ii-2', '2026-regional-semifinal-2a-d1-ii-1'),
   ('2026-regional-final-2a-d2-ii-1', 'windthorst', 'santo', '2026-regional-semifinal-2a-d2-ii-1', '2026-regional-semifinal-2a-d2-ii-2'),
   ('2026-regional-final-3a-d1-i-1', 'peaster', 'wall', '2026-regional-semifinal-3a-d1-i-1', '2026-regional-semifinal-3a-d1-i-2'),
   ('2026-regional-final-3a-d2-i-1', 'canadian', 'jacksboro', '2026-regional-semifinal-3a-d2-i-1', '2026-regional-semifinal-3a-d2-i-2'),

@@ -55,6 +55,19 @@ test("regional finals connect both verified semifinal winners, their school sche
   }
 });
 
+test("Muenster is designated home against Mason without changing bracket order", () => {
+  const row = finals.find(entry => entry.gameId === "2026-regional-final-2a-d1-ii-1")!;
+  assert.deepEqual(row.bracketOrderSchoolSlugs, ["muenster", "mason"]);
+  const game = catalog.find(entry => entry.id === row.gameId)!;
+  assert.equal(game.homeSchoolSlug, "muenster");
+  assert.equal(game.awaySchoolSlug, "mason");
+  assert.equal(game.isNeutralSite, true);
+  assert.equal(game.designatedSidesConfirmed, true);
+  assert.equal(gameOpponentPrefix(game), "vs.");
+  assert.equal(gameSiteLabel(game, true), "Designated home · Neutral site");
+  assert.equal(gameSiteLabel(game, false), "Designated away · Neutral site");
+});
+
 test("first six score identities require both semifinal winners and register once", async () => {
   const sql = readFileSync("docs/release-sql/2026-regional-final-first-six-score-identities.sql", "utf8");
   const db = new PGlite();
