@@ -64,7 +64,7 @@ export default async function GamePage({ params, searchParams }: GamePageProps) 
   const [dynamicSnapshot, { data: followClaims, error: claimsError }] = await Promise.all([getDynamicGamesSnapshot(), readPublicClaims()]);
   const dynamicGames = dynamicSnapshot.games;
   const game = dynamicGames.find((candidate) => candidate.id === gameId); if (!game) notFound();
-  const regional = game.playoff?.round === "Regional Semifinal" ? game.playoff : undefined;
+  const regional = game.playoff?.round === "Regional Semifinal" || game.playoff?.round === "Regional Final" ? game.playoff : undefined;
   const regionIndex = ["I", "II", "III", "IV"].indexOf(regional?.region ?? "");
   const divisionId = normalizePlayoffDivision(regional?.division)?.replace("D", "-D");
   const bracketHref = divisionId && regionIndex >= 0 && game.awayTeam

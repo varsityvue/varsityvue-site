@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 
+import { gameOpponentPrefix } from "@/lib/game-site-presentation";
 import { getDynamicGameById } from "@/lib/dynamic-games";
 import { getSchoolBySlug } from "@/lib/schools";
 
@@ -45,6 +46,7 @@ export default async function GameOpenGraphImage({ params }: { params: Promise<{
   const homeSchool = getSchoolBySlug(game?.homeSchoolSlug ?? "");
    const awayColor = awaySchool?.colors.primary ?? "#8B1020";
   const homeColor = homeSchool?.colors.primary ?? "#8B1020";
+  const hasRadio = game?.mediaLinks?.some(link => link.type === "radio");
   const feature = game?.featured ? "GAME OF THE WEEK" : game?.status === "live" ? "LIVE GAME CENTER" : game?.status === "final" ? "FINAL" : "MATCHUP CENTER";
 
   return new ImageResponse(
@@ -71,7 +73,7 @@ export default async function GameOpenGraphImage({ params }: { params: Promise<{
             <div style={{ display:"flex", fontSize:away.length > 11 ? "78px" : "90px", lineHeight:.88, fontWeight:900, letterSpacing:"-4px", textTransform:"uppercase", textShadow:`0 0 34px ${awayColor}66` }}>{away}</div>
             <div style={{ display:"flex", width:"44px", marginLeft:"10px", marginBottom:"5px", flexDirection:"column", alignItems:"center", gap:"4px" }}>
               <div style={{ display:"flex", width:"24px", height:"2px", background:"rgba(255,255,255,.26)" }} />
-              <div style={{ display:"flex", fontSize:"18px", fontWeight:900, color:"rgba(255,255,255,.55)" }}>AT</div>
+              <div style={{ display:"flex", fontSize:"18px", fontWeight:900, color:"rgba(255,255,255,.55)" }}>{game ? gameOpponentPrefix(game).toUpperCase() : "AT"}</div>
               <div style={{ display:"flex", width:"24px", height:"2px", background:"rgba(255,255,255,.26)" }} />
             </div>
           </div>
@@ -92,7 +94,7 @@ export default async function GameOpenGraphImage({ params }: { params: Promise<{
             <div style={{ display:"flex", marginTop:"5px", fontSize:"25px", fontWeight:900 }}>{formatKickoff(game?.kickoff)}</div>
           </div>
           <div style={{ display:"flex", flex:1, alignItems:"center", justifyContent:"flex-end", gap:"11px", fontSize:"14px", fontWeight:900, letterSpacing:"2px", color:"rgba(255,255,255,.66)" }}>
-            <span>GAME CENTER</span><span style={{color:"#C8102E"}}>•</span><span>LISTEN LIVE</span><span style={{color:"#C8102E"}}>•</span><span>SCORES</span>
+            <span>GAME CENTER</span>{hasRadio && <span style={{color:"#C8102E"}}>•</span>}{hasRadio && <span>LISTEN LIVE</span>}<span style={{color:"#C8102E"}}>•</span><span>SCORES</span>
           </div>
         </div>
       </div>
