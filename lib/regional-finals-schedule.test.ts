@@ -38,8 +38,9 @@ test("regional finals connect both verified semifinal winners, their school sche
     assert.ok(game);
     assert.equal(game.week, 15);
     assert.equal(game.playoff?.round, "Regional Final");
-    assert.equal(game.kickoff, row.kickoff);
+    assert.equal(game.kickoff, row.kickoff ?? row.date);
     assert.equal(game.venue, [row.venue, row.city, row.state].join(", "));
+    assert.equal(game.venueAddress, row.venueAddress);
     assert.equal(game.designatedSidesConfirmed, row.homeAwayConfirmed);
     if (!row.homeAwayConfirmed && row.neutralSite) {
       assert.equal(gameOpponentPrefix(game), "vs.");

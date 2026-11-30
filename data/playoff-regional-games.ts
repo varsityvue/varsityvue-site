@@ -37,6 +37,7 @@ export const regionalPlayoffGames: Game[] = schedules.map(row => {
     // The catalog supports a civil date without an instant. Its formatters show Time TBD.
     kickoff: row.kickoff ?? row.date,
     venue: [row.venue, row.city, row.state].join(", "),
+    venueAddress: "venueAddress" in row ? row.venueAddress : undefined,
     mediaLinks: [
       ...row.broadcastLinks.map((link): MediaLink => ({
         type: "type" in link && link.type === "radio" ? "radio" : "stream",
