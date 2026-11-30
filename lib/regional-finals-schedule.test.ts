@@ -69,6 +69,37 @@ test("Muenster is designated home against Mason without changing bracket order",
   assert.equal(gameSiteLabel(game, false), "Designated away · Neutral site");
 });
 
+test("the regional final Game Centers expose verified, game-specific fan links", () => {
+  const santo = catalog.find(game => game.id === "2026-regional-final-2a-d2-ii-1")!;
+  assert.equal(santo.venue, "Ram Stadium, Mineral Wells, TX");
+  assert.deepEqual(santo.mediaLinks, [{
+    type: "stream",
+    label: "NFHS Network (Subscription)",
+    url: "https://www.nfhsnetwork.com/events/windthorst-windthorst-tx/gamd677ac6f38",
+  }]);
+
+  const canadian = catalog.find(game => game.id === "2026-regional-final-3a-d2-i-1")!;
+  assert.deepEqual(canadian.mediaLinks, [{
+    type: "tickets",
+    label: "Tickets",
+    url: "https://events.hometownticketing.com/boxoffice/vernonisd/L2VtYmVkL2V2ZW50LzQ3Mg==",
+  }]);
+
+  const maypearl = catalog.find(game => game.id === "2026-regional-final-3a-d2-ii-1")!;
+  assert.deepEqual(maypearl.mediaLinks, [{
+    type: "tickets",
+    label: "Tickets",
+    url: "https://events.hometownticketing.com/boxoffice/rcisd/L2VtYmVkL2V2ZW50LzExOTM%3D",
+  }]);
+
+  const muenster = catalog.find(game => game.id === "2026-regional-final-2a-d1-ii-1")!;
+  assert.deepEqual(muenster.mediaLinks, [{
+    type: "tickets",
+    label: "Tickets",
+    url: "https://events.hometownticketing.com/boxoffice/stephenvilleisd/L2VtYmVkL2V2ZW50LzEyMw%3D%3D",
+  }]);
+});
+
 async function seedRegionalSemifinals(db: PGlite) {
   await db.exec(`
     create schema private;

@@ -19,7 +19,7 @@
     "state": "TX",
     "neutralSite": true,
     "broadcastLinks": [],
-    "ticketUrl": null,
+    "ticketUrl": "https://events.hometownticketing.com/boxoffice/stephenvilleisd/L2VtYmVkL2V2ZW50LzEyMw%3D%3D",
     "primarySource": "https://www.muensterisd.net/post-details/~board/12026-27-greatthingsatmisd/post/muenster-hornet-football-regional-semifinal-champions",
     "secondarySource": "https://bigcountrypreps.com/2026/11/28/game-story-punchers-punch-their-ticket-to-regional-final-with-win-over-de-leon/"
   },
@@ -42,7 +42,12 @@
     "city": "Mineral Wells",
     "state": "TX",
     "neutralSite": true,
-    "broadcastLinks": [],
+    "broadcastLinks": [
+      {
+        "provider": "NFHS Network (Subscription)",
+        "url": "https://www.nfhsnetwork.com/events/windthorst-windthorst-tx/gamd677ac6f38"
+      }
+    ],
     "ticketUrl": null,
     "primarySource": "https://www.davecampbells.com/articles/2026/11/07/txhsfb-playoffs-game-times-and-locations",
     "secondarySource": "https://www.netsn.live/games?division=All&load=True&sportId=1&status=all&week=639319392000000000"
@@ -91,7 +96,7 @@
     "state": "TX",
     "neutralSite": true,
     "broadcastLinks": [],
-    "ticketUrl": null,
+    "ticketUrl": "https://events.hometownticketing.com/boxoffice/vernonisd/L2VtYmVkL2V2ZW50LzQ3Mg==",
     "primarySource": "https://www.davecampbells.com/articles/2026/11/07/txhsfb-playoffs-game-times-and-locations",
     "secondarySource": "https://www.netsn.live/games?division=All&load=True&sportId=1&status=all&week=639319392000000000"
   },
@@ -394,7 +399,7 @@
     "state": "TX",
     "neutralSite": true,
     "broadcastLinks": [],
-    "ticketUrl": null,
+    "ticketUrl": "https://events.hometownticketing.com/boxoffice/rcisd/L2VtYmVkL2V2ZW50LzExOTM%3D",
     "primarySource": "https://www.maypearlisd.org/calendar",
     "secondarySource": "https://www.presspass.news/2026/11/29/uil-region-i-and-ii-texas-high-school-football-state-quarterfinal-playoff-pairings/"
   },
