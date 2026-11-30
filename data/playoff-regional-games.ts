@@ -1,8 +1,14 @@
 import type { Game, MediaLink } from "@/types/platform";
 import { playoffSchoolIdentities } from "./playoff-school-slugs";
-import schedule from "./playoff-regional-semifinals-2026.json";
+import finals from "./playoff-regional-finals-2026.json";
+import semifinals from "./playoff-regional-semifinals-2026.json";
 
-export const regionalSemifinalGames: Game[] = schedule.map(row => {
+const schedules = [
+  ...semifinals.map(row => ({ ...row, round: "Regional Semifinal" as const })),
+  ...finals.map(row => ({ ...row, round: "Regional Final" as const })),
+];
+
+export const regionalPlayoffGames: Game[] = schedules.map(row => {
   const [conference, flight] = row.division.split("-");
   const division = conference + (flight === "D1" ? " Division I" : " Division II");
   const field = playoffSchoolIdentities.filter(school =>
@@ -19,9 +25,9 @@ export const regionalSemifinalGames: Game[] = schedule.map(row => {
   return {
     id: row.gameId,
     season: row.season,
-    week: 14,
+    week: row.round === "Regional Final" ? 15 : 14,
     gameType: "playoff",
-    playoff: { round: "Regional Semifinal", division, region: row.region },
+    playoff: { round: row.round, division, region: row.region },
     homeTeam: name(homeSchoolSlug),
     awayTeam: name(awaySchoolSlug),
     homeSchoolSlug,
@@ -31,6 +37,7 @@ export const regionalSemifinalGames: Game[] = schedule.map(row => {
     // The catalog supports a civil date without an instant. Its formatters show Time TBD.
     kickoff: row.kickoff ?? row.date,
     venue: [row.venue, row.city, row.state].join(", "),
+    venueAddress: "venueAddress" in row ? row.venueAddress : undefined,
     mediaLinks: [
       ...row.broadcastLinks.map((link): MediaLink => ({
         type: "type" in link && link.type === "radio" ? "radio" : "stream",

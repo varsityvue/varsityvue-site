@@ -9,9 +9,13 @@ const playoffs = getPlayoffSchedule(games, beforeKickoff);
 const stephenville = playoffs.find(({ game }) => game.homeSchoolSlug === "stephenville")!.game;
 
 test("postseason catalog has unique games with nullable neutrality shared by the school schedule", () => {
-  assert.equal(playoffs.length, 336);
+  const rounds = playoffs.map(({ game }) => game.playoff?.round);
+  assert.equal(rounds.filter(round => round === "Bi-District").length, 192);
+  assert.equal(rounds.filter(round => round === "Area").length, 96);
+  assert.equal(rounds.filter(round => round === "Regional Semifinal").length, 48);
+  assert.equal(rounds.filter(round => round === "Regional Final").length, 24);
   assert.equal(new Set(playoffs.map(({ game }) => [game.homeSchoolSlug, game.awaySchoolSlug].sort().join("|"))).size, playoffs.length);
-  assert.ok(playoffs.every(({ game }) => (game.isNeutralSite === true || game.isNeutralSite === null) && !game.districtGame && ["Bi-District", "Area", "Regional Semifinal"].includes(game.playoff?.round ?? "")));
+  assert.ok(playoffs.every(({ game }) => (game.isNeutralSite === true || game.isNeutralSite === null) && !game.districtGame && ["Bi-District", "Area", "Regional Semifinal", "Regional Final"].includes(game.playoff?.round ?? "")));
   assert.equal(stephenville.venue, "Wildcat Stadium, Temple");
   assert.ok(getGamesForSchool("stephenville", beforeKickoff).some(({ id }) => id === stephenville.id));
   assert.equal(playoffs[0].game.kickoff?.slice(0, 10), "2026-11-12");

@@ -1,0 +1,192 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import { PGlite } from "@electric-sql/pglite";
+import finals from "../data/playoff-regional-finals-2026.json";
+import semifinals from "../data/playoff-regional-semifinals-2026.json";
+import { getGames, getGamesForSchool } from "./games";
+import { buildBracketLayout } from "./playoff-bracket-layout";
+import { gameOpponentPrefix, gameSiteLabel } from "./game-site-presentation";
+
+const asOf = new Date("2026-11-28T12:00:00-06:00");
+const catalog = getGames(asOf);
+const semifinalId = (division: string, region: string, slot: number) =>
+  `2026-regional-semifinal-${division.toLowerCase()}-${region.toLowerCase()}-${slot}`;
+
+test("regional finals connect both verified semifinal winners, their school schedules and the correct bracket region", () => {
+  const winners = new Map<string, string>();
+  for (const row of semifinals) {
+    row.bracketOrderSchoolSlugs.forEach((slug, index) => {
+      winners.set(`2026-area-${row.division.toLowerCase()}-${row.region.toLowerCase()}-${row.regionSlot * 2 - 1 + index}`, slug);
+    });
+  }
+  for (const row of finals) {
+    row.bracketOrderSchoolSlugs.forEach((slug, index) => winners.set(semifinalId(row.division, row.region, index + 1), slug));
+  }
+  const withResults = catalog.map(game => {
+    const winner = winners.get(game.id);
+    if (!winner) return game;
+    assert.ok(game.homeSchoolSlug === winner || game.awaySchoolSlug === winner, game.id);
+    return { ...game, status: "final" as const, publicScoreVerified: true,
+      homeScore: Number(game.homeSchoolSlug === winner), awayScore: Number(game.awaySchoolSlug === winner) };
+  });
+  for (const row of finals) {
+    const regionIndex = ["I", "II", "III", "IV"].indexOf(row.region);
+    const node = buildBracketLayout(row.division, withResults).nodes.find(n => n.region === regionIndex && n.round === 3);
+    const game = node?.game;
+    assert.equal(game?.id, row.gameId);
+    assert.ok(game);
+    assert.equal(game.week, 15);
+    assert.equal(game.playoff?.round, "Regional Final");
+    assert.equal(game.kickoff, row.kickoff ?? row.date);
+    assert.equal(game.venue, [row.venue, row.city, row.state].join(", "));
+    assert.equal(game.venueAddress, row.venueAddress);
+    assert.equal(game.designatedSidesConfirmed, row.homeAwayConfirmed);
+    if (!row.homeAwayConfirmed && row.neutralSite) {
+      assert.equal(gameOpponentPrefix(game), "vs.");
+      assert.equal(gameSiteLabel(game, true), "Neutral site");
+      assert.equal(gameSiteLabel(game, false), "Neutral site");
+    }
+    for (const slug of row.bracketOrderSchoolSlugs) {
+      assert.equal(getGamesForSchool(slug, asOf).filter(g => g.id === row.gameId).length, 1);
+    }
+    const pendingId = semifinalId(row.division, row.region, 1);
+    const pending = withResults.map(g => g.id === pendingId ? { ...g, publicScoreVerified: false } : g);
+    assert.equal(buildBracketLayout(row.division, pending).nodes.find(n => n.id === node!.id)?.game, undefined);
+  }
+});
+
+test("Muenster is designated home against Mason without changing bracket order", () => {
+  const row = finals.find(entry => entry.gameId === "2026-regional-final-2a-d1-ii-1")!;
+  assert.deepEqual(row.bracketOrderSchoolSlugs, ["muenster", "mason"]);
+  const game = catalog.find(entry => entry.id === row.gameId)!;
+  assert.equal(game.homeSchoolSlug, "muenster");
+  assert.equal(game.awaySchoolSlug, "mason");
+  assert.equal(game.isNeutralSite, true);
+  assert.equal(game.designatedSidesConfirmed, true);
+  assert.equal(gameOpponentPrefix(game), "vs.");
+  assert.equal(gameSiteLabel(game, true), "Designated home · Neutral site");
+  assert.equal(gameSiteLabel(game, false), "Designated away · Neutral site");
+});
+
+async function seedRegionalSemifinals(db: PGlite) {
+  await db.exec(`
+    create schema private;
+    create table private.canonical_game_identity(game_id text primary key, away_school_slug text, home_school_slug text);
+    create table public.game_state(game_id text primary key, away_school_slug text, home_school_slug text,
+      status text, verified boolean, result_type text, away_score int, home_score int);
+    create table public.score_submissions(game_id text);
+    create table public.internal_score_submissions(game_id text);`);
+  for (const row of finals) {
+    for (const [idx, winner] of row.bracketOrderSchoolSlugs.entries()) {
+      const parent = catalog.find(g => g.id === semifinalId(row.division, row.region, idx + 1))!;
+      const identity = [parent.id, parent.awaySchoolSlug!, parent.homeSchoolSlug!];
+      await db.query("insert into private.canonical_game_identity values ($1,$2,$3)", identity);
+      await db.query("insert into public.game_state values ($1,$2,$3,'final',true,'played',$4,$5)",
+        [...identity, Number(parent.awaySchoolSlug === winner), Number(parent.homeSchoolSlug === winner)]);
+    }
+  }
+}
+
+test("first six score identities require both semifinal winners and register once", async () => {
+  const sql = readFileSync("docs/release-sql/2026-regional-final-first-six-score-identities.sql", "utf8");
+  const db = new PGlite();
+  try {
+    await seedRegionalSemifinals(db);
+    const parentId = "2026-regional-semifinal-3a-d1-i-1";
+    await db.query("update public.game_state set verified=false where game_id=$1", [parentId]);
+    await assert.rejects(db.exec(sql), /Semifinal winners/);
+    await db.exec("rollback");
+    await db.query("update public.game_state set verified=true where game_id=$1", [parentId]);
+    await db.exec(sql);
+    await db.exec(sql);
+    const result = await db.query<{ game_id: string; away_school_slug: string; home_school_slug: string }>(
+      "select * from private.canonical_game_identity where game_id like '2026-regional-final-%' order by game_id");
+    assert.equal(result.rows.length, 6);
+    for (const row of result.rows) {
+      const game = catalog.find(g => g.id === row.game_id)!;
+      assert.equal(row.away_school_slug, game.awaySchoolSlug);
+      assert.equal(row.home_school_slug, game.homeSchoolSlug);
+    }
+    await db.query("update private.canonical_game_identity set away_school_slug='other' where game_id=$1", [result.rows[0].game_id]);
+    await assert.rejects(db.exec(sql), /identity conflicts/);
+    await db.exec("rollback");
+  } finally {
+    await db.close();
+  }
+});
+
+test("the other 18 score slots reject conflicts and preserve prior registrations and scoring activity", async () => {
+  const firstSix = readFileSync("docs/release-sql/2026-regional-final-first-six-score-identities.sql", "utf8");
+  const remaining = readFileSync("docs/release-sql/2026-regional-final-remaining-eighteen-score-identities.sql", "utf8");
+  const db = new PGlite();
+  const identities = async () => (await db.query<{ game_id: string; away_school_slug: string; home_school_slug: string }>(
+    "select * from private.canonical_game_identity where game_id like '2026-regional-final-%' order by game_id"
+  )).rows;
+  const rejectRegistration = async (message: RegExp) => {
+    const before = await identities();
+    await assert.rejects(db.exec(remaining), message);
+    await db.exec("rollback");
+    assert.deepEqual(await identities(), before);
+  };
+
+  try {
+    await seedRegionalSemifinals(db);
+    await db.exec(firstSix);
+    const original = await identities();
+    assert.equal(original.length, 6);
+    const target = "2026-regional-final-4a-d2-ii-1";
+    const parent = "2026-regional-semifinal-4a-d2-ii-2";
+
+    await db.query("update public.game_state set verified=false where game_id=$1", [parent]);
+    await rejectRegistration(/Semifinal winners/);
+    await db.query("update public.game_state set verified=true, away_score=home_score, home_score=away_score where game_id=$1", [parent]);
+    await rejectRegistration(/Semifinal winners/);
+    await db.query("update public.game_state set away_score=home_score, home_score=away_score where game_id=$1", [parent]);
+
+    await db.query("insert into private.canonical_game_identity values ($1,'gilmer','carthage')", [target]);
+    await rejectRegistration(/identity conflicts/);
+    await db.query("delete from private.canonical_game_identity where game_id=$1", [target]);
+    const alternate = "2026-regional-final-duplicate";
+    await db.query("insert into private.canonical_game_identity values ($1,'other','gilmer')", [alternate]);
+    await rejectRegistration(/identity conflicts/);
+    await db.query("delete from private.canonical_game_identity where game_id=$1", [alternate]);
+
+    for (const table of ["game_state", "score_submissions", "internal_score_submissions"]) {
+      await db.query(`insert into public.${table} (game_id) values ($1)`, [target]);
+      await rejectRegistration(/activity predates registration/);
+      await db.query(`delete from public.${table} where game_id=$1`, [target]);
+    }
+
+    // Simulate a previously registered game with live scores and both submission types.
+    await db.query("insert into private.canonical_game_identity values ($1,'carthage','gilmer')", [target]);
+    await db.query("insert into public.game_state values ($1,'gilmer','carthage','live',true,'played',7,14)", [target]);
+    await rejectRegistration(/score state has conflicting sides/);
+    await db.query("update public.game_state set away_school_slug='carthage', home_school_slug='gilmer' where game_id=$1", [target]);
+    await db.query("insert into public.score_submissions values ($1)", [target]);
+    await db.query("insert into public.internal_score_submissions values ($1)", [target]);
+    const scoringActivity = async () => ({
+      states: (await db.query("select * from public.game_state order by game_id")).rows,
+      publicSubmissions: (await db.query("select * from public.score_submissions order by game_id")).rows,
+      internalSubmissions: (await db.query("select * from public.internal_score_submissions order by game_id")).rows,
+    });
+    const activity = await scoringActivity();
+    await db.exec(remaining);
+    const registered = await identities();
+    assert.equal(registered.length, 24);
+    for (const identity of original) {
+      assert.deepEqual(registered.find(r => r.game_id === identity.game_id), identity);
+    }
+    for (const row of finals) {
+      const game = catalog.find(g => g.id === row.gameId)!;
+      assert.deepEqual(registered.find(r => r.game_id === row.gameId), {
+        game_id: game.id, away_school_slug: game.awaySchoolSlug, home_school_slug: game.homeSchoolSlug,
+      });
+    }
+    await db.exec(remaining);
+    assert.deepEqual(await identities(), registered);
+    assert.deepEqual(await scoringActivity(), activity);
+  } finally {
+    await db.close();
+  }
+});
