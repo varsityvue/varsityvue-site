@@ -93,11 +93,47 @@ test("the regional final Game Centers expose verified, game-specific fan links",
   }]);
 
   const muenster = catalog.find(game => game.id === "2026-regional-final-2a-d1-ii-1")!;
-  assert.deepEqual(muenster.mediaLinks, [{
+  assert.ok(muenster.mediaLinks?.some(link => link.type === "tickets" && link.url === "https://events.hometownticketing.com/boxoffice/stephenvilleisd/L2VtYmVkL2V2ZW50LzEyMw%3D%3D"));
+  assert.equal(muenster.mediaLinks?.length, 2);
+  /* preserved ticket expectation */
+  assert.deepEqual(muenster.mediaLinks?.filter(link => link.type === "tickets"), [{
     type: "tickets",
     label: "Tickets",
     url: "https://events.hometownticketing.com/boxoffice/stephenvilleisd/L2VtYmVkL2V2ZW50LzEyMw%3D%3D",
   }]);
+});
+
+test("six additional regional finals expose subscription streams", () => {
+  const expected = [
+  [
+    "2026-regional-final-2a-d1-ii-1",
+    "https://www.nfhsnetwork.com/events/uil/gam248814af0b"
+  ],
+  [
+    "2026-regional-final-4a-d1-iii-1",
+    "https://www.nfhsnetwork.com/events/uil/gam9d7658fb81"
+  ],
+  [
+    "2026-regional-final-4a-d2-i-1",
+    "https://www.nfhsnetwork.com/events/uil/gama5fae4a5c7"
+  ],
+  [
+    "2026-regional-final-2a-d2-iii-1",
+    "https://www.nfhsnetwork.com/events/uil/gam58529cb6e4"
+  ],
+  [
+    "2026-regional-final-2a-d1-i-1",
+    "https://get.nfhsnetwork.com/events/uil/gameac89b6e38"
+  ],
+  [
+    "2026-regional-final-2a-d2-iv-1",
+    "https://www.nfhsnetwork.com/events/uil/gam634f0a155f"
+  ]
+];
+  for (const [id, url] of expected) {
+    const game = catalog.find(entry => entry.id === id)!;
+    assert.deepEqual(game.mediaLinks?.filter(link => link.type === "stream"), [{ type: "stream", label: "NFHS Network (Subscription)", url }]);
+  }
 });
 
 async function seedRegionalSemifinals(db: PGlite) {
