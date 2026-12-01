@@ -70,7 +70,7 @@ test("only approved full surfaces mount attribution; excluded compact surfaces s
   assert.doesNotMatch(scoreboard, /permanentRedirect/);
   assert.doesNotMatch(readFileSync("proxy.ts", "utf8"), /scoresDestination|pathname === "\/scoreboard"/);
   const center = readFileSync("app/games/[gameId]/page.tsx", "utf8");
-  assert.equal((center.match(/<ScoreAttribution game={game} detail/g) ?? []).length, 2);
+  assert.equal((center.match(/<ScoreAttribution game={game} detail/g) ?? []).length, 1, "One shared Game Center byline serves all screen widths");
   const pulse = readFileSync("components/SchoolSeasonPulse.tsx", "utf8");
   assert.equal((pulse.match(/<ScoreAttribution game={featuredGame}/g) ?? []).length, 1);
   for (const path of ["app/page.tsx", "components/ScoreStrip.tsx", "components/YourTeams.tsx"]) {
