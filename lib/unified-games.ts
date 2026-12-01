@@ -126,13 +126,14 @@ export function parseWeeklyParams(
   const live = byTime.find(
     (g) => getGamePresentation(g, now).authoritativeLive,
   );
-  const finals = [...byTime]
-    .reverse()
-    .find((g) =>
+  const verifiedFinals = byTime.filter((g) =>
       ["verified_final", "verified_exceptional"].includes(
         getGamePresentation(g, now).kind,
       ),
     );
+  const finals = verifiedFinals.findLast(g => Number.isFinite(Date.parse(g.kickoff ?? "")))
+    ?? verifiedFinals.reduce<WeeklyGame | undefined>((latest, game) =>
+      !latest || (game.week ?? -1) > (latest.week ?? -1) ? game : latest, undefined);
   const upcoming = byTime.find(
     (g) => getGamePresentation(g, now).kind === "scheduled",
   );

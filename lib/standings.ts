@@ -14,6 +14,7 @@ export type Standing = {
   pointsFor: number;
   pointsAgainst: number;
   overallRecordKnown: boolean;
+  hasVerifiedSeasonBaseline?: boolean;
 };
 
 type RecordOverride = Pick<Standing, "overallWins" | "overallLosses" | "districtWins" | "districtLosses">;

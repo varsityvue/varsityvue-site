@@ -308,3 +308,13 @@ test("canonical legacy base filters retain exact conjunctions; malformed status 
   assert.equal(malformed.current, true); assert.equal(malformed.verified, true);
   assert.equal(parseWeeklyParams({ view: "completed" }, games, now).verified, false);
 });
+
+test("scoreboard prefers a dated final over undated and malformed kickoffs", () => {
+  const finals = [
+    game("dated", 14, { status: "final", kickoff: "2026-11-27T19:00:00-06:00" }),
+    game("undated", 12, { status: "final", kickoff: undefined }),
+    game("invalid", 10, { status: "final", kickoff: "TBD" }),
+  ];
+  assert.equal(parseWeeklyParams({ intent: "scores" }, finals, now).week, "14");
+  assert.equal(parseWeeklyParams({ intent: "scores" }, finals.slice(1), now).week, "12");
+});

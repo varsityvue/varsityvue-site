@@ -25,7 +25,7 @@ export function currentScheduleWeek(games: readonly DiscoveryGame[], now = new D
   const today = Date.UTC(value("year"), value("month") - 1, value("day"));
   const monday = (date: number) => date - ((new Date(date).getUTCDay() + 6) % 7) * 86400000;
   return games.find(g => {
-    if (!g.kickoff || !realGame(g)) return false;
+    if (!g.kickoff || !realGame(g) || !Number.isFinite(Date.parse(g.kickoff))) return false;
     const day = g.kickoff.includes("T") ? new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(g.kickoff)) : g.kickoff;
     return monday(Date.parse(day + "T12:00:00Z") - 43200000) === monday(today);
   })?.week;
