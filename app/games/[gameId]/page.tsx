@@ -103,7 +103,7 @@ export default async function GamePage({ params, searchParams }: GamePageProps) 
     if (game.gameType === "playoff") {
       side = game.designatedSidesConfirmed === true ? (isHome ? "Home" : "Away") : "";
     }
-    if (!side || side === "Matchup") return record ? `Record ${record}` : undefined;
+    if (!side || side === "Matchup") return record;
     return [side, record].filter(Boolean).join(" · ");
   };
   const venueCard = <InfoCard label="Venue" value={hasVenue ? `${venueName} →` : venueName}
