@@ -223,7 +223,7 @@ function TeamBlock({ label, team, school, districtName, score }: {
         {mascot && <p className="text-sm font-semibold text-white/85">{mascot}</p>}
         {school && <p className="mt-1 hidden text-xs text-white/75 lg:block">{[formatClassification(school.classification), districtName].filter(Boolean).join(" · ")}</p>}
       </div>
-      {score !== undefined && <p className="shrink-0 rounded-md bg-[#111]/90 px-2 py-1 text-3xl font-black leading-none tabular-nums text-white sm:text-5xl"><span className="sr-only">{team} score </span>{score}</p>}
+      {score !== undefined && <p className="shrink-0 rounded-md bg-[#111]/90 px-2 py-1 text-3xl font-black leading-none tabular-nums text-white sm:text-5xl"><span className="sr-only">{team} score </span><span data-team-score>{score}</span></p>}
     </div>
   );
   return school ? <Link href={`/schools/${school.slug}`} className="group block min-w-0 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2">{content}</Link> : content;
