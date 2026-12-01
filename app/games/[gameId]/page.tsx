@@ -213,7 +213,7 @@ function TeamBlock({ label, team, school, districtName, score }: {
   const content = (
     <div style={{ "--team-color": primary, "--team-trim": trim } as CSSProperties}
       className="relative isolate flex h-full min-w-0 items-center gap-3 overflow-hidden rounded-xl border border-white/15 border-l-4 border-l-[var(--team-color)] bg-[linear-gradient(105deg,var(--team-color),color-mix(in_srgb,var(--team-color)_32%,#141414)_5rem,#191919)] py-3 pl-3 pr-6 sm:gap-4 sm:py-5">
-      <span aria-hidden="true" className="pointer-events-none absolute right-2 top-1/2 h-12 w-[10px] -translate-y-1/2 border-l-4 border-r-4 border-l-[var(--team-color)] border-r-[var(--team-trim)]" />
+      <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 -right-5 -z-10 w-8 -skew-x-[16deg] border-l-[3px] border-[var(--team-trim)] bg-[var(--team-color)] shadow-[-4px_0_0_var(--team-color),-6px_0_0_var(--team-trim)]" />
       <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/20 bg-[#121212]/90 p-1.5 text-sm font-black sm:size-16">
         {logo && school ? <Image src={logo} width={64} height={64} alt="" style={getSchoolLogoImageStyle(school.slug)} className="h-full w-full object-contain" /> : initials}
       </span>
