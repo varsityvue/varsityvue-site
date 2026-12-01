@@ -4,7 +4,7 @@ import recordData from "../data/playoff-records-through-area-2026.json";
 import schedule from "../data/playoff-regional-semifinals-2026.json";
 import { getGames } from "./games";
 import { completePostseasonStanding } from "./playoff-record-presentation";
-import { formatOverallRecord } from "./school-record-presentation";
+import { formatOverallRecord, schoolHubRecord } from "./school-record-presentation";
 import { getStandingForSchoolFromGames } from "./standings";
 
 const games = getGames(new Date("2026-11-25T12:00:00-06:00"));
@@ -52,4 +52,12 @@ test("later finals extend the baseline once and only after verification", () => 
 
 test("records without a baseline keep the existing incomplete-record guard", () => {
   assert.equal(record("nocona"), "—");
+});
+
+test("school hubs distinguish tracked games from a sourced season total", () => {
+  const row = { overallRecordKnown: true, overallWins: 0, overallLosses: 2 };
+  assert.deepEqual(schoolHubRecord(row), { label: "Tracked games", value: "0-2" });
+  assert.equal(schoolHubRecord(undefined).value, "—");
+  const mason = completePostseasonStanding(getStandingForSchoolFromGames("mason", games), games, "mason");
+  assert.deepEqual(schoolHubRecord(mason), { label: "Season record", value: "12-0" });
 });

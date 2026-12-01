@@ -33,7 +33,7 @@ export function completePostseasonStanding(standing: Standing | undefined, games
       if (results.has(true)) wins++;
       else losses++;
     }
-    return { ...standing, overallWins: wins, overallLosses: losses, overallRecordKnown: true };
+    return { ...standing, overallWins: wins, overallLosses: losses, overallRecordKnown: true, hasVerifiedSeasonBaseline: true };
   }
   if (!postseason.length) return standing;
   const verifiedFinals = postseason.filter(g => verifiedWinner(g)).length;
