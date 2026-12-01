@@ -1465,7 +1465,7 @@ try {
       console.log("SCHOOL TEXT 200",slug,width,await sharePage.evaluate(() => [...document.querySelectorAll("body *")].filter(e => {const b=e.getBoundingClientRect();return b.right > innerWidth+1 && b.width && getComputedStyle(e).position !== "absolute";}).slice(0,8).map(e=>({tag:e.tagName,class:e.className,text:e.textContent.slice(0,60)}))));
     }
     await sharePage.goto(origin+"/schools");
-    await sharePage.getByRole('heading', {name:'Find your team',exact:true}).waitFor();
+    await sharePage.getByRole('heading', {level:1,name:'Teams',exact:true}).waitFor();
     await sharePage.getByRole('searchbox').fill('Cisco');
     const cisco = sharePage.locator('[data-team-slug="cisco"]');
     await cisco.getByRole('button', {name:'Follow Cisco',exact:true}).waitFor();

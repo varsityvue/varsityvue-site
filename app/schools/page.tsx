@@ -113,18 +113,8 @@ export default async function SchoolsPage() {
   }));
   return (
     <main className="min-h-screen bg-[#101111] text-white">
-      <div className="border-b border-black/15 bg-[var(--vv-accent-soft)] text-[#1e1b19]">
-        <header className="mx-auto max-w-7xl px-4 py-6 sm:px-8 sm:py-10">
-          <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[var(--vv-primary)]">
-            <span aria-hidden="true" className="h-0.5 w-6 bg-current" />
-            Texas high school football
-          </div>
-          <h1 className="text-[clamp(2.4rem,6vw,4.5rem)] font-black leading-none tracking-[-0.055em]">
-            Find your team
-          </h1>
-        </header>
-      </div>
       <div className="mx-auto max-w-7xl px-4 pb-12 pt-4 sm:px-8 sm:pt-6">
+        <h1 className="mb-3 text-2xl font-black tracking-tight sm:mb-4 sm:text-3xl">Teams</h1>
         <SchoolDirectory
           schools={directorySchools}
           additionalTeams={additionalTeams}
