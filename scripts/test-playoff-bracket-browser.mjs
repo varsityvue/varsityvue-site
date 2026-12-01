@@ -25,6 +25,11 @@ const clockImport = `--import=data:text/javascript,${encodeURIComponent(fixtureC
 const app=spawn(process.execPath,['node_modules/next/dist/bin/next','start','--hostname','127.0.0.1','--port','3107'],{env:{...process.env,NODE_OPTIONS:[process.env.NODE_OPTIONS,clockImport].filter(Boolean).join(' '),NEXT_TELEMETRY_DISABLED:'1',NEXT_PUBLIC_SUPABASE_URL:'http://127.0.0.1:54329',NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'isolated-public'},stdio:['ignore','pipe','pipe']});
 let serverLog='';for(const stream of [app.stdout,app.stderr])stream.on('data',data=>{serverLog+=data.toString();});
 let browser,activePage;const results=[];const origin='http://127.0.0.1:3107';
+function schoolLogoOnPage(page, slug) {
+ const path = `/logos/schools/${slug}.png`;
+ const optimized = `url=${encodeURIComponent(path)}&`;
+ return page.locator(`img:is([src="${path}"], [src*="${optimized}"]):visible`).first();
+}
 const canvasLabel='Bracket canvas. Use zoom and fit buttons or drag to navigate.';
 const selection='2A-D1|1|De Leon';
 const scale=async canvas=>canvas.locator(':scope > div').evaluate(el=>new DOMMatrix(getComputedStyle(el).transform).a);
@@ -161,11 +166,11 @@ try{
   await search.fill('Panhandle');await page.getByRole('button',{name:/Panhandle · 2A Division I/}).first().click();
   await myTeam.click();
   await page.locator('#team-path a[href="/games/2026-bi-district-2a-d1-i-1"]').click();await page.getByRole('heading',{name:'Floydada vs. Panhandle',exact:true}).waitFor();
-  await page.locator('img[src="/logos/schools/panhandle.png"]:visible').first().evaluate(img=>img.decode());
+  await schoolLogoOnPage(page,'panhandle').evaluate(img=>img.decode());
   await page.screenshot({path:`${output}/${name}-game-center-logos.png`});
   assert.ok((await page.locator('main').innerText()).includes('62'));assert.ok((await page.locator('main').innerText()).includes('FINAL · VERIFIED'));
   await page.getByRole('link',{name:'View Panhandle Hub →',exact:true}).click();await page.getByRole('heading',{name:'Panhandle',exact:true}).waitFor();
-  await page.locator('img[src="/logos/schools/panhandle.png"]:visible').first().evaluate(img=>img.decode());
+  await schoolLogoOnPage(page,'panhandle').evaluate(img=>img.decode());
   await page.screenshot({path:`${output}/${name}-hub-logo.png`});
   const record = page.getByText('2026 Record', { exact: true }).locator('..').locator('p').first();
   assert.equal(await record.innerText(), '8-4', 'Panhandle hub shows its verified record through Area');
@@ -318,7 +323,7 @@ try{
  const logoContext=await browser.newContext({viewport:{width:1280,height:900}});
  const logoPage=await logoContext.newPage();activePage=logoPage;
  const checkLogo=async(slug)=>{
-  const img=logoPage.locator(`img[src="/logos/schools/${slug}.png"]:visible`).first();
+  const img=schoolLogoOnPage(logoPage,slug);
   await img.waitFor();await img.scrollIntoViewIfNeeded();
   await img.evaluate(el=>el.decode());assert.ok(await img.evaluate(el=>el.naturalWidth>0),slug);
  };
