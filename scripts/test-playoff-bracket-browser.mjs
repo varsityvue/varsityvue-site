@@ -172,7 +172,7 @@ try{
   await page.getByRole('link',{name:'View Panhandle Hub →',exact:true}).click();await page.getByRole('heading',{name:'Panhandle',exact:true}).waitFor();
   await schoolLogoOnPage(page,'panhandle').evaluate(img=>img.decode());
   await page.screenshot({path:`${output}/${name}-hub-logo.png`});
-  const record = page.getByText('2026 Record', { exact: true }).locator('..').locator('p').first();
+  const record = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Panhandle', exact: true }) }).getByText('Season record', { exact: true }).locator('..').locator('p').first();
   assert.equal(await record.innerText(), '8-4', 'Panhandle hub shows its verified record through Area');
   await page.locator('a[href="/schools/panhandle/schedule"]').first().click();await page.locator('a[href="/games/2026-bi-district-2a-d1-i-1"]').first().waitFor();
   const scheduleRecord = page.getByText('Record', { exact: true }).locator('..').locator('p').last();

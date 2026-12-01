@@ -765,7 +765,7 @@ try {
     writeFileSync(clockFile, "2026-11-19T18:00:00Z");
     await catalogPage.goto(origin + '/schools/panhandle', { waitUntil: 'domcontentloaded' });
     await catalogPage.getByRole('heading', { name: 'Panhandle', exact: true }).waitFor();
-    const recordTile = catalogPage.getByText('2026 Record', { exact: true }).locator('..');
+    const recordTile = (school, label) => catalogPage.getByRole('heading', { name: school, exact: true }).locator('xpath=ancestor::section[1]').getByText(label, { exact: true }).locator('..');
     const overview = catalogPage.getByText('Season Overview', { exact: true }).locator('..');
     if (width === 1280) {
       const heading = catalogPage.getByRole('heading', { name: 'Panhandle', exact: true });
@@ -784,11 +784,11 @@ try {
     await catalogPage.locator('a[href="/games/2026-regional-semifinal-2a-d1-i-1"]:visible').first().waitFor();
     assert.match(await catalogPage.locator('main').innerText(), /Ballinger/);
     assert.match(await catalogPage.locator('main').innerText(), /Lowrey Field, Lubbock/);
-    assert.equal(await recordTile.locator('p').first().innerText(), '8-4', 'Panhandle hub shows its verified record through Area');
-    assert.equal(await overview.locator('p').last().innerText(), '8-4', 'Panhandle season overview matches its record tile');
+    assert.equal(await recordTile('Panhandle', 'Season record').locator('p').first().innerText(), '8-4', 'Panhandle hub shows its verified record through Area');
+    assert.equal(await overview.locator('p').nth(1).innerText(), '8-4', 'Panhandle season overview matches its record tile');
     await catalogPage.goto(origin + '/schools/nocona', { waitUntil: 'domcontentloaded' });
-    assert.equal(await recordTile.locator('p').first().innerText(), '—', 'Nocona has no verified overall record');
-    assert.equal(await overview.locator('p').last().innerText(), '—', 'Nocona season overview withholds its incomplete record');
+    assert.equal(await recordTile('Nocona', 'Tracked games').locator('p').first().innerText(), '0-1', 'Nocona labels its tracked result');
+    assert.equal(await overview.locator('p').nth(1).innerText(), '0-1', 'Nocona overview matches its tracked result');
     writeFileSync(clockFile, "");
     await catalogPage.goto(origin + '/districts/2a-d1-district-1', { waitUntil: 'domcontentloaded' });
     await catalogPage.getByText('This hub currently lists playoff schools added to VarsityVue. District membership and 2026 results may be incomplete.', { exact: true }).waitFor();
