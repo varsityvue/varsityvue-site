@@ -141,9 +141,10 @@ try{
   await leonLogo.evaluate(img=>img.decode());
   assert.ok((await leonLogo.evaluate(img=>getComputedStyle(img).filter)).includes('drop-shadow'),'dark owner artwork retains its contrast filter on Playoff Central rows');
   await page.goto(origin+'/games/2026-area-2a-d1-ii-4');
-  for(const [label,team] of [['Designated home','De Leon'],['Designated away','Axtell']]){
-   const designations=page.getByText(label,{exact:true});assert.ok(await designations.count()>0);
-   for(const designation of await designations.all()) assert.ok((await designation.evaluate(el=>el.closest('a')?.textContent??'')).includes(team),label+' belongs to '+team);
+  const scoreboard=page.getByRole('group',{name:'Matchup scoreboard'});
+  for(const [side,slug] of [['Home','de-leon'],['Away','axtell']]){
+   const team=scoreboard.locator(`a[href="/schools/${slug}"]`);
+   await team.getByText(new RegExp('^'+side+'(?: · [0-9]+-[0-9]+)?$')).waitFor();
   }
   const deLeonCenter=await page.locator('main').innerText();assert.ok(deLeonCenter.includes('November 19, 2026')&&deLeonCenter.includes('7:00 PM')&&deLeonCenter.includes('Cervetto Stadium, Dublin'));
   await page.screenshot({path:`${output}/${name}-de-leon-designated-home.png`});
