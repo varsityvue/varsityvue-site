@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { getScoreboardTeamIdentity } from "@/data/scoreboard-team-identities";
 import { createPublicReadClient, readPublicClaims } from "@/lib/supabase/server";
 
 import { getSchools } from "@/lib/schools";
-import { getTrackedDirectorySchools } from "@/lib/school-directory";
-import { getGames } from "@/lib/games";
-import PageHero from "@/components/PageHero";
-import SchoolDirectory, { type DirectorySchool } from "../../components/SchoolDirectory";
+import { getDirectoryGames, getTrackedDirectorySchools } from "@/lib/school-directory";
+import { getDynamicGames } from "@/lib/dynamic-games";
+import SchoolDirectory, {
+  type DirectorySchool,
+  type ScoreboardTeam,
+} from "../../components/SchoolDirectory";
 
 const title = "Texas High School Football Team Directory";
 const description =
@@ -41,21 +43,57 @@ export const metadata: Metadata = {
 };
 
 export default async function SchoolsPage() {
-  const supabase = await createPublicReadClient();
-  const { data: claims, error: claimsError } = await readPublicClaims();
+  const [games, { data: claims, error: claimsError }] = await Promise.all([
+    getDynamicGames(),
+    readPublicClaims(),
+  ]);
   const userId = claims?.claims?.sub;
-  const liveSchools = getTrackedDirectorySchools(getSchools(), getGames());
+  const liveSchools = getTrackedDirectorySchools(getSchools(), games);
+  const directoryGames = getDirectoryGames(games);
   const followedSchoolSlugs: string[] = [];
   let followLoadFailed = Boolean(claimsError);
   if (userId) {
-    const { data: follows, error } = await supabase.from("school_follows").select("school_slug").eq("user_id", userId).in("school_slug", liveSchools.map((school) => school.slug)).retry(false);
+    const supabase = await createPublicReadClient();
+    const { data: follows, error } = await supabase
+      .from("school_follows")
+      .select("school_slug")
+      .eq("user_id", userId)
+      .in(
+        "school_slug",
+        liveSchools.map((school) => school.slug),
+      )
+      .retry(false);
     followLoadFailed = Boolean(error);
     if (!error) followedSchoolSlugs.push(...(follows ?? []).map((row) => row.school_slug));
   }
   const knownSlugs = new Set(liveSchools.map((school) => school.slug));
-  const additionalTeams = Array.from(new Map(getGames().flatMap((game) => [
-    [game.awaySchoolSlug, game.awayTeam], [game.homeSchoolSlug, game.homeTeam],
-  ] as Array<[string | undefined, string | undefined]>).filter(([slug, name]) => slug && name && !knownSlugs.has(slug) && !["bye", "opponent", "special-event"].includes(slug)).map(([slug, name]) => [slug!, { slug: slug!, name: name! }])).values()).sort((a, b) => a.name.localeCompare(b.name));
+  const teamsBySlug = new Map<string, ScoreboardTeam>();
+  for (const game of games) {
+    const sides = [
+      [game.awaySchoolSlug, game.awayTeam],
+      [game.homeSchoolSlug, game.homeTeam],
+    ] as const;
+    for (const [slug, name] of sides) {
+      if (
+        !slug ||
+        !name ||
+        knownSlugs.has(slug) ||
+        teamsBySlug.has(slug) ||
+        ["bye", "opponent", "special-event"].includes(slug)
+      )
+        continue;
+      const identity = getScoreboardTeamIdentity(name);
+      teamsBySlug.set(slug, {
+        slug,
+        name,
+        mascot: identity?.mascot,
+        abbreviation: identity?.abbreviation,
+        colors: identity ? { primary: identity.primary, secondary: identity.secondary } : undefined,
+        game: directoryGames.get(slug),
+      });
+    }
+  }
+  const additionalTeams = [...teamsBySlug.values()].sort((a, b) => a.name.localeCompare(b.name));
   const directorySchools: DirectorySchool[] = liveSchools.map((school) => ({
     slug: school.slug,
     name: school.name,
@@ -65,8 +103,7 @@ export default async function SchoolsPage() {
     badgeLabel: school.badgeLabel,
     districtId: school.districtId,
     stadium: school.stadium,
-    stateTitles: school.stateTitles,
-    lastPlayoffAppearance: school.lastPlayoffAppearance,
+    game: directoryGames.get(school.slug),
     classification: school.classification,
     colors: {
       primary: school.colors.primary,
@@ -74,58 +111,28 @@ export default async function SchoolsPage() {
     },
     featured: school.status === "pilot",
   }));
-  const districts = new Set(liveSchools.map((school) => school.districtId));
-  const classifications = new Set(
-    liveSchools.map(
-      (school) =>
-        `${school.classification.conference}${school.classification.division
-          ? ` ${school.classification.division}`
-          : ""
-        }`
-    )
-  );
-
   return (
-    <main className="min-h-screen bg-[var(--vv-bg)] text-white">
-      <PageHero
-        eyebrow="VarsityVue Team Directory"
-        title="Find your team"
-        description="Find tracked Texas high school football teams, scores, and featured team hubs."
-        aside={
-          <Link
-            href="/school-request"
-            className="inline-flex rounded-xl border border-[color:var(--vv-accent)] bg-[var(--vv-primary)] px-4 py-2.5 text-center text-[11px] font-black uppercase tracking-[0.14em] text-[var(--vv-accent-soft)] transition hover:bg-[var(--vv-primary-hover)] hover:text-white sm:px-6 sm:py-4 sm:text-sm sm:tracking-[0.16em]"
-          >
-            Don&apos;t See Your Team?
-          </Link>
-        }
-        footer={
-          <section className="grid grid-cols-2 gap-2 sm:gap-4 lg:grid-cols-4">
-            <DirectoryStat label="Tracked Teams" value={(liveSchools.length + additionalTeams.length).toString()} />
-            <DirectoryStat label="Districts" value={districts.size.toString()} />
-            <DirectoryStat label="Classifications" value={classifications.size.toString()} />
-            <DirectoryStat label="Season" value="2026" />
-          </section>
-        }
-      />
-
-      <section className="px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
-        <div className="mx-auto max-w-[1440px]">
-          <SchoolDirectory schools={directorySchools} additionalTeams={additionalTeams} isAuthenticated={Boolean(userId)} followedSchoolSlugs={followedSchoolSlugs} followLoadFailed={followLoadFailed} />
-        </div>
-      </section>
+    <main className="min-h-screen bg-[#101111] text-white">
+      <div className="border-b border-black/15 bg-[var(--vv-accent-soft)] text-[#1e1b19]">
+        <header className="mx-auto max-w-7xl px-4 py-6 sm:px-8 sm:py-10">
+          <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[var(--vv-primary)]">
+            <span aria-hidden="true" className="h-0.5 w-6 bg-current" />
+            Texas high school football
+          </div>
+          <h1 className="text-[clamp(2.4rem,6vw,4.5rem)] font-black leading-none tracking-[-0.055em]">
+            Find your team
+          </h1>
+        </header>
+      </div>
+      <div className="mx-auto max-w-7xl px-4 pb-12 pt-4 sm:px-8 sm:pt-6">
+        <SchoolDirectory
+          schools={directorySchools}
+          additionalTeams={additionalTeams}
+          isAuthenticated={Boolean(userId)}
+          followedSchoolSlugs={followedSchoolSlugs}
+          followLoadFailed={followLoadFailed}
+        />
+      </div>
     </main>
-  );
-}
-
-function DirectoryStat({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-[1.1rem] border border-white/10 bg-white/[0.045] p-3 shadow-xl sm:rounded-[1.5rem] sm:p-5">
-      <p className="text-[9px] font-black uppercase tracking-[0.16em] text-white/40 sm:text-xs sm:tracking-[0.22em]">
-        {label}
-      </p>
-
-      <p className="mt-1.5 text-2xl font-black text-white sm:mt-3 sm:text-4xl">{value}</p>
-    </div>
   );
 }
