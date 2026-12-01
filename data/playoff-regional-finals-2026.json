@@ -18,7 +18,12 @@
     "city": "Stephenville",
     "state": "TX",
     "neutralSite": true,
-    "broadcastLinks": [],
+    "broadcastLinks": [
+      {
+        "provider": "NFHS Network (Subscription)",
+        "url": "https://www.nfhsnetwork.com/events/uil/gam248814af0b"
+      }
+    ],
     "ticketUrl": "https://events.hometownticketing.com/boxoffice/stephenvilleisd/L2VtYmVkL2V2ZW50LzEyMw%3D%3D",
     "primarySource": "https://www.muensterisd.net/post-details/~board/12026-27-greatthingsatmisd/post/muenster-hornet-football-regional-semifinal-champions",
     "secondarySource": "https://bigcountrypreps.com/2026/11/28/game-story-punchers-punch-their-ticket-to-regional-final-with-win-over-de-leon/"
@@ -119,7 +124,12 @@
     "city": "Austin",
     "state": "TX",
     "neutralSite": true,
-    "broadcastLinks": [],
+    "broadcastLinks": [
+      {
+        "provider": "NFHS Network (Subscription)",
+        "url": "https://www.nfhsnetwork.com/events/uil/gam9d7658fb81"
+      }
+    ],
     "ticketUrl": null,
     "primarySource": "https://www.davecampbells.com/articles/2026/11/07/txhsfb-playoffs-game-times-and-locations",
     "secondarySource": "https://www.houstonchronicle.com/sports/high-school/football/article/uil-texas-high-school-football-playoffs-schedule-22553866.php"
@@ -143,7 +153,12 @@
     "city": "Abilene",
     "state": "TX",
     "neutralSite": true,
-    "broadcastLinks": [],
+    "broadcastLinks": [
+      {
+        "provider": "NFHS Network (Subscription)",
+        "url": "https://www.nfhsnetwork.com/events/uil/gama5fae4a5c7"
+      }
+    ],
     "ticketUrl": null,
     "primarySource": "https://www.davecampbells.com/articles/2026/11/07/txhsfb-playoffs-game-times-and-locations",
     "secondarySource": "https://www.netsn.live/games?division=All&load=True&sportId=1&status=all&week=639319392000000000"
@@ -167,7 +182,12 @@
     "city": "Amarillo",
     "state": "TX",
     "neutralSite": true,
-    "broadcastLinks": [],
+    "broadcastLinks": [
+      {
+        "provider": "NFHS Network (Subscription)",
+        "url": "https://get.nfhsnetwork.com/events/uil/gameac89b6e38"
+      }
+    ],
     "ticketUrl": null,
     "primarySource": "https://www.maxpreps.com/tx/football/game/panhandle-vs-spearman/12-4-2026/?c=4dab2fd9-a6e7-4fcd-ad8b-d9f794a96584",
     "secondarySource": "https://www.davecampbells.com/articles/2026/11/07/txhsfb-playoffs-game-times-and-locations"
@@ -273,7 +293,12 @@
     "city": "Sherman",
     "state": "TX",
     "neutralSite": true,
-    "broadcastLinks": [],
+    "broadcastLinks": [
+      {
+        "provider": "NFHS Network (Subscription)",
+        "url": "https://www.nfhsnetwork.com/events/uil/gam58529cb6e4"
+      }
+    ],
     "ticketUrl": null,
     "primarySource": "https://www.lindsayisd.org/apps/events/event.jsp?d=2026-12-03&eREC_ID=6372758&id=0",
     "secondarySource": "https://www.davecampbells.com/articles/2026/11/07/txhsfb-playoffs-game-times-and-locations"
@@ -297,7 +322,12 @@
     "city": "Victoria",
     "state": "TX",
     "neutralSite": true,
-    "broadcastLinks": [],
+    "broadcastLinks": [
+      {
+        "provider": "NFHS Network (Subscription)",
+        "url": "https://www.nfhsnetwork.com/events/uil/gam634f0a155f"
+      }
+    ],
     "ticketUrl": null,
     "primarySource": "https://254txinsider.com/news/regional-finals-dec-4-stephenville-robinson-lorena-bremond-mount-calm/",
     "secondarySource": "https://txhsfb.net/?p=30405"
