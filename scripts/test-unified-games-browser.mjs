@@ -855,13 +855,13 @@ try {
     await center.setViewportSize({ width: 390, height: 900 });
     await center.goto(origin + '/games/' + original.game_id);
     assert.equal(await center.getByRole('link', { name: 'Read Game Preview →', exact: true }).count(), 0);
-    const score = () => center.locator('a[href="/schools/hawley"] p.text-3xl');
+    const score = () => center.locator('a[href="/schools/hawley"] [data-team-score]');
     await center.getByRole('button', { name: 'Refresh scores', exact: true }).waitFor();
     await center.waitForFunction(() => document.body.innerText.includes('Scores checked'));
     assert.equal(await score().innerText(), '0');
     rows[0] = { ...original, home_score: 7 };
     await center.clock.runFor(30000);
-    await center.waitForFunction(() => document.querySelector('a[href="/schools/hawley"] p.text-3xl')?.textContent === '7');
+    await center.waitForFunction(() => document.querySelector('a[href="/schools/hawley"] [data-team-score]')?.textContent === '7');
     assert.match(await center.locator('main').innerText(), /Updated by @friday_fan/);
     mode = 'failure';
     await center.getByRole('button', { name: 'Refresh scores', exact: true }).click();
@@ -871,7 +871,7 @@ try {
     mode = 'normal';
     rows[0] = { ...original, home_score: 14 };
     await center.getByRole('button', { name: 'Retry scores', exact: true }).click();
-    await center.waitForFunction(() => document.querySelector('a[href="/schools/hawley"] p.text-3xl')?.textContent === '14');
+    await center.waitForFunction(() => document.querySelector('a[href="/schools/hawley"] [data-team-score]')?.textContent === '14');
     await centerContext.setOffline(true);
     await center.getByRole('status').filter({ hasText: 'Offline' }).waitFor();
     const paused = checks;
@@ -882,7 +882,7 @@ try {
     await center.getByRole('button', { name: 'Refresh scores', exact: true }).waitFor();
     rows[0] = { ...original, status: 'final', home_score: 21, result_type: 'played' };
     await center.clock.runFor(30000);
-    await center.waitForFunction(() => document.querySelector('a[href="/schools/hawley"] p.text-3xl')?.textContent === '21');
+    await center.waitForFunction(() => document.querySelector('a[href="/schools/hawley"] [data-team-score]')?.textContent === '21');
     const completed = checks;
     await center.clock.runFor(60000);
     assert.equal(checks, completed, 'FINAL must stop automatic snapshot requests');

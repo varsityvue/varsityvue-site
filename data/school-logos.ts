@@ -8,6 +8,8 @@ export type SchoolLogo = {
 };
 
 export const schoolLogoBySlug: Record<string, SchoolLogo> = {
+  // Stafford MSD brand guide, Spartan Only / RGB - DIGITAL ONLY / SMSD-Spartan-RGB-CW.png
+  "stafford": { path: "/logos/schools/stafford.png" },
   "bay-city": { path: "/logos/schools/bay-city.png" },
   // Owner-supplied 2A_D2 collection.
   "bartlett": { path: "/logos/schools/bartlett.png" },
