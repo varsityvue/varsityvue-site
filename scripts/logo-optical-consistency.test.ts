@@ -43,7 +43,7 @@ test("visible artwork fits real frame sizes with safe margins and preserved aspe
   for(const [slug,logo]of Object.entries(schoolLogoBySlug)) {
     if(!logo.optical)continue;
     const b=readFileSync(`public${logo.path}`),meta=await sharp(b).metadata(),a=await analyzeVisibleArtwork(b);
-    for(const [w,h,padding,directory]of [[logo.optical.directoryWidth??56,56,6,true],[logo.optical.directoryWidth??64,64,6,true],[40,40,6,false],[80,80,8,false],[144,144,8,false],[208,208,8,false]] as const) {
+    for(const [w,h,padding,directory]of [[logo.optical.directoryWidth??56,56,6,true],[logo.optical.directoryWidth??64,64,6,true],[logo.optical.directoryWidth??72,72,6,true],[40,40,6,false],[80,80,8,false],[144,144,8,false],[208,208,8,false]] as const) {
       const scale=(directory ? logo.optical.directoryScale ?? logo.optical.scale : logo.optical.scale)??1;
       const cw=w-2*padding-2,ch=h-2*padding-2;
       const fit=Math.min(cw/meta.width!,ch/meta.height!)*scale;
