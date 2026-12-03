@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { School } from "@/types/platform";
 import ProgramLogo from "./ProgramLogo";
 
-export default function SchoolSearchClient({ schools }: { schools: School[] }) {
+export default function SchoolSearchClient({ schools, compact = false }: { schools: School[]; compact?: boolean }) {
   const router = useRouter();
   const [query, setQuery] = useState("");
 
@@ -51,7 +52,7 @@ export default function SchoolSearchClient({ schools }: { schools: School[] }) {
 
   return (
     <aside className="rounded-[1.35rem] border border-white/10 bg-white/[0.045] p-3.5 shadow-2xl sm:rounded-[2rem] sm:p-6">
-      <div className="flex items-start justify-between gap-4">
+      <div className={compact ? "sr-only" : "flex items-start justify-between gap-4"}>
         <div>
           <p className="text-[9px] font-black uppercase tracking-[0.22em] text-white/45 sm:text-xs sm:tracking-[0.3em]">
             Find Your Program
@@ -66,10 +67,11 @@ export default function SchoolSearchClient({ schools }: { schools: School[] }) {
         </div>
       </div>
 
-      <div className="mt-4 sm:mt-6">
+      <div className={compact ? "" : "mt-4 sm:mt-6"}>
         <label htmlFor="home-school-search" className="sr-only">
           Search live VarsityVue school hubs
         </label>
+        <div className="relative"><Search aria-hidden="true" size={18} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-white/50" />
         <input
           id="home-school-search"
           type="search"
@@ -78,8 +80,8 @@ export default function SchoolSearchClient({ schools }: { schools: School[] }) {
           onKeyDown={handleKeyDown}
           placeholder="School, mascot, district, or stadium..."
           autoComplete="off"
-          className="w-full rounded-xl border border-white/10 bg-black/55 px-3.5 py-2.5 text-sm font-bold text-white outline-none transition placeholder:text-white/35 focus:border-white/35 focus:bg-black/75 focus-visible:ring-2 focus-visible:ring-white/70 sm:px-4 sm:py-3"
-        />
+          className="w-full rounded-xl border border-white/10 bg-black/55 pl-10 pr-3.5 py-2.5 text-sm font-bold text-white outline-none transition placeholder:text-white/35 focus:border-white/35 focus:bg-black/75 focus-visible:ring-2 focus-visible:ring-white/70 sm:pl-10 sm:pr-4 sm:py-3"
+        /></div>
 
         <div className="mt-2.5 flex items-center justify-between gap-4 text-[10px] font-bold text-white/40 sm:mt-3 sm:text-xs">
           <span aria-live="polite">
@@ -93,7 +95,7 @@ export default function SchoolSearchClient({ schools }: { schools: School[] }) {
         </div>
       </div>
 
-      <div className="mt-3.5 max-h-[420px] overflow-y-auto pr-1 sm:mt-5">
+      <div className={compact && !hasQuery ? "hidden" : "mt-3.5 max-h-[420px] overflow-y-auto pr-1 sm:mt-5"}>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
           {filteredSchools.length > 0 ? (
             filteredSchools.map((school, index) => (
@@ -103,7 +105,7 @@ export default function SchoolSearchClient({ schools }: { schools: School[] }) {
                 className={`group min-w-0 rounded-xl border border-white/10 bg-black/35 p-2.5 text-center transition-all duration-300 hover:-translate-y-1 hover:border-white/25 hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 sm:rounded-2xl sm:p-4 ${!hasQuery && index >= 6 ? "hidden sm:block" : ""}`}
               >
                 <div className="flex justify-center">
-                  <ProgramLogo school={school} size="xs" />
+                  <ProgramLogo school={school} size="xs" className={compact ? "!h-12 !w-12 !rounded-lg !p-1 !shadow-none" : ""} />
                 </div>
                 <p className="mt-2 truncate text-[10px] font-black uppercase leading-tight tracking-[-0.01em] text-white sm:mt-3">
                   {school.name}
