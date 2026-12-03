@@ -30,7 +30,7 @@ select set_config('request.jwt.claim.sub',(select id::text from attribution_acto
 set local role authenticated;
 select public.submit_trusted_score_update('__attribution_live__',0,7,'live','1st','08:00',null,null,null,true);
 reset role;
-select pg_temp.assert_attribution('__attribution_live__','publisher','publisher_a');
+select pg_temp.assert_attribution('__attribution_live__','reporter','publisher_a');
 create temp table attribution_stale as select updated_at,score_revision from public.game_state where game_id='__attribution_live__';
 grant select on attribution_stale to authenticated;
 -- B has no username: repeated publication changes publisher, not the reporter.
@@ -39,7 +39,7 @@ set local role authenticated;
 select public.submit_trusted_score_update('__attribution_live__',0,14,'live','2nd','04:00',null,
  (select updated_at from attribution_stale),(select score_revision from attribution_stale),false);
 reset role;
-select pg_temp.assert_attribution('__attribution_live__','publisher');
+select pg_temp.assert_attribution('__attribution_live__','reporter');
 -- Rejected stale A must not replace B's winning state/byline.
 select set_config('request.jwt.claim.sub',(select id::text from attribution_actors where label='A'),true);
 set local role authenticated;
@@ -51,14 +51,14 @@ do $$ begin
  exception when sqlstate 'PT409' then null; end;
 end $$;
 reset role;
-select pg_temp.assert_attribution('__attribution_live__','publisher');
+select pg_temp.assert_attribution('__attribution_live__','reporter');
 do $$ begin if (select away_score from public.public_score_states() where game_id='__attribution_live__')<>14
  then raise exception 'Stale score changed'; end if; end $$;
 -- A reviewer's current handle is resolved on each read.
 update public.profiles set username='publisher_b' where id=(select id from attribution_actors where label='B');
-select pg_temp.assert_attribution('__attribution_live__','publisher','publisher_b');
+select pg_temp.assert_attribution('__attribution_live__','reporter','publisher_b');
 update public.profiles set username='renamed_publisher_b' where id=(select id from attribution_actors where label='B');
-select pg_temp.assert_attribution('__attribution_live__','publisher','renamed_publisher_b');
+select pg_temp.assert_attribution('__attribution_live__','reporter','renamed_publisher_b');
 update public.member_account_status set status='suspended',suspended_at=now()
 where user_id=(select id from attribution_actors where label='B');
 select pg_temp.assert_attribution('__attribution_live__','none');
@@ -104,7 +104,8 @@ end $$;
 update public.score_submissions set status='rejected',reviewed_by=auth.uid() where game_id='__attribution_rejected__';
 update public.score_submissions set status='approved',reviewed_by=auth.uid(),expected_state_absent=true where game_id='__attribution_approved__';
 reset role;
-select pg_temp.assert_attribution('__attribution_approved__','publisher','publisher_a');
+update public.profiles set username='reporting_fan' where id=(select id from attribution_actors where label='member');
+select pg_temp.assert_attribution('__attribution_approved__','reporter','reporting_fan');
 do $$ begin if exists(select 1 from public.public_score_states() where game_id='__attribution_rejected__')
  then raise exception 'Rejected reporter became public'; end if; end $$;
 -- Even own-actor direct edits lose byline if they no longer match publication.
@@ -127,8 +128,10 @@ select public.submit_trusted_score_update('__attribution_final__',21,28,'final',
 select * from public.admin_originate_canonical_game_outcome('__attribution_outcome__',0,'no_contest',null,
  'Official fixture source','Private outcome reason','attr-away','attr-home');
 reset role;
-select pg_temp.assert_attribution('__attribution_live__','publisher','publisher_a');
-select pg_temp.assert_attribution('__attribution_final__','verified');
+select pg_temp.assert_attribution('__attribution_live__','reporter','publisher_a');
+select pg_temp.assert_attribution('__attribution_final__','reporter','publisher_a');
+insert into private.score_reporting_owner select id from attribution_actors where label='A';
+select pg_temp.assert_attribution('__attribution_final__','owner-report');
 select pg_temp.assert_attribution('__attribution_outcome__','outcome');
 set local role authenticated;
 select * from public.admin_originate_canonical_game_outcome('__attribution_forfeit__',0,'forfeit','attr-home',

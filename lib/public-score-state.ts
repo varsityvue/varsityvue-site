@@ -1,7 +1,7 @@
 import type { Game } from "@/types/platform";
 
 export type ScoreAttribution = {
-  type: "publisher" | "correction" | "outcome" | "verified" | "owner-confirmed";
+  type: "reporter" | "owner-report" | "publisher" | "correction" | "outcome" | "verified" | "owner-confirmed";
   username?: string;
 };
 
@@ -41,6 +41,10 @@ export function projectPublicScoreState(row: PublicScoreState): PublicScoreState
 export function getScoreAttribution(state: Pick<PublicScoreState, "verified" | "status" | "home_score" | "away_score" | "attribution_type" | "attribution_username">): ScoreAttribution | undefined {
   if (!state.verified) return undefined;
   switch (state.attribution_type) {
+    case "reporter":
+    case "owner-report":
+      if ((state.status !== "live" && state.status !== "final") || typeof state.home_score !== "number" || typeof state.away_score !== "number") return undefined;
+      return state.attribution_type === "owner-report" ? { type: "owner-report" } : { type: "reporter", username: safeScoreUsername(state.attribution_username) };
     case "publisher":
       return state.status === "live" && typeof state.home_score === "number" && typeof state.away_score === "number"
         ? { type: "publisher", username: safeScoreUsername(state.attribution_username) } : undefined;
@@ -53,7 +57,14 @@ export function getScoreAttribution(state: Pick<PublicScoreState, "verified" | "
 
 export function scoreAttributionText(game: Pick<Game, "status" | "scoreAttribution">, detail = false): string | undefined {
   const attribution = game.scoreAttribution;
-  if (!attribution || (game.status !== "live" && !(detail && game.status === "final"))) return undefined;
+  if (!attribution || (game.status !== "live" && game.status !== "final")) return undefined;
+  if (game.status === "final" && !detail && attribution.type !== "reporter" && attribution.type !== "owner-report") return undefined;
+  if (attribution.type === "owner-report") return "Score reported by VarsityVue";
+  if (attribution.type === "reporter") {
+    const username = safeScoreUsername(attribution.username);
+    if (username) return `Score reported by @${username}`;
+    return game.status === "live" ? "Score reported by a contributor" : detail ? "Verified by VarsityVue" : undefined;
+  }
   if (attribution.type === "publisher") {
     if (game.status !== "live") return undefined;
     const username = safeScoreUsername(attribution.username);
