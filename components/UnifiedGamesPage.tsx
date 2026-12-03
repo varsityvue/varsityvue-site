@@ -4,6 +4,8 @@ import { parseWeeklyParams } from "@/lib/unified-games";
 import { createPublicReadClient, readPublicClaims } from "@/lib/supabase/server";
 import { getCurrentUserFollowedSchoolSlugs } from "@/lib/followed-schools";
 import { getScorekeeperCtaState } from "@/lib/scorekeeper-cta-server";
+import Link from "next/link";
+import { featuredRegionalFinals } from "@/lib/featured-regional-finals";
 import WeeklyGamesExplorer from "@/components/WeeklyGamesExplorer";
 import ScorekeeperCta from "@/components/ScorekeeperCta";
 import HomeMembershipCta from "@/components/HomeMembershipCta";
@@ -49,6 +51,13 @@ export default async function UnifiedGamesPage({
   return (
     <main className="weekly-page">
       <div className="weekly-container">
+        {route === "/scoreboard" && Object.keys(raw).length === 0 && now >= new Date("2026-12-01T00:00:00-06:00") && now < new Date("2026-12-06T00:00:00-06:00") && <nav aria-label="Featured regional finals" className="mb-3 rounded-xl border border-white/15 p-3">
+          <h2 className="font-bold">Featured regional finals</h2>
+          <div className="flex flex-wrap gap-x-4">{featuredRegionalFinals.map(id => {
+            const game = games.find(item => item.id === id);
+            return game && <Link key={id} href={`/games/${id}`} className="inline-flex min-h-11 items-center text-sm underline">{game.awayTeam} vs. {game.homeTeam}</Link>;
+          })}</div>
+        </nav>}
         <WeeklyGamesExplorer
           games={games}
           route={route}
