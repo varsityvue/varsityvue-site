@@ -236,7 +236,7 @@ function TeamBlock({
         className={`group/team block min-h-24 min-w-0 rounded-xl px-1 py-1 outline-none transition hover:bg-white/[0.04] focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-black ${align === "right" ? "text-right" : "text-left"}`}
       >
         <div className={`flex ${align === "right" ? "justify-end" : "justify-start"}`}>
-          <SchoolBadge school={school} size="xs" />
+          <SchoolBadge school={school} size="xs" preferLogo />
         </div>
 
         <p className="mt-2 line-clamp-2 text-xs font-black leading-tight text-white transition group-hover/team:text-white/80 sm:mt-3 sm:text-sm">
