@@ -1,3 +1,4 @@
+import { Archive, Activity, ListOrdered, ChartNoAxesCombined, Tv, Radio, ChevronRight } from "lucide-react";
 import { formatPlayoffKickoff, getPlayoffSchedule } from "@/lib/playoffs";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -195,12 +196,18 @@ export default async function Home() {
     <main className="min-h-screen bg-[var(--vv-bg)] text-white">
       <h1 className="sr-only">Texas High School Football Scores, Schedules, Standings and Local Coverage</h1>
 
+      <section className="px-4 pt-4 sm:px-6 lg:px-8"><div className="mx-auto max-w-[1440px]"><SchoolSearch schools={schools} compact /></div></section>
+      {followState.unavailable && <p role="status" className="px-4 py-2 text-center text-xs text-white/60">Your followed teams are temporarily unavailable.</p>}
+      {!followState.unavailable && followState.isAuthenticated && (followedTeams.length > 0
+        ? <YourTeams teams={followedTeams} />
+        : <section className="border-b border-white/10 bg-[#090909] px-4 py-4 text-white sm:px-6 lg:px-8"><div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3"><p className="text-sm text-white/70">Follow your teams to see their games and coverage first.</p><Link href="/schools" className="rounded-full border border-white/20 px-4 py-2.5 text-xs font-black text-white hover:bg-white/10">Browse Schools →</Link></div></section>)}
+      <ScoreStrip />
       <section className="border-b border-white/10 bg-[linear-gradient(120deg,#050505_0%,#090909_52%,#000_100%)] px-4 py-4 sm:px-6 sm:py-5 lg:px-8">
         <div className="mx-auto max-w-[1440px]">
           <div className="relative overflow-hidden rounded-[1.6rem] border border-white/10 bg-[#080808] shadow-2xl sm:rounded-[2rem]">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(139,16,32,0.18),transparent_34%),linear-gradient(115deg,rgba(0,0,0,0.98),rgba(0,0,0,0.82)_55%,rgba(0,0,0,0.96))]" />
             <div className="relative z-10 p-3.5 sm:p-7 lg:p-9">
-              <div className="flex justify-center">
+              <div className={activeFeature.feature_type === "playoff_preview" ? "hidden" : "flex justify-center"}>
                 <p className="inline-flex items-center justify-center rounded-full border border-white/15 bg-black/50 px-3 py-1.5 text-center text-[10px] font-black uppercase tracking-[0.18em] text-white/75 sm:px-4 sm:py-2 sm:text-xs sm:tracking-[0.22em]">{activeFeature.eyebrow}</p>
               </div>
 
@@ -282,8 +289,16 @@ export default async function Home() {
                 {upcomingPlayoffs.map(({ game }) => (
                   <li key={game.id}>
                     <Link href={`/games/${game.id}`} className="block rounded-xl border border-white/10 p-3 hover:bg-white/10 focus-visible:outline-2">
-                      <span className="block text-sm font-bold">{game.homeTeam} vs. {game.awayTeam}</span>
-                      <span className="mt-1 block text-xs text-white/70">{formatPlayoffKickoff(game.kickoff)}</span>
+                      <span className="block text-xs text-white/70">{formatPlayoffKickoff(game.kickoff)}</span>
+                      {([{slug: game.awaySchoolSlug, name: game.awayTeam}, {slug: game.homeSchoolSlug, name: game.homeTeam}]).map((team, index) => {
+                        const school = team.slug ? getSchoolBySlug(team.slug) : undefined;
+                        return <div key={index} className="mt-2 flex min-w-0 items-center gap-2">{school && <ProgramLogo school={school} size="xs" className="!h-9 !w-9 !rounded-lg !p-1 !shadow-none" />}<span className="min-w-0 flex-1 text-sm font-bold">{team.name ?? "Opponent TBD"}</span></div>;
+                      })}
+                      <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-white/10 pt-2 text-xs text-white/70">
+                        {(game.mediaLinks ?? []).some(link => link.type === "stream" || link.type === "tv") && <span className="inline-flex items-center gap-1"><Tv size={15} aria-hidden="true" />Video</span>}
+                        {(game.mediaLinks ?? []).some(link => link.type === "radio") && <span className="inline-flex items-center gap-1"><Radio size={15} aria-hidden="true" />Radio</span>}
+                        <span className="ml-auto inline-flex items-center gap-1 font-bold text-white">Game Center <ChevronRight size={15} aria-hidden="true" /></span>
+                      </div>
                     </Link>
                   </li>
                 ))}
@@ -291,20 +306,22 @@ export default async function Home() {
             </section>
           )}
 
-          <section className="mt-3 grid gap-2 sm:mt-4 sm:gap-3 md:grid-cols-2" aria-label="Schedule and standings navigation">
-            <HomePathCard eyebrow="Full Season" title="Full Schedule" description="Search matchups and browse results from every week." href="/games#all-matchups" action="Browse Schedule" />
-            <HomePathCard eyebrow="Regular Season" title="District Standings" description="Browse classifications, district records, and teams." href="/districts" action="View Standings" />
+          <section className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3" aria-label="Explore VarsityVue">
+            {[
+              { title: "Scoreboard", detail: "Latest results", href: "/games?intent=scores", Icon: Activity },
+              { title: "District Standings", detail: "District records", href: "/districts", Icon: ListOrdered },
+              { title: "Statistics", detail: "Player stats", href: "/stats", Icon: ChartNoAxesCombined },
+              { title: "Legacy & Archives", detail: "Program history", href: "/legacy", Icon: Archive },
+            ].map(({ title, detail, href, Icon }) => <Link key={href} href={href} className="flex min-h-20 min-w-0 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.045] p-3 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white">
+              <Icon size={20} aria-hidden="true" className="shrink-0 text-white/75" /><div className="min-w-0"><h2 className="text-xs font-black leading-tight sm:text-sm">{title}</h2><p className="mt-1 text-[10px] text-white/60">{detail}</p></div>
+            </Link>)}
           </section>
+          <Link href="/games#all-matchups" className="mt-2 inline-flex min-h-11 items-center text-sm font-bold text-white/80 underline underline-offset-4">Browse full season schedule →</Link>
 
-          <div className="mt-3 sm:mt-4"><SchoolSearch schools={schools} /></div>
+
         </div>
       </section>
 
-      {followState.unavailable && <p role="status" className="px-4 py-2 text-center text-xs text-white/60">Your followed teams are temporarily unavailable.</p>}
-      {!followState.unavailable && followState.isAuthenticated && (followedTeams.length > 0
-        ? <YourTeams teams={followedTeams} />
-        : <section className="border-b border-white/10 bg-[#090909] px-4 py-4 text-white sm:px-6 lg:px-8"><div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3"><p className="text-sm text-white/70">Follow your teams to see their games and coverage first.</p><Link href="/schools" className="rounded-full border border-white/20 px-4 py-2.5 text-xs font-black text-white hover:bg-white/10">Browse Schools →</Link></div></section>)}
-      <ScoreStrip />
       <DistrictSpotlight />
       <FeaturedSchoolSpotlight />
       <FeaturedMatchups />
@@ -319,28 +336,6 @@ export default async function Home() {
         </div>
       </section>
     </main>
-  );
-}
-
-function HomePathCard({ eyebrow, title, description, href, action }: {
-  eyebrow: string;
-  title: string;
-  description: string;
-  href: string;
-  action: string;
-}) {
-  return (
-    <Link href={href} className="group flex items-center justify-between gap-3 rounded-[1rem] border border-white/10 bg-white/[0.045] p-3 transition hover:border-white/20 hover:bg-white/[0.075] sm:block sm:rounded-2xl sm:p-4">
-      <div className="min-w-0">
-        <p className="text-[8px] font-black uppercase tracking-[0.16em] text-white/40 sm:text-[10px] sm:tracking-[0.2em]">{eyebrow}</p>
-        <h2 className="mt-1 truncate text-base font-black text-white sm:mt-2 sm:text-xl">{title}</h2>
-        <p className="mt-2 hidden text-sm leading-5 text-white/50 sm:block">{description}</p>
-      </div>
-      <p className="shrink-0 text-[10px] font-black uppercase tracking-[0.1em] text-white/70 transition group-hover:text-white sm:mt-4 sm:text-xs sm:tracking-[0.14em]">
-        <span className="sm:hidden">Open →</span>
-        <span className="hidden sm:inline">{action} →</span>
-      </p>
-    </Link>
   );
 }
 
