@@ -68,7 +68,7 @@ export default async function DistrictSpotlight() {
               const teamContent = (
                 <>
                   <p className="text-sm font-black text-white/45 sm:text-base">{position}</p>
-                  {school && <SchoolBadge school={school} size="xs" />}
+                  {school && <SchoolBadge school={school} size="xs" preferLogo />}
                   <div className="min-w-0">
                     <p className="truncate text-sm font-black text-white sm:text-base">{team.team}</p>
                     <p className="mt-0.5 text-[9px] font-bold uppercase tracking-[0.1em] text-white/35 sm:mt-1 sm:text-xs sm:tracking-[0.12em]">{school?.mascot ?? "Program"}</p>
