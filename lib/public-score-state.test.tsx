@@ -80,3 +80,16 @@ test("only approved full surfaces mount attribution; excluded compact surfaces s
 });
 
 function builder(result: unknown) { return { abortSignal() { return this; }, retry() { return Promise.resolve(result); } }; }
+
+test("new reports credit the source on live cards and final detail", () => {
+  for (const status of ["live", "final"] as const) {
+    for (const [type, username, expected] of [
+      ["reporter", "friday_fan", "Score reported by @friday_fan"],
+      ["owner-report", null, "Score reported by VarsityVue"],
+      ["reporter", "official", status === "live" ? "Score reported by a contributor" : "Verified by VarsityVue"],
+    ] as const) {
+      const attribution = getScoreAttribution({ ...state, status, attribution_type: type, attribution_username: username });
+      assert.equal(scoreAttributionText({ status, scoreAttribution: attribution }, true), expected);
+    }
+  }
+});

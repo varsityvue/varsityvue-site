@@ -122,7 +122,7 @@ do $$ declare n text;s public.score_submissions%rowtype;g public.game_state%rowt
  if (select status from public.missing_score_intelligence where id=(select candidate from scout_fixtures where name=n))<>'resolved'
  or (select review_status from public.missing_score_evidence where id=(select evidence from scout_fixtures where name=n))<>'approved' then raise exception 'Evidence/queue not resolved';end if;
  select to_jsonb(p) into projected_json from public.public_score_states() p where game_id=s.game_id;
- if projected_json->>'attribution_type'<>'verified' or projected_json->>'attribution_username' is not null
+ if projected_json->>'attribution_type'<>'reporter' or projected_json->>'attribution_username' is not null
  or projected_json ?| array['actor_id','updated_by','source_submission_id','reviewed_by','email','source_url','payload'] then raise exception 'Public privacy changed';end if;
  end loop;
  if exists(select 1 from public.missing_score_evidence where intelligence_id=(select candidate from scout_fixtures where name='mod') and id<>(select evidence from scout_fixtures where name='mod') and review_status<>'superseded') then raise exception 'Sibling not superseded';end if;

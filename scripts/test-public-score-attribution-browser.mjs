@@ -36,10 +36,10 @@ try {
     await page.setViewportSize({ width, height: 900 });
     for (const [index, route] of routes.entries()) {
       await page.goto(`http://127.0.0.1:3000${route}`, { waitUntil: 'networkidle' });
-      const lines = page.getByText(`Updated by @${username}`, { exact: true });
+      const lines = page.getByText(`Score reported by @${username}`, { exact: true });
       assert.ok(await lines.count(), `${route}: missing LIVE attribution`);
       const layout = await page.evaluate(() => {
-        const lines = [...document.querySelectorAll('p')].filter(p => p.textContent.startsWith('Updated by @') && p.getBoundingClientRect().height > 0);
+        const lines = [...document.querySelectorAll('p')].filter(p => p.textContent.startsWith('Score reported by @') && p.getBoundingClientRect().height > 0);
         return { width: innerWidth, scrollWidth: document.documentElement.scrollWidth,
           overlay: Boolean(document.querySelector('[data-nextjs-dialog]')),
           lines: lines.map(p => ({ text: p.textContent, width: p.getBoundingClientRect().width,
@@ -54,7 +54,7 @@ try {
       if (route === '/schools/miles' && width >= 1024) assert.equal(layout.lines.length, 0);
       else assert.ok(layout.lines.length > 0);
       for (const line of layout.lines) {
-        assert.equal(line.text, `Updated by @${username}`);
+        assert.equal(line.text, `Score reported by @${username}`);
         assert.equal(line.fontSize, '12px');
         assert.equal(line.color, 'rgb(176, 176, 176)');
         assert.equal(line.wrap, 'anywhere');
@@ -86,7 +86,7 @@ try {
     assert.ok(await page.getByText(expected, { exact: true }).count());
     for (const route of ['/scoreboard', '/schools/miles', '/']) {
       await page.goto(`http://127.0.0.1:3000${route}`);
-      assert.equal(await page.getByText(/Updated by @|VarsityVue contributor|Corrected by VarsityVue|Outcome confirmed by VarsityVue|Verified by VarsityVue/).count(), 0);
+      assert.equal(await page.getByText(/Score reported by @|VarsityVue contributor|Corrected by VarsityVue|Outcome confirmed by VarsityVue|Verified by VarsityVue/).count(), 0);
     }
   }
   assert.deepEqual(errors, []);
