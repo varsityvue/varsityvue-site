@@ -373,3 +373,11 @@ test("Lorena–Columbus preserves the existing stream and adds the UIL-listed al
   assert.equal(game.mediaLinks?.filter(link => link.url === "https://www.nfhsnetwork.com/events/uil/gam7f30f9e0b2").length, 1);
   assert.ok(game.mediaLinks?.some(link => link.type === "stream" && link.label === "NFHS Network / Dave Campbell’s (Subscription)" && link.url === "https://www.nfhsnetwork.com/events/uil/gam7f30f9e0b2"));
 });
+
+// NFHS affiliate event, Dec. 3: same date, kickoff and neutral-site city.
+test("Windthorst–Santo retains the existing stream and adds the verified alternate", () => {
+  const game = catalog.find(entry => entry.id === "2026-regional-final-2a-d2-ii-1")!;
+  assert.ok(game.mediaLinks?.some(link => link.type === "stream" && link.url === "https://www.nfhsnetwork.com/events/windthorst-windthorst-tx/gamd677ac6f38"));
+  assert.equal(game.mediaLinks?.filter(link => link.url === "https://www.nfhsnetwork.com/events/dave-campbells-texas-sports/gamca73d102fd").length, 1);
+  assert.ok(game.mediaLinks?.some(link => link.type === "stream" && link.label === "NFHS Network / Dave Campbell’s (Subscription)" && link.url === "https://www.nfhsnetwork.com/events/dave-campbells-texas-sports/gamca73d102fd"));
+});
