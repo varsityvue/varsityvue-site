@@ -6,5 +6,5 @@ export default function SchoolSearch({ schools, compact = false }: { schools: Sc
   const featuredSlugs = new Set(getFeaturedSchools().map((school) => school.slug));
   const featuredSchools = schools.filter((school) => featuredSlugs.has(school.slug));
 
-  return <SchoolSearchClient schools={featuredSchools} compact={compact} />;
+  return <SchoolSearchClient schools={compact ? schools : featuredSchools} compact={compact} />;
 }
