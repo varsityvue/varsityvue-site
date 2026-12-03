@@ -76,6 +76,10 @@ test("the regional final Game Centers expose verified, game-specific fan links",
     type: "stream",
     label: "NFHS Network (Subscription)",
     url: "https://www.nfhsnetwork.com/events/windthorst-windthorst-tx/gamd677ac6f38",
+  }, {
+    type: "stream",
+    label: "NFHS Network / Dave Campbell’s (Subscription)",
+    url: "https://www.nfhsnetwork.com/events/dave-campbells-texas-sports/gamca73d102fd",
   }]);
 
   const canadian = catalog.find(game => game.id === "2026-regional-final-3a-d2-i-1")!;
@@ -372,4 +376,20 @@ test("Lorena–Columbus preserves the existing stream and adds the UIL-listed al
   assert.ok(game.mediaLinks?.some(link => link.type === "stream" && link.url === "https://get.nfhsnetwork.com/events/lorena-high-school-lorena-tx/gam052441e58e"));
   assert.equal(game.mediaLinks?.filter(link => link.url === "https://www.nfhsnetwork.com/events/uil/gam7f30f9e0b2").length, 1);
   assert.ok(game.mediaLinks?.some(link => link.type === "stream" && link.label === "NFHS Network / Dave Campbell’s (Subscription)" && link.url === "https://www.nfhsnetwork.com/events/uil/gam7f30f9e0b2"));
+});
+
+// NFHS affiliate event, Dec. 3: same date, kickoff and neutral-site city.
+test("Windthorst–Santo retains the existing stream and adds the verified alternate", () => {
+  const game = catalog.find(entry => entry.id === "2026-regional-final-2a-d2-ii-1")!;
+  assert.ok(game.mediaLinks?.some(link => link.type === "stream" && link.url === "https://www.nfhsnetwork.com/events/windthorst-windthorst-tx/gamd677ac6f38"));
+  assert.equal(game.mediaLinks?.filter(link => link.url === "https://www.nfhsnetwork.com/events/dave-campbells-texas-sports/gamca73d102fd").length, 1);
+  assert.ok(game.mediaLinks?.some(link => link.type === "stream" && link.label === "NFHS Network / Dave Campbell’s (Subscription)" && link.url === "https://www.nfhsnetwork.com/events/dave-campbells-texas-sports/gamca73d102fd"));
+});
+
+// Both provider events match Dec. 4, 7 p.m. CST, Victoria, TX.
+test("Bremond–La Villa retains both distinct NFHS subscription events", () => {
+  const game = catalog.find(entry => entry.id === "2026-regional-final-2a-d2-iv-1")!;
+  for (const url of ["https://www.nfhsnetwork.com/events/uil/gam634f0a155f", "https://www.nfhsnetwork.com/events/uil/gambf1015e79f"]) {
+    assert.equal(game.mediaLinks?.filter(link => link.type === "stream" && link.label === "NFHS Network (Subscription)" && link.url === url).length, 1);
+  }
 });

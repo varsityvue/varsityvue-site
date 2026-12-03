@@ -51,6 +51,10 @@
       {
         "provider": "NFHS Network (Subscription)",
         "url": "https://www.nfhsnetwork.com/events/windthorst-windthorst-tx/gamd677ac6f38"
+      },
+      {
+        "provider": "NFHS Network / Dave Campbell’s (Subscription)",
+        "url": "https://www.nfhsnetwork.com/events/dave-campbells-texas-sports/gamca73d102fd"
       }
     ],
     "ticketUrl": null,
@@ -350,6 +354,10 @@
       {
         "provider": "NFHS Network (Subscription)",
         "url": "https://www.nfhsnetwork.com/events/uil/gam634f0a155f"
+      },
+      {
+        "provider": "NFHS Network (Subscription)",
+        "url": "https://www.nfhsnetwork.com/events/uil/gambf1015e79f"
       }
     ],
     "ticketUrl": null,
