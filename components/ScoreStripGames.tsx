@@ -19,7 +19,8 @@ function getScore(game: { awayScore?: number; homeScore?: number; score?: { away
   };
 }
 
-function getTickerLabel(mode: "finals" | "upcoming", week?: number) {
+function getTickerLabel(mode: "finals" | "upcoming" | "live", week?: number) {
+  if (mode === "live") return "Live Games";
   if (mode === "finals") {
     return week !== undefined ? `Week ${week} Scores` : "Latest Scores";
   }
@@ -27,7 +28,7 @@ function getTickerLabel(mode: "finals" | "upcoming", week?: number) {
   return week !== undefined ? `Week ${week} Games` : "Upcoming Games";
 }
 
-export default function ScoreStripGames({ mode, games }: { mode: "finals" | "upcoming"; games: ScoreboardGame[] }) {
+export default function ScoreStripGames({ mode, games }: { mode: "finals" | "upcoming" | "live"; games: ScoreboardGame[] }) {
   const week = games[0]?.week;
   const allSameWeek = week !== undefined && games.every((game) => game.week === week);
   const label = getTickerLabel(mode, allSameWeek ? week : undefined);
@@ -51,7 +52,7 @@ export default function ScoreStripGames({ mode, games }: { mode: "finals" | "upc
             const score = getScore(game);
             const isFinal = mode === "finals";
             const presentation = getGamePresentation(game);
-            const showScore = isFinal || presentation.showScore;
+            const showScore = presentation.showScore;
 
             return (
               <Link
