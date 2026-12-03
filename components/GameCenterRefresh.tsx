@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useEffectEvent, useRef, useState, useTransition, type ReactNode } from "react";
+import { Activity } from "lucide-react";
 import { track } from "@vercel/analytics";
 import { useRouter } from "next/navigation";
 import { shouldPollGameCenter, shouldAdoptGameCenterSnapshot } from "@/lib/game-center-refresh";
@@ -95,16 +96,20 @@ export default function GameCenterRefresh({ game, relatedGame, scoreLoadStatus, 
     <div className="bg-[#050505] px-4 py-2 text-white sm:px-6 lg:px-8">
       <div className="mx-auto max-w-[1440px]">
         <div className="flex items-center justify-between gap-3 text-xs text-white/50">
-          <span>{busy || pending ? "Checking scores…" : checkedAt ? `Scores checked ${new Date(checkedAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}` : "Scores refresh automatically near kickoff and during LIVE games."}</span>
+          <span className="flex items-center gap-2"><Activity aria-hidden="true" className="h-4 w-4 shrink-0" />{busy || pending ? "Checking scores…" : checkedAt ? `Scores checked ${new Date(checkedAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}` : available.game.status === "final" ? "Final score · refresh for corrections" : ["cancelled", "postponed"].includes(available.game.status) ? "Automatic score updates paused" : "Scores refresh automatically near kickoff and during LIVE games."}</span>
           <button type="button" disabled={busy || pending || offline} onClick={() => void refresh()} className="shrink-0 rounded-full border border-white/15 px-3 py-2 font-bold text-white/75 disabled:opacity-40">{error || scoreLoadStatus === "failed" ? "Retry scores" : "Refresh scores"}</button>
         </div>
         {offline ? <p role="status" className="mt-2 text-xs text-amber-100">Offline · score refresh paused. Showing the last available game information.</p> : error || scoreLoadStatus === "failed" ? <p role="status" className="mt-2 text-xs text-amber-100">Scores could not be refreshed. Keeping the last available scores and attribution. Retry when connected.</p> : null}
         <noscript><p className="mt-2 text-xs text-white/50">Automatic score updates need JavaScript. Reload this page for the latest score.</p></noscript>
       </div>
     </div>
-    {available.relatedGame ? <div className="contents" onClick={event => {
+    {<div className="contents" onClick={event => {
       const link = event.target instanceof Element && event.target.closest("a[data-game-action]");
-      if (link) track("Regional final action", { game: game.id, action: link.getAttribute("data-game-action") ?? "" });
-    }}>{available.children}</div> : available.children}
+      if (link) {
+        const action = link.getAttribute("data-game-action") ?? "";
+        track("Game Center action", { game: game.id, action, media: link.getAttribute("data-media-type") ?? "", provider: link.getAttribute("data-media-provider") ?? "" });
+        if (available.relatedGame) track("Regional final action", { game: game.id, action });
+      }
+    }}>{available.children}</div>}
   </>;
 }
