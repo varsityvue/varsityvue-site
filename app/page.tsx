@@ -12,6 +12,7 @@ import { getVisibleGamePreview } from "@/data/game-previews";
 import { getPublishedGamePreview } from "@/lib/articles";
 import { getStandingForSchoolFromGames } from "@/lib/standings";
 import DistrictSpotlight from "@/components/DistrictSpotlight";
+import HomeMembershipCta from "@/components/HomeMembershipCta";
 import ScoreStrip from "@/components/ScoreStrip";
 import SchoolSearch from "../components/SchoolSearch";
 import FeaturedSchoolSpotlight from "@/components/PilotSchoolSpotlight";
@@ -147,11 +148,25 @@ export default async function Home() {
     game_id: null,
     active: true,
   };
-  const activeFeature = !feature || feature.feature_type === "game_of_the_week"
-    ? playoffFeature
-    : feature;
+  const month = Number(new Intl.DateTimeFormat("en-US", { month: "numeric", timeZone: "America/Chicago" }).format(new Date()));
+  const year = Number(new Intl.DateTimeFormat("en-US", { year: "numeric", timeZone: "America/Chicago" }).format(new Date()));
+  const offseason = month >= 1 && month <= 7;
+  const fallbackFeature = offseason ? {
+    ...playoffFeature, season: year, feature_type: "general_feature" as const,
+    eyebrow: "VarsityVue Legacy", headline: "Every program has a story.",
+    description: "Explore documented program history, school hubs and past results.",
+    destination_path: "/legacy", cta_label: "Explore Legacy",
+  } : {
+    ...playoffFeature, season: year, feature_type: "general_feature" as const,
+    eyebrow: "Texas High School Football", headline: "Your Friday night companion.",
+    description: "Find your team, follow the scores and explore local coverage.",
+    destination_path: "/schools", cta_label: "Explore Schools",
+  };
+  const inPlayoffs = month >= 11 && getPlayoffSchedule(dynamicGames).some(({ game, presentation }) => game.season === year && ["scheduled", "verified_live", "kickoff_window"].includes(presentation.kind));
+  const activeFeature = feature?.active && feature.season === year && !offseason && (!inPlayoffs || feature.feature_type !== "game_of_the_week") && (feature.feature_type !== "playoff_preview" || inPlayoffs)
+    ? feature : inPlayoffs ? playoffFeature : fallbackFeature;
 
-  const featuredGame = feature?.feature_type === "game_of_the_week"
+  const featuredGame = activeFeature.feature_type === "game_of_the_week" && feature
     ? getScoreboardGames(dynamicState).find((game) => game.id === feature.game_id)
     : undefined;
   const featuredArticle = featuredGame ? getPublishedGamePreview(featuredGame.id) : undefined;
@@ -159,7 +174,7 @@ export default async function Home() {
   const featuredRankings = featuredGame?.id === "goldthwaite-at-stamford-2026-week-10"
     ? { away: 6, home: 10 }
     : undefined;
-  const featureHref = activeFeature === playoffFeature ? "/playoffs" : featuredArticle ? `/coverage/${featuredArticle.slug}` : feature ? featureDestination(feature) : null;
+  const featureHref = activeFeature === playoffFeature ? "/playoffs" : activeFeature === fallbackFeature ? fallbackFeature.destination_path : featuredArticle && activeFeature.feature_type === "game_of_the_week" ? `/coverage/${featuredArticle.slug}` : featureDestination(activeFeature);
   const featuredPreview = featuredGame ? getVisibleGamePreview(featuredGame) : undefined;
 
   const featuredHomeSchool = featuredGame?.homeSchoolSlug
@@ -324,8 +339,9 @@ export default async function Home() {
 
       <DistrictSpotlight />
       <FeaturedSchoolSpotlight />
-      <FeaturedMatchups />
+      {upcomingPlayoffs.length === 0 && <FeaturedMatchups />}
       <FeaturedCoverage />
+      <HomeMembershipCta />
       <section className="border-t border-white/10 bg-[#090909] px-4 py-5 sm:px-6 lg:px-8" aria-labelledby="home-screen-heading">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4">
           <div>
