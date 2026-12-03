@@ -408,6 +408,10 @@
       {
         "provider": "NFHS Network",
         "url": "https://get.nfhsnetwork.com/events/lorena-high-school-lorena-tx/gam052441e58e"
+      },
+      {
+        "provider": "NFHS Network / Dave Campbell’s (Subscription)",
+        "url": "https://www.nfhsnetwork.com/events/uil/gam7f30f9e0b2"
       }
     ],
     "ticketUrl": null,

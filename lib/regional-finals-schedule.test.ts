@@ -365,3 +365,11 @@ test("verified quarterfinal additions retain each provider, media type and desti
     assert.ok(game.mediaLinks?.some(link => link.type === type && link.label === label && link.url === url), id);
   }
 });
+
+// UIL quarterfinal directory, Dec. 3; both feeds must remain accessible.
+test("Lorena–Columbus preserves the existing stream and adds the UIL-listed alternate", () => {
+  const game = catalog.find(entry => entry.id === "2026-regional-final-3a-d1-iii-1")!;
+  assert.ok(game.mediaLinks?.some(link => link.type === "stream" && link.url === "https://get.nfhsnetwork.com/events/lorena-high-school-lorena-tx/gam052441e58e"));
+  assert.equal(game.mediaLinks?.filter(link => link.url === "https://www.nfhsnetwork.com/events/uil/gam7f30f9e0b2").length, 1);
+  assert.ok(game.mediaLinks?.some(link => link.type === "stream" && link.label === "NFHS Network / Dave Campbell’s (Subscription)" && link.url === "https://www.nfhsnetwork.com/events/uil/gam7f30f9e0b2"));
+});
