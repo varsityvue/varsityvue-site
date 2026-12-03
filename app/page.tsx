@@ -11,7 +11,6 @@ import { getDynamicGames } from "@/lib/dynamic-games";
 import { getVisibleGamePreview } from "@/data/game-previews";
 import { getPublishedGamePreview } from "@/lib/articles";
 import { getStandingForSchoolFromGames } from "@/lib/standings";
-import DistrictSpotlight from "@/components/DistrictSpotlight";
 import HomeMembershipCta from "@/components/HomeMembershipCta";
 import ScoreStrip from "@/components/ScoreStrip";
 import SchoolSearch from "../components/SchoolSearch";
@@ -324,7 +323,7 @@ export default async function Home() {
           <section className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3" aria-label="Explore VarsityVue">
             {[
               { title: "Scoreboard", detail: "Latest results", href: "/games?intent=scores", Icon: Activity },
-              { title: "District Standings", detail: "District records", href: "/districts", Icon: ListOrdered },
+              { title: "District Standings", detail: "Browse all districts", href: "/districts", Icon: ListOrdered },
               { title: "Statistics", detail: "Player stats", href: "/stats", Icon: ChartNoAxesCombined },
               { title: "Legacy & Archives", detail: "Program history", href: "/legacy", Icon: Archive },
             ].map(({ title, detail, href, Icon }) => <Link key={href} href={href} className="flex min-h-20 min-w-0 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.045] p-3 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white">
@@ -337,7 +336,6 @@ export default async function Home() {
         </div>
       </section>
 
-      <DistrictSpotlight />
       <FeaturedSchoolSpotlight />
       {upcomingPlayoffs.length === 0 && <FeaturedMatchups />}
       <FeaturedCoverage />
