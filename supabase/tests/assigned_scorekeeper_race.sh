@@ -104,7 +104,7 @@ SQL
  WINNER="$A"; SCORE=14; [[ "$MODE" != moderator ]] || { WINNER="$M"; SCORE=21; }
  "${PSQL[@]}" -At -c "select away_score||'|'||updated_by from public.game_state where game_id='$GAME'" | grep -qx "$SCORE|$WINNER"
  if [[ "$MODE" != publication_suspension && "$MODE" != moderator ]]; then
- "${PSQL[@]}" -At -c "select attribution_type||'|'||attribution_username from public.public_score_states() where game_id='$GAME'" | grep -qx 'publisher|race_keeper_a'
+ "${PSQL[@]}" -At -c "select attribution_type||'|'||attribution_username from public.public_score_states() where game_id='$GAME'" | grep -qx 'reporter|race_keeper_a'
  fi
  fi
  echo "$MODE: shared lock, winning publisher, stale/authorization rejection PASS (no deadlock)"
