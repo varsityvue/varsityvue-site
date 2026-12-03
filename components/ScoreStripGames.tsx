@@ -1,8 +1,16 @@
 import Link from "next/link";
+import Image from "next/image";
+import { getSchoolLogoPath, getSchoolLogoImageStyle } from "@/data/school-logos";
 import ScoreTicker from "@/components/ScoreTicker";
 import { liveGameContext } from "@/lib/live-period";
 import { getGamePresentation } from "@/lib/game-presentation";
 import type { ScoreboardGame } from "@/lib/scoreboard";
+
+function TickerLogo({ slug }: { slug?: string | null }) {
+  const src = slug ? getSchoolLogoPath(slug) : undefined;
+  if (!src || !slug) return null;
+  return <Image src={src} alt="" width={24} height={24} sizes="24px" style={getSchoolLogoImageStyle(slug)} className="h-5 w-5 shrink-0 object-contain sm:h-6 sm:w-6" />;
+}
 
 function getScore(game: { awayScore?: number; homeScore?: number; score?: { away?: number; home?: number } }) {
   return {
@@ -59,6 +67,7 @@ export default function ScoreStripGames({ mode, games }: { mode: "finals" | "upc
                   {isFinal ? "Final" : presentation.kind === "verified_live" ? liveGameContext(game.score?.period, game.score?.clock) : presentation.kind === "kickoff_window" ? "Kickoff window" : game.displayStatus}
                 </span>
 
+                <TickerLogo slug={game.awaySchoolSlug} />
                 <span className="text-[11px] font-black text-white sm:text-sm">
                   {game.awayTeam ?? "Away"}
                 </span>
@@ -82,6 +91,7 @@ export default function ScoreStripGames({ mode, games }: { mode: "finals" | "upc
                 <span className="text-[11px] font-black text-white sm:text-sm">
                   {game.homeTeam ?? "Home"}
                 </span>
+                <TickerLogo slug={game.homeSchoolSlug} />
 
                 {game.districtGame && (
                   <span className="ml-0.5 hidden text-[8px] font-black uppercase tracking-[0.12em] text-white/35 sm:inline sm:text-[9px]">
