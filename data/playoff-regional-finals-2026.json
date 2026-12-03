@@ -128,6 +128,11 @@
       {
         "provider": "NFHS Network (Subscription)",
         "url": "https://www.nfhsnetwork.com/events/uil/gam9d7658fb81"
+      },
+      {
+        "type": "radio",
+        "provider": "KSTV 93.1 FM",
+        "url": "https://us7.maindigitalstream.com/5550/"
       }
     ],
     "ticketUrl": null,
