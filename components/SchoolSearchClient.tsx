@@ -51,7 +51,7 @@ export default function SchoolSearchClient({ schools, compact = false }: { schoo
   const hasQuery = query.trim().length > 0;
 
   return (
-    <aside className="rounded-[1.35rem] border border-white/10 bg-white/[0.045] p-3.5 shadow-2xl sm:rounded-[2rem] sm:p-6">
+    <aside className={compact ? "space-y-1" : "rounded-[1.35rem] border border-white/10 bg-white/[0.045] p-3.5 shadow-2xl sm:rounded-[2rem] sm:p-6"}>
       <div className={compact ? "sr-only" : "flex items-start justify-between gap-4"}>
         <div>
           <p className="text-[9px] font-black uppercase tracking-[0.22em] text-white/45 sm:text-xs sm:tracking-[0.3em]">
@@ -78,12 +78,12 @@ export default function SchoolSearchClient({ schools, compact = false }: { schoo
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           onKeyDown={handleKeyDown}
-          placeholder="School, mascot, district, or stadium..."
+          placeholder={compact ? "Find your school or team" : "School, mascot, district, or stadium..."}
           autoComplete="off"
           className="w-full rounded-xl border border-white/10 bg-black/55 pl-10 pr-3.5 py-2.5 text-sm font-bold text-white outline-none transition placeholder:text-white/35 focus:border-white/35 focus:bg-black/75 focus-visible:ring-2 focus-visible:ring-white/70 sm:pl-10 sm:pr-4 sm:py-3"
         /></div>
 
-        <div className="mt-2.5 flex items-center justify-between gap-4 text-[10px] font-bold text-white/40 sm:mt-3 sm:text-xs">
+        <div className={compact && !hasQuery ? "hidden" : "mt-2.5 flex items-center justify-between gap-4 text-[10px] font-bold text-white/40 sm:mt-3 sm:text-xs"}>
           <span aria-live="polite">
             {hasQuery
               ? `${filteredSchools.length} result${filteredSchools.length === 1 ? "" : "s"} found`
@@ -132,12 +132,12 @@ export default function SchoolSearchClient({ schools, compact = false }: { schoo
         </div>
       </div>
 
-      <div className="mt-3.5 flex justify-end sm:mt-5">
+      <div className={compact ? "flex justify-end" : "mt-3.5 flex justify-end sm:mt-5"}>
         <Link
           href="/schools"
-          className="inline-flex rounded-full border border-white/10 bg-black/35 px-3.5 py-1.5 text-[10px] font-black uppercase tracking-[0.12em] text-white/60 transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 sm:px-4 sm:py-2 sm:text-xs sm:tracking-[0.16em]"
+          className={compact ? "inline-flex min-h-11 items-center px-1 text-xs font-semibold text-white/75 hover:text-white focus-visible:ring-2 focus-visible:ring-white" : "inline-flex rounded-full border border-white/10 bg-black/35 px-3.5 py-1.5 text-[10px] font-black uppercase tracking-[0.12em] text-white/60 transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 sm:px-4 sm:py-2 sm:text-xs sm:tracking-[0.16em]"}
         >
-          View All Live Hubs →
+          {compact ? "Browse all schools →" : "View All Live Hubs →"}
         </Link>
       </div>
     </aside>
