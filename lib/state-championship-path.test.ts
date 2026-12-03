@@ -1,3 +1,5 @@
+import { pairedRegionalFinal } from "./featured-regional-finals";
+import schedule from "../data/playoff-regional-finals-2026.json";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { getStateChampionshipPath } from "./state-championship-path";
@@ -22,4 +24,17 @@ test("unrelated or unverified semifinal scores do not generate a champion", () =
   assert.ok(path);
   assert.equal(path.champion, null);
   assert.deepEqual(path.semifinalWinners, [null, null]);
+});
+
+test("featured regional finals each lead to one semifinal feeder", () => {
+  const games = schedule.map(row => ({
+    id: row.gameId, season: row.season, gameType: "playoff", status: "upcoming", districtGame: false,
+    playoff: { round: "Regional Final", division: row.division, region: row.region },
+  } as Game));
+  for (const [source, partner] of [["2a-d1-ii", "2a-d1-i"], ["2a-d2-ii", "2a-d2-i"], ["4a-d1-iii", "4a-d1-iv"]]) {
+    const primary = games.find(g => g.id === `2026-regional-final-${source}-1`)!;
+    const related = pairedRegionalFinal(primary, games);
+    assert.equal(related?.id, `2026-regional-final-${partner}-1`);
+    assert.equal(pairedRegionalFinal(primary, [...games, related!]), undefined);
+  }
 });

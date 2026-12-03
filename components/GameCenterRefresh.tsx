@@ -1,20 +1,21 @@
 "use client";
 
 import { useEffect, useEffectEvent, useRef, useState, useTransition, type ReactNode } from "react";
+import { track } from "@vercel/analytics";
 import { useRouter } from "next/navigation";
 import { shouldPollGameCenter, shouldAdoptGameCenterSnapshot } from "@/lib/game-center-refresh";
 import type { WeeklyGame } from "@/lib/unified-games";
 
-type Props = { game: WeeklyGame; scoreLoadStatus: string; children: ReactNode };
+type Props = { game: WeeklyGame; relatedGame?: WeeklyGame; scoreLoadStatus: string; children: ReactNode };
 
-export default function GameCenterRefresh({ game, scoreLoadStatus, children }: Props) {
+export default function GameCenterRefresh({ game, relatedGame, scoreLoadStatus, children }: Props) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [busy, setBusy] = useState(false);
   const [offline, setOffline] = useState(false);
   const [error, setError] = useState(false);
   const [checkedAt, setCheckedAt] = useState("");
-  const [available, setAvailable] = useState({ children, game });
+  const [available, setAvailable] = useState({ children, game, relatedGame });
   const [seenChildren, setSeenChildren] = useState(children);
   const request = useRef<AbortController | null>(null);
 
@@ -23,7 +24,7 @@ export default function GameCenterRefresh({ game, scoreLoadStatus, children }: P
   // repository-only fallbacks. The page keys this boundary by canonical ID.
   if (seenChildren !== children) {
     setSeenChildren(children);
-    if (shouldAdoptGameCenterSnapshot(available.game, game, scoreLoadStatus)) setAvailable({ children, game });
+    if (shouldAdoptGameCenterSnapshot(available.game, game, scoreLoadStatus)) setAvailable({ children, game, relatedGame });
   }
 
   async function refresh() {
@@ -41,7 +42,9 @@ export default function GameCenterRefresh({ game, scoreLoadStatus, children }: P
       if (controller.signal.aborted) return;
       setCheckedAt(data.fetchedAt);
       setError(false);
-      if (scoreLoadStatus === "failed" || JSON.stringify(current) !== JSON.stringify(available.game)) {
+      const paired = available.relatedGame && data.games?.find(candidate => candidate.id === available.relatedGame?.id);
+      if (scoreLoadStatus === "failed" || JSON.stringify(current) !== JSON.stringify(available.game)
+        || (paired && JSON.stringify(paired) !== JSON.stringify(available.relatedGame))) {
         startTransition(() => router.refresh());
       }
     } catch {
@@ -56,7 +59,7 @@ export default function GameCenterRefresh({ game, scoreLoadStatus, children }: P
   }
   const refreshFromEvent = useEffectEvent(refresh);
   const pollFromEvent = useEffectEvent(() => {
-    if (shouldPollGameCenter(available.game)) void refreshFromEvent();
+    if (shouldPollGameCenter(available.game) || (available.relatedGame && shouldPollGameCenter(available.relatedGame))) void refreshFromEvent();
   });
   useEffect(() => {
     const pause = () => {
@@ -99,6 +102,9 @@ export default function GameCenterRefresh({ game, scoreLoadStatus, children }: P
         <noscript><p className="mt-2 text-xs text-white/50">Automatic score updates need JavaScript. Reload this page for the latest score.</p></noscript>
       </div>
     </div>
-    {available.children}
+    {available.relatedGame ? <div className="contents" onClick={event => {
+      const link = event.target instanceof Element && event.target.closest("a[data-game-action]");
+      if (link) track("Regional final action", { game: game.id, action: link.getAttribute("data-game-action") ?? "" });
+    }}>{available.children}</div> : available.children}
   </>;
 }
