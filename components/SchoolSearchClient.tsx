@@ -87,7 +87,7 @@ export default function SchoolSearchClient({ schools, compact = false }: { schoo
           <span aria-live="polite">
             {hasQuery
               ? `${filteredSchools.length} result${filteredSchools.length === 1 ? "" : "s"} found`
-              : `Explore ${schools.length} live Texas high school hubs`}
+              : `Explore ${schools.length} Texas high school programs`}
           </span>
           {filteredSchools.length > 0 && (
             <span className="hidden sm:inline">Press Enter for first result</span>
@@ -117,7 +117,7 @@ export default function SchoolSearchClient({ schools, compact = false }: { schoo
             ))
           ) : (
             <div className="col-span-2 rounded-xl border border-white/10 bg-black/35 p-5 text-center sm:col-span-3 sm:rounded-2xl sm:p-6">
-              <p className="text-sm font-black text-white">No live hubs found.</p>
+              <p className="text-sm font-black text-white">No matching schools found.</p>
               <p className="mt-2 text-sm text-white/45">
                 Try another school name, mascot, district, or stadium.
               </p>
