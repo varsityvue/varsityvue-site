@@ -1,5 +1,4 @@
 import ScoreStripGames from "@/components/ScoreStripGames";
-import HomeMembershipCta from "@/components/HomeMembershipCta";
 import {
   getHomepageScoreboardGames,
   type DynamicScoreState,
@@ -15,11 +14,10 @@ export default async function ScoreStrip() {
   );
   const { mode, games } = getHomepageScoreboardGames(12, dynamicState);
 
-  if (games.length === 0) return <HomeMembershipCta />;
+  if (games.length === 0) return null;
 
   return (
     <>
-      <HomeMembershipCta />
       {scoreLoad.status === "failed" && <p role="status" className="border-b border-white/10 bg-amber-300/10 px-4 py-2 text-center text-xs text-amber-100">Live score refresh is temporarily unavailable.</p>}
       <ScoreStripGames mode={mode} games={games} />
     </>
