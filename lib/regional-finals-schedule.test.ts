@@ -76,6 +76,10 @@ test("the regional final Game Centers expose verified, game-specific fan links",
     type: "stream",
     label: "NFHS Network (Subscription)",
     url: "https://www.nfhsnetwork.com/events/windthorst-windthorst-tx/gamd677ac6f38",
+  }, {
+    type: "stream",
+    label: "NFHS Network / Dave Campbell’s (Subscription)",
+    url: "https://www.nfhsnetwork.com/events/dave-campbells-texas-sports/gamca73d102fd",
   }]);
 
   const canadian = catalog.find(game => game.id === "2026-regional-final-3a-d2-i-1")!;
