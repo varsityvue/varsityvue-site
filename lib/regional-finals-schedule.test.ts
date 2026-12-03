@@ -385,3 +385,11 @@ test("Windthorst–Santo retains the existing stream and adds the verified alter
   assert.equal(game.mediaLinks?.filter(link => link.url === "https://www.nfhsnetwork.com/events/dave-campbells-texas-sports/gamca73d102fd").length, 1);
   assert.ok(game.mediaLinks?.some(link => link.type === "stream" && link.label === "NFHS Network / Dave Campbell’s (Subscription)" && link.url === "https://www.nfhsnetwork.com/events/dave-campbells-texas-sports/gamca73d102fd"));
 });
+
+// Both provider events match Dec. 4, 7 p.m. CST, Victoria, TX.
+test("Bremond–La Villa retains both distinct NFHS subscription events", () => {
+  const game = catalog.find(entry => entry.id === "2026-regional-final-2a-d2-iv-1")!;
+  for (const url of ["https://www.nfhsnetwork.com/events/uil/gam634f0a155f", "https://www.nfhsnetwork.com/events/uil/gambf1015e79f"]) {
+    assert.equal(game.mediaLinks?.filter(link => link.type === "stream" && link.label === "NFHS Network (Subscription)" && link.url === url).length, 1);
+  }
+});
