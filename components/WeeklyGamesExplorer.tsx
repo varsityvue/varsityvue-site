@@ -1,7 +1,7 @@
 "use client";
 import { useEffectEvent, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { RefreshCw } from "lucide-react";
+import { RefreshCw, SlidersHorizontal, Search, Star } from "lucide-react";
 import {
   parseWeeklyParams,
   weeklyUrl as collectionUrl,
@@ -304,6 +304,16 @@ export default function WeeklyGamesExplorer(props: Props) {
     weeks.push(params.week);
     weeks.sort((a, b) => Number(a) - Number(b));
   }
+  function weekLabel(week: string) {
+    if (week === "all") return "All weeks";
+    const slate = games.filter(g => String(g.season) === params.season && String(g.week) === week && g.gameType !== "bye");
+    const rounds = new Set(slate.map(g => g.playoff?.round));
+    if (slate.length && slate.every(g => g.gameType === "playoff") && rounds.size === 1) {
+      const round = [...rounds][0];
+      if (round) return round === "Regional Final" ? "Regional Finals" : round === "Regional Semifinal" ? "Regional Semifinals" : round === "State Semifinal" ? "State Semifinals" : round;
+    }
+    return `Week ${week}`;
+  }
   const seasons = [
     ...new Set([...games.map((g) => String(g.season)), params.season]),
   ]
@@ -421,12 +431,12 @@ export default function WeeklyGamesExplorer(props: Props) {
             aria-current={w === params.week ? "page" : undefined}
           >
             {" "}
-            {w === "all" ? "All weeks" : `Week ${w}`}
+            {weekLabel(w)}
           </a>
         ))}
       </nav>
       <p className="weekly-date">
-        {params.week === "all" ? "All weeks" : `Week ${params.week}`} ·{" "}
+        {weekLabel(params.week)} ·{" "}
         {weekDateLabel(games, params.season, params.week)}
       </p>
       <nav className="weekly-mode" aria-label="Discovery mode">
@@ -440,6 +450,10 @@ export default function WeeklyGamesExplorer(props: Props) {
             {mode === "all" ? "All Games" : "Near Me"}
           </a>
         ))}
+      </nav>
+      <nav className="flex flex-wrap gap-2 py-2" aria-label="Quick game status">
+        {([["all", "All"], ["live", "Live"], ["upcoming", "Upcoming"], ["completed", "Finals"]] as const).map(([filter, label]) => <a key={filter} href={weeklyUrl(params, applyWeeklyStatus(params, filter))} onClick={e => navigation(e, applyWeeklyStatus(params, filter))} aria-current={params.filter === filter && !params.current && !params.verified ? "page" : undefined} className={`flex min-h-11 flex-1 items-center justify-center rounded-lg border px-2 text-xs font-bold ${params.filter === filter && !params.current && !params.verified ? "border-[var(--vv-primary)] bg-[var(--vv-primary)] text-white" : "border-white/15 bg-white/5 text-white/75"}`}>{label}</a>)}
+        <a href={weeklyUrl(params, {following: !params.following})} onClick={e => navigation(e, {following: !params.following})} aria-label={params.following ? "Show all teams" : "Show my teams"} aria-current={params.following ? "true" : undefined} className={`flex min-h-11 items-center gap-1 rounded-lg border px-2 text-xs font-bold ${params.following ? "border-[var(--vv-primary)] bg-[var(--vv-primary)]" : "border-white/15 bg-white/5"}`}><Star size={15} aria-hidden="true" />My Teams</a>
       </nav>
       <div className="weekly-toolbar">
       <form
@@ -474,12 +488,12 @@ export default function WeeklyGamesExplorer(props: Props) {
           placeholder="Search schools, venues…"
         />
         <button className="weekly-control" type="submit">
-          Search
+          <Search size={16} aria-hidden="true" /><span className="sr-only">Search</span>
         </button>
       </form>
         <details className="weekly-filters">
           <summary aria-label={refinements.length ? `Filters, ${refinements.length} active ${refinements.length === 1 ? "refinement" : "refinements"}` : "Filters"}>
-            Filters{refinements.length ? ` · ${refinements.length}` : ""}
+            <SlidersHorizontal size={15} aria-hidden="true" className="mr-1 inline-block align-text-bottom" />Filters{refinements.length ? ` · ${refinements.length}` : ""}
           </summary>
           <form
             action={route}
