@@ -262,6 +262,8 @@ export function getRecentFinalScoreboardGames(limit = 8, states?: DynamicScoreSt
 }
 
 export function getHomepageScoreboardGames(limit = 8, states?: DynamicScoreStateMap) {
+  const live = getLiveGames(states);
+  if (live.length > 0) return { mode: "live" as const, games: live.slice(0, limit) };
   const recentFinals = getRecentFinalScoreboardGames(Math.max(limit * 3, 24), states);
   const finalWeek = getHighestWeek(recentFinals);
 

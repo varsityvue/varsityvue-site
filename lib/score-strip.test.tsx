@@ -6,7 +6,7 @@ import { getScoreboardGames } from "@/lib/scoreboard";
 
 const games = getScoreboardGames().filter((game) => game.week === 7).slice(0, 12);
 
-for (const mode of ["upcoming", "finals"] as const) {
+for (const mode of ["upcoming", "finals", "live"] as const) {
   test(`${mode}: server-rendered strip contains each matchup exactly once`, () => {
     assert.equal(games.length, 12);
     const html = renderToStaticMarkup(<ScoreStripGames mode={mode} games={games} />);
@@ -19,3 +19,10 @@ for (const mode of ["upcoming", "finals"] as const) {
     assert.match(html, /aria-hidden="true" inert="" class="vv-score-ticker-decoration[^"]*"><\/div>/);
   });
 }
+
+test("live ticker has a live heading and does not invent an unverified score", () => {
+  const game = { ...games[0], status: "live" as const, publicScoreVerified: false, awayScore: 17, homeScore: 24 };
+  const html = renderToStaticMarkup(<ScoreStripGames mode="live" games={[game]} />);
+  assert.match(html, /aria-label="Live Games"/);
+  assert.doesNotMatch(html, /tabular-nums/);
+});
