@@ -1,3 +1,6 @@
+import Image from "next/image";
+import { Tv, Radio, ChevronRight, MapPin, CalendarDays, Ellipsis } from "lucide-react";
+import { getSchoolLogoPath, getSchoolLogoImageStyle } from "@/data/school-logos";
 import { gameOpponentPrefix } from "@/lib/game-site-presentation";
 import Link from "next/link";
 import ShareAction from "./ShareAction";
@@ -7,6 +10,14 @@ import { getGamePresentation } from "@/lib/game-presentation";
 import { liveGameContext } from "@/lib/live-period";
 import { scoreAttributionText } from "@/lib/public-score-state";
 import { distanceLabel } from "@/lib/geo-distance";
+function TeamIdentity({ slug, name }: { slug?: string | null; name: string }) {
+  const path = slug ? getSchoolLogoPath(slug) : undefined;
+  return <span className="flex min-w-0 items-center gap-2">
+    {path && slug ? <Image src={path} alt="" width={40} height={40} sizes="40px" loading="lazy" style={getSchoolLogoImageStyle(slug)} className="h-9 w-9 shrink-0 object-contain" /> : <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-xs font-bold text-white/65">{name.split(/\s+/).slice(0,3).map(part => part[0]).join("").toUpperCase()}</span>}
+    <span className="min-w-0">{name}</span>
+  </span>;
+}
+
 export default function WeeklyGameRow({
   game: g,
   now,
@@ -28,7 +39,7 @@ export default function WeeklyGameRow({
 }) {
   const p = getGamePresentation(g, now),
     byline = scoreAttributionText(g);
-  const hasScore = p.showScore || p.authoritativeLive;
+  const hasScore = p.showScore;
   const date = g.kickoff
     ? new Date(g.kickoff.includes("T") ? g.kickoff : g.kickoff + "T12:00:00Z")
     : null;
@@ -64,17 +75,19 @@ export default function WeeklyGameRow({
             : p.authoritativeLive
               ? `${p.label}${g.score?.period || g.score?.clock ? ` · ${liveGameContext(g.score?.period, g.score?.clock)}` : ""}`
               : p.label}
+          {g.classification ? ` · ${g.classification}` : ""}
+          {g.gameType === "playoff" && g.playoff?.round ? ` · ${g.playoff.round}` : ""}
           {g.gameType === "scrimmage" ? " · Scrimmage" : ""}
           {g.districtGame ? " · District" : ""}
         </p>
-        <div className="weekly-teams">
-          <span>{g.awayTeam ?? "Away Team"}</span>
+        <div className="weekly-teams items-center !gap-y-2">
+          <TeamIdentity slug={g.awaySchoolSlug} name={g.awayTeam ?? "Away Team"} />
           <strong>
-            {hasScore ? (g.awayScore ?? g.score?.away ?? "—") : ""}
+            {hasScore ? (g.awayScore ?? g.score?.away ?? "—") : "—"}
           </strong>
-          <span>{g.homeTeam ?? "Home Team"}</span>
+          <TeamIdentity slug={g.homeSchoolSlug} name={g.homeTeam ?? "Home Team"} />
           <strong>
-            {hasScore ? (g.homeScore ?? g.score?.home ?? "—") : ""}
+            {hasScore ? (g.homeScore ?? g.score?.home ?? "—") : "—"}
           </strong>
         </div>
         {g.resultType === "forfeit" && (
@@ -86,23 +99,28 @@ export default function WeeklyGameRow({
           <p className="weekly-meta">No contest</p>
         )}
         <p className="weekly-meta">
-          {kickoff}
+          <CalendarDays size={13} aria-hidden="true" className="mr-1 inline-block align-text-bottom" />{kickoff}
           {!g.kickoff?.includes("T") ? " · Time TBD" : ""}
           {followed && distance !== undefined ? " · Following" : ""}
           {distance !== undefined ? ` · ${distanceLabel(distance)}` : ""}
         </p>
         <p className="weekly-meta">
-          {g.locationInfo.locationQuality === "verified"
+          <MapPin size={13} aria-hidden="true" className="mr-1 inline-block align-text-bottom" />{g.locationInfo.locationQuality === "verified"
             ? `${g.locationInfo.venueName} · ${g.locationInfo.city}`
             : (g.venue ?? "Venue TBD")}
         </p>
         {byline && <p className="weekly-byline">{byline}</p>}
+        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-white/10 pt-2 text-xs text-white/70">
+          {!["verified_final","verified_exceptional","cancelled","postponed"].includes(p.kind) && broadcasts.some(l => l.type === "stream" || l.type === "tv") && <span className="inline-flex items-center gap-1"><Tv size={15} aria-hidden="true" />Video</span>}
+          {!["verified_final","verified_exceptional","cancelled","postponed"].includes(p.kind) && broadcasts.some(l => l.type === "radio") && <span className="inline-flex items-center gap-1"><Radio size={15} aria-hidden="true" />Radio</span>}
+          <span className="ml-auto inline-flex items-center gap-1 font-bold text-white">Game Center<ChevronRight size={14} aria-hidden="true" /></span>
+        </div>
       </Link>
       <div className="weekly-row-controls">
       <ShareAction {...gameShare(g, now)} className="weekly-share" />
       <details className="weekly-actions">
         <summary aria-label={`Actions for ${g.awayTeam} ${gameOpponentPrefix(g)} ${g.homeTeam}`}>
-          •••
+          <Ellipsis size={20} aria-hidden="true" />
         </summary>
         <div className="weekly-action-menu">
           <Link prefetch={false} href={detail} onClick={onNearbySelection} onAuxClick={e => {if (e.button === 1) onNearbySelection?.();}}>
@@ -122,7 +140,7 @@ export default function WeeklyGameRow({
               target="_blank"
               rel="noopener noreferrer"
             >
-              {l.type === "radio" ? "Listen Live" : "Watch Live"} →
+              {l.type === "radio" ? "Listen" : "Watch"} · {l.label}{l.type !== "radio" && /nfhsnetwork\.com/i.test(l.url) && !/subscription/i.test(l.label) ? " (Subscription)" : ""} →
             </a>
           ))}
           {(g.venueAddress ||
