@@ -51,6 +51,10 @@
       {
         "provider": "NFHS Network (Subscription)",
         "url": "https://www.nfhsnetwork.com/events/windthorst-windthorst-tx/gamd677ac6f38"
+      },
+      {
+        "provider": "NFHS Network / Dave Campbell’s (Subscription)",
+        "url": "https://www.nfhsnetwork.com/events/dave-campbells-texas-sports/gamca73d102fd"
       }
     ],
     "ticketUrl": null,
@@ -76,7 +80,12 @@
     "city": "Abilene",
     "state": "TX",
     "neutralSite": true,
-    "broadcastLinks": [],
+    "broadcastLinks": [
+      {
+        "provider": "NFHS Network (Subscription)",
+        "url": "https://www.nfhsnetwork.com/events/uil/gam8512ef380a"
+      }
+    ],
     "ticketUrl": null,
     "primarySource": "https://www.davecampbells.com/articles/2026/11/07/txhsfb-playoffs-game-times-and-locations",
     "secondarySource": "https://sanangelolive.com/news/sports/2026-11-28/west-texas-high-school-football-playoff-schedule-and-scores"
@@ -100,7 +109,12 @@
     "city": "Vernon",
     "state": "TX",
     "neutralSite": true,
-    "broadcastLinks": [],
+    "broadcastLinks": [
+      {
+        "provider": "NFHS Network (Subscription)",
+        "url": "https://www.nfhsnetwork.com/events/uil/gamce35540bf7"
+      }
+    ],
     "ticketUrl": "https://events.hometownticketing.com/boxoffice/vernonisd/L2VtYmVkL2V2ZW50LzQ3Mg==",
     "primarySource": "https://www.davecampbells.com/articles/2026/11/07/txhsfb-playoffs-game-times-and-locations",
     "secondarySource": "https://www.netsn.live/games?division=All&load=True&sportId=1&status=all&week=639319392000000000"
@@ -191,6 +205,10 @@
       {
         "provider": "NFHS Network (Subscription)",
         "url": "https://get.nfhsnetwork.com/events/uil/gameac89b6e38"
+      },
+      {
+        "provider": "Panhandle Panther News (School YouTube)",
+        "url": "https://youtube.com/@panhandlepanthernews"
       }
     ],
     "ticketUrl": null,
@@ -245,7 +263,12 @@
     "city": "San Marcos",
     "state": "TX",
     "neutralSite": true,
-    "broadcastLinks": [],
+    "broadcastLinks": [
+      {
+        "provider": "Dave Campbell’s Texas Football (Free)",
+        "url": "https://www.youtube.com/@DaveCampbells"
+      }
+    ],
     "ticketUrl": null,
     "primarySource": "https://www.davecampbells.com/articles/2026/11/07/txhsfb-playoffs-game-times-and-locations",
     "secondarySource": "https://txhsfb.net/?p=30405"
@@ -331,6 +354,10 @@
       {
         "provider": "NFHS Network (Subscription)",
         "url": "https://www.nfhsnetwork.com/events/uil/gam634f0a155f"
+      },
+      {
+        "provider": "NFHS Network (Subscription)",
+        "url": "https://www.nfhsnetwork.com/events/uil/gambf1015e79f"
       }
     ],
     "ticketUrl": null,
@@ -356,7 +383,12 @@
     "city": "Mesquite",
     "state": "TX",
     "neutralSite": true,
-    "broadcastLinks": [],
+    "broadcastLinks": [
+      {
+        "provider": "NFHS Network (Subscription)",
+        "url": "https://get.nfhsnetwork.com/events/uil/gam9b74ba9175"
+      }
+    ],
     "ticketUrl": null,
     "primarySource": "https://www.presspass.news/2026/11/29/uil-region-i-and-ii-texas-high-school-football-state-quarterfinal-playoff-pairings/",
     "secondarySource": "https://txhsfb.net/?p=30405"
@@ -384,6 +416,10 @@
       {
         "provider": "NFHS Network",
         "url": "https://get.nfhsnetwork.com/events/lorena-high-school-lorena-tx/gam052441e58e"
+      },
+      {
+        "provider": "NFHS Network / Dave Campbell’s (Subscription)",
+        "url": "https://www.nfhsnetwork.com/events/uil/gam7f30f9e0b2"
       }
     ],
     "ticketUrl": null,
@@ -409,7 +445,16 @@
     "city": "Cedar Creek",
     "state": "TX",
     "neutralSite": true,
-    "broadcastLinks": [],
+    "broadcastLinks": [
+      {
+        "provider": "Yoakum ISD Bulldog Network (School YouTube)",
+        "url": "https://www.youtube.com/@yoakumisd-bulldognetwork"
+      },
+      {
+        "provider": "NFHS Network (Subscription)",
+        "url": "https://www.nfhsnetwork.com/events/uil/gam7d7414f4be"
+      }
+    ],
     "ticketUrl": null,
     "primarySource": "https://www.davecampbells.com/articles/2026/11/07/txhsfb-playoffs-game-times-and-locations",
     "secondarySource": "https://www.bisdtx.org/departments/athletics/memorial-stadium"
@@ -433,7 +478,12 @@
     "city": "Royse City",
     "state": "TX",
     "neutralSite": true,
-    "broadcastLinks": [],
+    "broadcastLinks": [
+      {
+        "provider": "NFHS Network (Subscription)",
+        "url": "https://www.nfhsnetwork.com/events/uil/gamc5f3dc799f"
+      }
+    ],
     "ticketUrl": "https://events.hometownticketing.com/boxoffice/rcisd/L2VtYmVkL2V2ZW50LzExOTM%3D",
     "primarySource": "https://www.maypearlisd.org/calendar",
     "secondarySource": "https://www.presspass.news/2026/11/29/uil-region-i-and-ii-texas-high-school-football-state-quarterfinal-playoff-pairings/"
@@ -457,7 +507,17 @@
     "city": "Natchitoches",
     "state": "LA",
     "neutralSite": true,
-    "broadcastLinks": [],
+    "broadcastLinks": [
+      {
+        "provider": "Jefferson ISD (School YouTube)",
+        "url": "https://www.youtube.com/@BulldogsTV"
+      },
+      {
+        "provider": "SETXsports (Free Audio)",
+        "url": "https://www.setxsports.com/?broadcast=jefferson-newton",
+        "type": "radio"
+      }
+    ],
     "ticketUrl": null,
     "primarySource": "https://www.beaumontenterprise.com/sports/high-school/article/recap-newton-eagles-outlast-west-rusk-regional-22553819.php",
     "secondarySource": "https://txhsfb.net/?p=30405",
@@ -482,7 +542,12 @@
     "city": "Cuero",
     "state": "TX",
     "neutralSite": true,
-    "broadcastLinks": [],
+    "broadcastLinks": [
+      {
+        "provider": "NFHS Network (Subscription)",
+        "url": "https://www.nfhsnetwork.com/events/uil/gam2d6af2258f"
+      }
+    ],
     "ticketUrl": null,
     "primarySource": "https://core-docs.s3.amazonaws.com/east_bernard_isd_ar/live_feed_image/image/32515446/large_wk3xPPnG9HJAYZLfkVfcKw.png",
     "secondarySource": "https://www.davecampbells.com/articles/2026/11/07/txhsfb-playoffs-game-times-and-locations"
@@ -510,6 +575,10 @@
       {
         "provider": "NFHS Network",
         "url": "https://www.nfhsnetwork.com/events/springtown-high-school-springtown-tx/gam077f3cd1f4"
+      },
+      {
+        "provider": "NFHS Network Decatur Broadcast (Subscription)",
+        "url": "https://www.nfhsnetwork.com/events/uil/gam7a0cd80206"
       }
     ],
     "ticketUrl": null,
@@ -540,6 +609,10 @@
         "provider": "OnTheCall.net",
         "url": "https://onthecall.net/",
         "type": "radio"
+      },
+      {
+        "provider": "NFHS Network (Subscription)",
+        "url": "https://get.nfhsnetwork.com/events/uil/gam49c0c86e0e"
       }
     ],
     "ticketUrl": null,
@@ -623,7 +696,12 @@
     "city": "Spring",
     "state": "TX",
     "neutralSite": true,
-    "broadcastLinks": [],
+    "broadcastLinks": [
+      {
+        "provider": "NFHS Network (Subscription)",
+        "url": "https://www.nfhsnetwork.com/events/uil/gamde5995dd61"
+      }
+    ],
     "ticketUrl": null,
     "primarySource": "https://kogt.com/mustangs-move-on-2/",
     "secondarySource": "https://www.maxpreps.com/tx/football/game/madisonville-vs-west-orange-stark/12-4-2026/?c=ebe8fa59-fc54-4042-9f36-11ef87aad768"
@@ -647,7 +725,16 @@
     "city": "Hutto",
     "state": "TX",
     "neutralSite": true,
-    "broadcastLinks": [],
+    "broadcastLinks": [
+      {
+        "provider": "NFHS Network (Subscription)",
+        "url": "https://www.nfhsnetwork.com/events/uil/gamc55bc0e37f"
+      },
+      {
+        "provider": "NFHS Network Robinson Broadcast (Subscription)",
+        "url": "https://www.nfhsnetwork.com/events/uil/game4badfade4"
+      }
+    ],
     "ticketUrl": "https://events.hometownticketing.com/boxoffice/hutto/L2VtYmVkL2V2ZW50LzYzNg==",
     "primarySource": "https://events.hometownticketing.com/boxoffice/hutto/entity/schools/2",
     "secondarySource": "https://www.risdweb.org/live-feed/?page_no=1"

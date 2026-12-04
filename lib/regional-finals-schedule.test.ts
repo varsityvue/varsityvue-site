@@ -76,17 +76,21 @@ test("the regional final Game Centers expose verified, game-specific fan links",
     type: "stream",
     label: "NFHS Network (Subscription)",
     url: "https://www.nfhsnetwork.com/events/windthorst-windthorst-tx/gamd677ac6f38",
+  }, {
+    type: "stream",
+    label: "NFHS Network / Dave Campbell’s (Subscription)",
+    url: "https://www.nfhsnetwork.com/events/dave-campbells-texas-sports/gamca73d102fd",
   }]);
 
   const canadian = catalog.find(game => game.id === "2026-regional-final-3a-d2-i-1")!;
-  assert.deepEqual(canadian.mediaLinks, [{
+  assert.deepEqual(canadian.mediaLinks?.filter(link => link.type === "tickets"), [{
     type: "tickets",
     label: "Tickets",
     url: "https://events.hometownticketing.com/boxoffice/vernonisd/L2VtYmVkL2V2ZW50LzQ3Mg==",
   }]);
 
   const maypearl = catalog.find(game => game.id === "2026-regional-final-3a-d2-ii-1")!;
-  assert.deepEqual(maypearl.mediaLinks, [{
+  assert.deepEqual(maypearl.mediaLinks?.filter(link => link.type === "tickets"), [{
     type: "tickets",
     label: "Tickets",
     url: "https://events.hometownticketing.com/boxoffice/rcisd/L2VtYmVkL2V2ZW50LzExOTM%3D",
@@ -132,7 +136,7 @@ test("six additional regional finals expose subscription streams", () => {
 ];
   for (const [id, url] of expected) {
     const game = catalog.find(entry => entry.id === id)!;
-    assert.deepEqual(game.mediaLinks?.filter(link => link.type === "stream"), [{ type: "stream", label: "NFHS Network (Subscription)", url }]);
+    assert.ok(game.mediaLinks?.some(link => link.type === "stream" && link.label === "NFHS Network (Subscription)" && link.url === url), id);
   }
 });
 
@@ -255,5 +259,137 @@ test("the other 18 score slots reject conflicts and preserve prior registrations
     assert.deepEqual(await scoringActivity(), activity);
   } finally {
     await db.close();
+  }
+});
+
+// December 3: UIL quarterfinal directory and provider-confirmed destinations.
+test("verified quarterfinal additions retain each provider, media type and destination", () => {
+  const expected = [
+  [
+    "2026-regional-final-3a-d1-i-1",
+    "stream",
+    "NFHS Network (Subscription)",
+    "https://www.nfhsnetwork.com/events/uil/gam8512ef380a"
+  ],
+  [
+    "2026-regional-final-3a-d2-i-1",
+    "stream",
+    "NFHS Network (Subscription)",
+    "https://www.nfhsnetwork.com/events/uil/gamce35540bf7"
+  ],
+  [
+    "2026-regional-final-2a-d1-i-1",
+    "stream",
+    "Panhandle Panther News (School YouTube)",
+    "https://youtube.com/@panhandlepanthernews"
+  ],
+  [
+    "2026-regional-final-2a-d1-iv-1",
+    "stream",
+    "Dave Campbell’s Texas Football (Free)",
+    "https://www.youtube.com/@DaveCampbells"
+  ],
+  [
+    "2026-regional-final-3a-d1-ii-1",
+    "stream",
+    "NFHS Network (Subscription)",
+    "https://get.nfhsnetwork.com/events/uil/gam9b74ba9175"
+  ],
+  [
+    "2026-regional-final-3a-d1-iv-1",
+    "stream",
+    "Yoakum ISD Bulldog Network (School YouTube)",
+    "https://www.youtube.com/@yoakumisd-bulldognetwork"
+  ],
+  [
+    "2026-regional-final-3a-d1-iv-1",
+    "stream",
+    "NFHS Network (Subscription)",
+    "https://www.nfhsnetwork.com/events/uil/gam7d7414f4be"
+  ],
+  [
+    "2026-regional-final-3a-d2-ii-1",
+    "stream",
+    "NFHS Network (Subscription)",
+    "https://www.nfhsnetwork.com/events/uil/gamc5f3dc799f"
+  ],
+  [
+    "2026-regional-final-3a-d2-iii-1",
+    "stream",
+    "Jefferson ISD (School YouTube)",
+    "https://www.youtube.com/@BulldogsTV"
+  ],
+  [
+    "2026-regional-final-3a-d2-iii-1",
+    "radio",
+    "SETXsports (Free Audio)",
+    "https://www.setxsports.com/?broadcast=jefferson-newton"
+  ],
+  [
+    "2026-regional-final-3a-d2-iv-1",
+    "stream",
+    "NFHS Network (Subscription)",
+    "https://www.nfhsnetwork.com/events/uil/gam2d6af2258f"
+  ],
+  [
+    "2026-regional-final-4a-d1-i-1",
+    "stream",
+    "NFHS Network Decatur Broadcast (Subscription)",
+    "https://www.nfhsnetwork.com/events/uil/gam7a0cd80206"
+  ],
+  [
+    "2026-regional-final-4a-d1-ii-1",
+    "stream",
+    "NFHS Network (Subscription)",
+    "https://get.nfhsnetwork.com/events/uil/gam49c0c86e0e"
+  ],
+  [
+    "2026-regional-final-4a-d2-iii-1",
+    "stream",
+    "NFHS Network (Subscription)",
+    "https://www.nfhsnetwork.com/events/uil/gamde5995dd61"
+  ],
+  [
+    "2026-regional-final-4a-d2-iv-1",
+    "stream",
+    "NFHS Network (Subscription)",
+    "https://www.nfhsnetwork.com/events/uil/gamc55bc0e37f"
+  ],
+  [
+    "2026-regional-final-4a-d2-iv-1",
+    "stream",
+    "NFHS Network Robinson Broadcast (Subscription)",
+    "https://www.nfhsnetwork.com/events/uil/game4badfade4"
+  ]
+] as const;
+  for (const [id, type, label, url] of expected) {
+    const game = catalog.find(entry => entry.id === id);
+    assert.ok(game, id);
+    assert.equal(game.mediaLinks?.filter(link => link.url === url).length, 1, id);
+    assert.ok(game.mediaLinks?.some(link => link.type === type && link.label === label && link.url === url), id);
+  }
+});
+
+// UIL quarterfinal directory, Dec. 3; both feeds must remain accessible.
+test("Lorena–Columbus preserves the existing stream and adds the UIL-listed alternate", () => {
+  const game = catalog.find(entry => entry.id === "2026-regional-final-3a-d1-iii-1")!;
+  assert.ok(game.mediaLinks?.some(link => link.type === "stream" && link.url === "https://get.nfhsnetwork.com/events/lorena-high-school-lorena-tx/gam052441e58e"));
+  assert.equal(game.mediaLinks?.filter(link => link.url === "https://www.nfhsnetwork.com/events/uil/gam7f30f9e0b2").length, 1);
+  assert.ok(game.mediaLinks?.some(link => link.type === "stream" && link.label === "NFHS Network / Dave Campbell’s (Subscription)" && link.url === "https://www.nfhsnetwork.com/events/uil/gam7f30f9e0b2"));
+});
+
+// NFHS affiliate event, Dec. 3: same date, kickoff and neutral-site city.
+test("Windthorst–Santo retains the existing stream and adds the verified alternate", () => {
+  const game = catalog.find(entry => entry.id === "2026-regional-final-2a-d2-ii-1")!;
+  assert.ok(game.mediaLinks?.some(link => link.type === "stream" && link.url === "https://www.nfhsnetwork.com/events/windthorst-windthorst-tx/gamd677ac6f38"));
+  assert.equal(game.mediaLinks?.filter(link => link.url === "https://www.nfhsnetwork.com/events/dave-campbells-texas-sports/gamca73d102fd").length, 1);
+  assert.ok(game.mediaLinks?.some(link => link.type === "stream" && link.label === "NFHS Network / Dave Campbell’s (Subscription)" && link.url === "https://www.nfhsnetwork.com/events/dave-campbells-texas-sports/gamca73d102fd"));
+});
+
+// Both provider events match Dec. 4, 7 p.m. CST, Victoria, TX.
+test("Bremond–La Villa retains both distinct NFHS subscription events", () => {
+  const game = catalog.find(entry => entry.id === "2026-regional-final-2a-d2-iv-1")!;
+  for (const url of ["https://www.nfhsnetwork.com/events/uil/gam634f0a155f", "https://www.nfhsnetwork.com/events/uil/gambf1015e79f"]) {
+    assert.equal(game.mediaLinks?.filter(link => link.type === "stream" && link.label === "NFHS Network (Subscription)" && link.url === url).length, 1);
   }
 });
