@@ -41,6 +41,7 @@ export function weeklyGameDto(g: Game, games: Game[]): WeeklyGame {
     season: g.season,
     week: g.week,
     gameType: g.gameType,
+    playoff: g.playoff ? { round: g.playoff.round, region: g.playoff.region, division: g.playoff.division } : undefined,
     status: g.status,
     homeSchoolSlug: g.homeSchoolSlug,
     awaySchoolSlug: g.awaySchoolSlug,
