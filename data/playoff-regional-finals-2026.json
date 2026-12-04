@@ -238,6 +238,10 @@
       {
         "provider": "NFHS Network",
         "url": "https://www.nfhsnetwork.com/events/san-augustine-high-school-san-augustine-tx/gam13b9d853c8"
+      },
+      {
+        "provider": "NFHS Network San Augustine Broadcast (Subscription)",
+        "url": "https://get.nfhsnetwork.com/events/uil/gam2d0d9dbb65"
       }
     ],
     "ticketUrl": null,
