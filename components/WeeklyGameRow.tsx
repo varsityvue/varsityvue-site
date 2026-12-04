@@ -12,10 +12,10 @@ import { scoreAttributionText } from "@/lib/public-score-state";
 import { distanceLabel } from "@/lib/geo-distance";
 function TeamIdentity({ slug, name }: { slug?: string | null; name: string }) {
   const path = slug ? getSchoolLogoPath(slug) : undefined;
-  return <span className="flex min-w-0 items-center gap-2">
-    {path && slug ? <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden"><Image src={path} alt="" width={40} height={40} sizes="40px" loading="lazy" style={getSchoolLogoImageStyle(slug)} className="h-7 w-7 object-contain" /></span> : <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-xs font-bold text-white/65">{name.trim().split(/\s+/).slice(0,3).map(part => part[0]).join("").toUpperCase()}</span>}
-    <span className="min-w-0">{name}</span>
-  </span>;
+  return <div className="flex min-w-0 items-center gap-2">
+    {path && slug ? <div aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden"><Image src={path} alt="" width={40} height={40} sizes="40px" loading="lazy" style={getSchoolLogoImageStyle(slug)} className="h-7 w-7 object-contain" /></div> : <div aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-xs font-bold text-white/65">{name.trim().split(/\s+/).slice(0,3).map(part => part[0]).join("").toUpperCase()}</div>}
+    <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{name}</span>
+  </div>;
 }
 
 export default function WeeklyGameRow({
