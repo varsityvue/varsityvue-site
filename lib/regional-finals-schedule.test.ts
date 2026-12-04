@@ -393,3 +393,11 @@ test("Bremond–La Villa retains both distinct NFHS subscription events", () => 
     assert.equal(game.mediaLinks?.filter(link => link.type === "stream" && link.label === "NFHS Network (Subscription)" && link.url === url).length, 1);
   }
 });
+
+// Dec. 4: NFHS named San Augustine broadcast matches teams, kickoff and venue city.
+test("Carlisle–San Augustine preserves the original stream and adds the verified alternate", () => {
+  const game = catalog.find(entry => entry.id === "2026-regional-final-2a-d1-iii-1")!;
+  assert.ok(game.mediaLinks?.some(link => link.type === "stream" && link.url === "https://www.nfhsnetwork.com/events/san-augustine-high-school-san-augustine-tx/gam13b9d853c8"));
+  assert.equal(game.mediaLinks?.filter(link => link.url === "https://get.nfhsnetwork.com/events/uil/gam2d0d9dbb65").length, 1);
+  assert.ok(game.mediaLinks?.some(link => link.type === "stream" && link.label === "NFHS Network San Augustine Broadcast (Subscription)" && link.url === "https://get.nfhsnetwork.com/events/uil/gam2d0d9dbb65"));
+});
