@@ -39,7 +39,7 @@ export default function WeeklyGameRow({
 }) {
   const p = getGamePresentation(g, now),
     byline = scoreAttributionText(g);
-  const hasScore = p.showScore;
+  const hasScore = p.showScore || p.authoritativeLive;
   const date = g.kickoff
     ? new Date(g.kickoff.includes("T") ? g.kickoff : g.kickoff + "T12:00:00Z")
     : null;
@@ -83,11 +83,11 @@ export default function WeeklyGameRow({
         <div className="weekly-teams items-center !gap-y-2">
           <TeamIdentity slug={g.awaySchoolSlug} name={g.awayTeam ?? "Away Team"} />
           <strong>
-            {hasScore ? (g.awayScore ?? g.score?.away ?? "—") : "—"}
+            {hasScore ? (g.awayScore ?? g.score?.away ?? "—") : ""}
           </strong>
           <TeamIdentity slug={g.homeSchoolSlug} name={g.homeTeam ?? "Home Team"} />
           <strong>
-            {hasScore ? (g.homeScore ?? g.score?.home ?? "—") : "—"}
+            {hasScore ? (g.homeScore ?? g.score?.home ?? "—") : ""}
           </strong>
         </div>
         {g.resultType === "forfeit" && (
