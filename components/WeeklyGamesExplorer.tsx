@@ -335,6 +335,19 @@ export default function WeeklyGamesExplorer(props: Props) {
     e.preventDefault();
     update(updates);
   }
+  // Group only contiguous dates: preserve live-first, nearby distance and held refresh ordering.
+  function dateGroups(items: typeof rows) {
+    const groups: { label: string; rows: typeof rows }[] = [];
+    for (const item of items) {
+      const kickoff = item.game.kickoff;
+      const date = kickoff ? new Date(kickoff.includes("T") ? kickoff : kickoff + "T12:00:00Z") : null;
+      const label = date && Number.isFinite(date.getTime()) ? new Intl.DateTimeFormat("en-US", {weekday:"long", month:"long", day:"numeric", timeZone: kickoff?.includes("T") ? "America/Chicago" : "UTC"}).format(date) : "Date TBD";
+      const last = groups.at(-1);
+      if (last?.label === label) last.rows.push(item);
+      else groups.push({label, rows:[item]});
+    }
+    return groups;
+  }
   function row(r: (typeof rows)[number]) {
     return (
       <WeeklyGameRow
@@ -790,7 +803,7 @@ export default function WeeklyGamesExplorer(props: Props) {
                 ? "More games"
                 : "All Games"}
           </h2>
-          <div className="weekly-game-list">{other.map(row)}</div>
+          {params.mode === "nearby" || heldIds !== null ? <div className="weekly-game-list">{other.map(row)}</div> : dateGroups(other).map((group, index) => <div key={`${group.label}-${index}`} className="mb-4"><h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-white/60">{group.label}</h3><div className="weekly-game-list">{group.rows.map(row)}</div></div>)}
         </section>
       )}
       {rows.length === 0 && !unavailableEmpty && (params.mode === "all" || (gate.enabled && center)) && (
