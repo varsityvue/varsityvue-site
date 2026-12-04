@@ -13,7 +13,7 @@ import { distanceLabel } from "@/lib/geo-distance";
 function TeamIdentity({ slug, name }: { slug?: string | null; name: string }) {
   const path = slug ? getSchoolLogoPath(slug) : undefined;
   return <span className="flex min-w-0 items-center gap-2">
-    {path && slug ? <Image src={path} alt="" width={40} height={40} sizes="40px" loading="lazy" style={getSchoolLogoImageStyle(slug)} className="h-9 w-9 shrink-0 object-contain" /> : <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-xs font-bold text-white/65">{name.split(/\s+/).slice(0,3).map(part => part[0]).join("").toUpperCase()}</span>}
+    {path && slug ? <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden"><Image src={path} alt="" width={40} height={40} sizes="40px" loading="lazy" style={getSchoolLogoImageStyle(slug)} className="h-7 w-7 object-contain" /></span> : <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-xs font-bold text-white/65">{name.trim().split(/\s+/).slice(0,3).map(part => part[0]).join("").toUpperCase()}</span>}
     <span className="min-w-0">{name}</span>
   </span>;
 }
@@ -76,7 +76,7 @@ export default function WeeklyGameRow({
               ? `${p.label}${g.score?.period || g.score?.clock ? ` · ${liveGameContext(g.score?.period, g.score?.clock)}` : ""}`
               : p.label}
           {g.classification ? ` · ${g.classification}` : ""}
-          {g.gameType === "playoff" && g.playoff?.round ? ` · ${g.playoff.round}` : ""}
+          {g.gameType === "playoff" && g.playoff?.round ? ` · ${g.playoff.round}${g.playoff.region ? ` · ${g.playoff.region}` : ""}` : ""}
           {g.gameType === "scrimmage" ? " · Scrimmage" : ""}
           {g.districtGame ? " · District" : ""}
         </p>
