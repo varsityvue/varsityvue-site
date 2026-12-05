@@ -1,3 +1,6 @@
+import Image from "next/image";
+import { Tv, Radio, ChevronRight, MapPin, CalendarDays, Ellipsis } from "lucide-react";
+import { getSchoolLogoPath, getSchoolLogoImageStyle } from "@/data/school-logos";
 import { gameOpponentPrefix } from "@/lib/game-site-presentation";
 import Link from "next/link";
 import ShareAction from "./ShareAction";
@@ -7,6 +10,14 @@ import { getGamePresentation } from "@/lib/game-presentation";
 import { liveGameContext } from "@/lib/live-period";
 import { scoreAttributionText } from "@/lib/public-score-state";
 import { distanceLabel } from "@/lib/geo-distance";
+function TeamIdentity({ slug, name }: { slug?: string | null; name: string }) {
+  const path = slug ? getSchoolLogoPath(slug) : undefined;
+  return <div className="flex min-w-0 items-center gap-2">
+    {path && slug ? <div aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden"><Image src={path} alt="" width={40} height={40} sizes="40px" loading="lazy" style={getSchoolLogoImageStyle(slug)} className="h-7 w-7 object-contain" /></div> : <div aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-xs font-bold text-white/65">{name.trim().split(/\s+/).slice(0,3).map(part => part[0]).join("").toUpperCase()}</div>}
+    <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{name}</span>
+  </div>;
+}
+
 export default function WeeklyGameRow({
   game: g,
   now,
@@ -53,8 +64,8 @@ export default function WeeklyGameRow({
     ["live", "scheduled"].includes(g.status);
   return (
     <article data-game-id={g.id} className="weekly-row">
-      <Link prefetch={false} href={detail} onClick={onNearbySelection} onAuxClick={e => {if (e.button === 1) onNearbySelection?.();}} className="weekly-row-link">
-        <p className="weekly-status">
+      <Link prefetch={false} href={detail} onClick={onNearbySelection} onAuxClick={e => {if (e.button === 1) onNearbySelection?.();}} className="weekly-row-link !py-2">
+        <p className="weekly-status !mb-1 !gap-1">
           <span
             className={p.authoritativeLive ? "live-dot" : ""}
             aria-hidden="true"
@@ -64,15 +75,17 @@ export default function WeeklyGameRow({
             : p.authoritativeLive
               ? `${p.label}${g.score?.period || g.score?.clock ? ` · ${liveGameContext(g.score?.period, g.score?.clock)}` : ""}`
               : p.label}
+          {g.classification ? ` · ${g.classification.replace(/Division\s+II\b/i, "DII").replace(/Division\s+I\b/i, "DI")}` : ""}
           {g.gameType === "scrimmage" ? " · Scrimmage" : ""}
           {g.districtGame ? " · District" : ""}
         </p>
-        <div className="weekly-teams">
-          <span>{g.awayTeam ?? "Away Team"}</span>
+        {g.gameType === "playoff" && g.playoff?.round && <p className="weekly-meta mb-1 text-xs">{g.playoff.round}{g.playoff.region ? ` · ${/^Region\b/i.test(g.playoff.region) ? g.playoff.region : `Region ${g.playoff.region}`}` : ""}</p>}
+        <div className="weekly-teams items-center !gap-y-1 !mb-1">
+          <TeamIdentity slug={g.awaySchoolSlug} name={g.awayTeam ?? "Away Team"} />
           <strong>
             {hasScore ? (g.awayScore ?? g.score?.away ?? "—") : ""}
           </strong>
-          <span>{g.homeTeam ?? "Home Team"}</span>
+          <TeamIdentity slug={g.homeSchoolSlug} name={g.homeTeam ?? "Home Team"} />
           <strong>
             {hasScore ? (g.homeScore ?? g.score?.home ?? "—") : ""}
           </strong>
@@ -86,23 +99,28 @@ export default function WeeklyGameRow({
           <p className="weekly-meta">No contest</p>
         )}
         <p className="weekly-meta">
-          {kickoff}
+          <CalendarDays size={13} aria-hidden="true" className="mr-1 inline-block align-text-bottom" />{kickoff}
           {!g.kickoff?.includes("T") ? " · Time TBD" : ""}
           {followed && distance !== undefined ? " · Following" : ""}
           {distance !== undefined ? ` · ${distanceLabel(distance)}` : ""}
         </p>
         <p className="weekly-meta">
-          {g.locationInfo.locationQuality === "verified"
+          <MapPin size={13} aria-hidden="true" className="mr-1 inline-block align-text-bottom" />{g.locationInfo.locationQuality === "verified"
             ? `${g.locationInfo.venueName} · ${g.locationInfo.city}`
             : (g.venue ?? "Venue TBD")}
         </p>
-        {byline && <p className="weekly-byline">{byline}</p>}
+        {byline && <p className="weekly-byline !mt-1">{byline}</p>}
+        <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-white/10 pt-1 text-xs text-white/70">
+          {!["verified_final","verified_exceptional","cancelled","postponed"].includes(p.kind) && broadcasts.some(l => l.type === "stream" || l.type === "tv") && <span className="inline-flex items-center gap-1"><Tv size={15} aria-hidden="true" />Video</span>}
+          {!["verified_final","verified_exceptional","cancelled","postponed"].includes(p.kind) && broadcasts.some(l => l.type === "radio") && <span className="inline-flex items-center gap-1"><Radio size={15} aria-hidden="true" />Radio</span>}
+          <span className="ml-auto inline-flex items-center gap-1 font-bold text-white">Game Center<ChevronRight size={14} aria-hidden="true" /></span>
+        </div>
       </Link>
       <div className="weekly-row-controls">
       <ShareAction {...gameShare(g, now)} className="weekly-share" />
       <details className="weekly-actions">
         <summary aria-label={`Actions for ${g.awayTeam} ${gameOpponentPrefix(g)} ${g.homeTeam}`}>
-          •••
+          <Ellipsis size={20} aria-hidden="true" />
         </summary>
         <div className="weekly-action-menu">
           <Link prefetch={false} href={detail} onClick={onNearbySelection} onAuxClick={e => {if (e.button === 1) onNearbySelection?.();}}>
@@ -122,7 +140,7 @@ export default function WeeklyGameRow({
               target="_blank"
               rel="noopener noreferrer"
             >
-              {l.type === "radio" ? "Listen Live" : "Watch Live"} →
+              {l.type === "radio" ? "Listen" : "Watch"} · {l.label}{l.type !== "radio" && /nfhsnetwork\.com/i.test(l.url) && !/subscription/i.test(l.label) ? " (Subscription)" : ""} →
             </a>
           ))}
           {(g.venueAddress ||
