@@ -34,6 +34,19 @@ export function liveFreshness(verifiedAt: string | undefined, now: number) {
   return age >= LIVE_PENDING_MS ? "pending" : "fresh";
 }
 
+type VerifiedUpdate = Pick<Game, "status" | "publicScoreVerified" | "scoreVerifiedAt">;
+
+// An older replica response cannot reopen a reviewed final or rewind a newer LIVE score.
+export function supersededLiveUpdate(current: VerifiedUpdate, incoming: VerifiedUpdate) {
+  if (incoming.status !== "live" || !current.publicScoreVerified) return false;
+  if (current.status === "final") return true;
+  if (current.status !== "live") return false;
+  if (!incoming.publicScoreVerified) return true;
+  const previous = Date.parse(current.scoreVerifiedAt ?? "");
+  const next = Date.parse(incoming.scoreVerifiedAt ?? "");
+  return Number.isFinite(previous) && (!Number.isFinite(next) || next < previous);
+}
+
 export function nextFreshnessDeadline(games: readonly Game[], now: number) {
   let next = Infinity;
   for (const game of games) {

@@ -161,6 +161,19 @@ select public.submit_trusted_score_update('__attribution_deleted__',0,7,'live','
 reset role;
 delete from public.profiles where id=(select id from attribution_actors where label='B');
 select pg_temp.assert_attribution('__attribution_deleted__','none');
+-- A metadata-only edit must not renew a verified score.
+update public.game_state set updated_at=clock_timestamp()+interval '2 hours' where game_id='__attribution_live__';
+set local role anon;
+do $$ declare old_row jsonb; new_row jsonb; stamp timestamptz; begin
+ select to_jsonb(s) into old_row from public.public_score_states() s where game_id='__attribution_live__';
+ select to_jsonb(s) into new_row from public.public_score_states_v2() s where game_id='__attribution_live__';
+ select verified_at into strict stamp from public.public_game_state where game_id='__attribution_live__';
+ if new_row is null or (new_row - 'verified_at') is distinct from old_row
+   or stamp is null or (new_row->>'verified_at')::timestamptz is distinct from stamp then
+   raise exception 'Freshness must use the canonical verification instant and preserve the existing public contract';
+ end if;
+end $$;
+reset role;
 -- Exact public response allowlist, exercised under anonymous public authority.
 set local role anon;
 do $$ declare payload jsonb;key text;begin

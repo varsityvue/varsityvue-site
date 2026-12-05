@@ -67,7 +67,7 @@ export default function PlayoffBracketExperience({ games, asOf, gamesAndScores }
     </nav>
     {view === "team-path" && <TeamPlayoffPath games={games} asOf={asOf} selectedSchool={selectedSchool} onSelectSchool={selectSchool} />}
     {view === "brackets" && <div id="brackets">
-      <ConnectedPlayoffBracket key={selectedSchool} games={games} selectedSchool={selectedSchool} onSelectSchool={selectSchool} />
+      <ConnectedPlayoffBracket asOf={asOf} key={selectedSchool} games={games} selectedSchool={selectedSchool} onSelectSchool={selectSchool} />
       <details className="mt-4 rounded-xl border border-white/20 p-3">
         <summary className="cursor-pointer font-bold">Round-by-round bracket list</summary>
         <StatewideBracketExplorer games={games} selectedSchool={selectedSchool} />

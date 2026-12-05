@@ -115,11 +115,11 @@ export default async function GameLayout({ children, params }: GameLayoutProps) 
           <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 rounded-2xl border border-red-500/25 bg-black/35 px-4 py-3 shadow-[0_0_30px_rgba(139,16,32,0.18)] sm:px-5">
             <div className="min-w-0">
               <p className="text-[10px] font-black uppercase tracking-[0.2em] text-red-300">{presentation.label}</p>
-              <p className="mt-1 truncate text-sm font-black text-white sm:text-base">
+              <p className="mt-1 break-words text-sm font-black text-white sm:text-base">
                 {game.awayTeam ?? "Away"} {awayScore} <span className="mx-1 text-white/30">—</span> {game.homeTeam ?? "Home"} {homeScore}
               </p>
             </div>
-            <div className="shrink-0 text-right">
+            <div className="text-right">
               <p className="text-xs font-black uppercase tracking-[0.14em] text-white/75">
                 {presentation.freshness === "fresh" ? game.score?.period : null}
               </p>

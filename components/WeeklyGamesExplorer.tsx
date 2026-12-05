@@ -16,7 +16,7 @@ import {
   type WeeklyGame,
   type WeeklyParams,
 } from "@/lib/unified-games";
-import { nextFreshnessDeadline, getGamePresentation } from "@/lib/game-presentation";
+import { supersededLiveUpdate, nextFreshnessDeadline, getGamePresentation } from "@/lib/game-presentation";
 import { toDiscoveryGame } from "@/lib/game-location";
 import { pilotGate, NEARBY_RADII, PILOT_SEASON } from "@/lib/game-discovery";
 import type { GeographicPoint } from "@/lib/geo-distance";
@@ -181,7 +181,11 @@ export default function WeeklyGamesExplorer(props: Props) {
       )
         throw new Error("invalid");
       setHeldIds((old) => old ?? rows.map((r) => r.game.id));
-      setGames(data.games);
+      const previous = new Map(games.map(game => [game.id, game]));
+      setGames(data.games.map(game => {
+        const current = previous.get(game.id);
+        return current && supersededLiveUpdate(current, game) ? current : game;
+      }));
       setNow(data.fetchedAt);
       setFetchedAt(data.fetchedAt);
       setLoadStatus(data.scoreLoadStatus);
