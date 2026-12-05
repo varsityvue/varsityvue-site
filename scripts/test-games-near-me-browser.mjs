@@ -8,7 +8,7 @@ import { chromium } from 'playwright';
 const evidence = 'games-near-me-browser-evidence';
 mkdirSync(evidence, { recursive: true });
 const rows = [
-  { game_id: 'de-leon-at-hawley-2026-week-7', status: 'live', home_score: 7, away_score: 0, verified: true, period: '1st', clock: '08:00', kickoff_override: null, result_type: null, official_winner_school_slug: null, attribution_type: 'publisher', attribution_username: 'fixture_keeper' },
+  { game_id: 'de-leon-at-hawley-2026-week-7', status: 'live', verified_at: new Date().toISOString(), home_score: 7, away_score: 0, verified: true, period: '1st', clock: '08:00', kickoff_override: null, result_type: null, official_winner_school_slug: null, attribution_type: 'publisher', attribution_username: 'fixture_keeper' },
   { game_id: 'albany-at-stamford-2026-week-7', status: 'final', home_score: 7, away_score: 0, verified: true, period: null, clock: null, kickoff_override: null, result_type: 'played', official_winner_school_slug: 'stamford', attribution_type: 'verified', attribution_username: null },
 ];
 const api = http.createServer((req, res) => {

@@ -31,7 +31,7 @@ let api,app,browser;const results=[];let base=process.env.DISTRICT12_BASE_URL;
 if(base){const u=new URL(base);assert.equal(u.protocol,'https:');assert.ok(u.hostname==='varsityvue.com'||u.hostname==='www.varsityvue.com'||u.hostname.endsWith('.vercel.app'));}
 try{
  if(!base){
-  api=http.createServer((req,res)=>{res.setHeader('content-type','application/json');if(!['GET','HEAD'].includes(req.method)&&req.url!=='/rest/v1/rpc/public_score_states'){res.writeHead(405);res.end('{}');return;}res.end(JSON.stringify(req.url.startsWith('/rest/v1/rpc/public_score_states')?states:[]));});
+  api=http.createServer((req,res)=>{res.setHeader('content-type','application/json');if(!['GET','HEAD'].includes(req.method)&&req.url!=='/rest/v1/rpc/public_score_states_v2'){res.writeHead(405);res.end('{}');return;}res.end(JSON.stringify(req.url.startsWith('/rest/v1/rpc/public_score_states')?states:[]));});
   await new Promise(r=>api.listen(54329,'127.0.0.1',r));
   const fd=fs.openSync(evidence+'/app.log','w');
   app=spawn(process.execPath,['node_modules/next/dist/bin/next','start','--hostname','127.0.0.1','--port','3020'],{detached:true,env:{...process.env,NEXT_PUBLIC_SUPABASE_URL:'http://127.0.0.1:54329',NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'isolated-public',NEXT_TELEMETRY_DISABLED:'1'},stdio:['ignore',fd,fd]});base='http://127.0.0.1:3020';
