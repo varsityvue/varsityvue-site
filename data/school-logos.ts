@@ -8,6 +8,9 @@ export type SchoolLogo = {
 };
 
 export const schoolLogoBySlug: Record<string, SchoolLogo> = {
+  "beckville": { path: "/logos/schools/beckville.png" },
+  "stratford": { path: "/logos/schools/stratford.png" },
+  "west-sabine": { path: "/logos/schools/west-sabine.png" },
   // Owner-supplied playoff school logos.
   "canadian": { path: "/logos/schools/canadian.png" },
   "bells": { path: "/logos/schools/bells.png" },
