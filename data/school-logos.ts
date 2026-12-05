@@ -8,6 +8,27 @@ export type SchoolLogo = {
 };
 
 export const schoolLogoBySlug: Record<string, SchoolLogo> = {
+  // Owner-supplied playoff school logos.
+  "canadian": { path: "/logos/schools/canadian.png" },
+  "bells": { path: "/logos/schools/bells.png" },
+  "maypearl": { path: "/logos/schools/maypearl.png" },
+  "jefferson": { path: "/logos/schools/jefferson.png" },
+  "newton": { path: "/logos/schools/newton.png" },
+  "east-bernard": { path: "/logos/schools/east-bernard.png" },
+  "poth": { path: "/logos/schools/poth.png" },
+  "decatur": { path: "/logos/schools/decatur.png" },
+  "longview-pine-tree": { path: "/logos/schools/longview-pine-tree.png" },
+  "springtown": { path: "/logos/schools/springtown.png" },
+  "lindale": { path: "/logos/schools/lindale.png" },
+  "corpus-christi-calallen": { path: "/logos/schools/corpus-christi-calallen.png" },
+  "comal-davenport": { path: "/logos/schools/comal-davenport.png" },
+  "graham": { path: "/logos/schools/graham.png" },
+  "gilmer": { path: "/logos/schools/gilmer.png" },
+  "carthage": { path: "/logos/schools/carthage.png" },
+  "madisonville": { path: "/logos/schools/madisonville.png" },
+  "west-orange-stark": { path: "/logos/schools/west-orange-stark.png", glow: "subtle" },
+  "robinson": { path: "/logos/schools/robinson.png" },
+  "wimberley": { path: "/logos/schools/wimberley.png" },
   // Stafford MSD brand guide, Spartan Only / RGB - DIGITAL ONLY / SMSD-Spartan-RGB-CW.png
   "stafford": { path: "/logos/schools/stafford.png" },
   "bay-city": { path: "/logos/schools/bay-city.png" },
