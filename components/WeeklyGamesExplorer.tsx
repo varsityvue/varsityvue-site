@@ -16,7 +16,7 @@ import {
   type WeeklyGame,
   type WeeklyParams,
 } from "@/lib/unified-games";
-import { getGamePresentation } from "@/lib/game-presentation";
+import { nextFreshnessDeadline, getGamePresentation } from "@/lib/game-presentation";
 import { toDiscoveryGame } from "@/lib/game-location";
 import { pilotGate, NEARBY_RADII, PILOT_SEASON } from "@/lib/game-discovery";
 import type { GeographicPoint } from "@/lib/geo-distance";
@@ -85,6 +85,7 @@ export default function WeeklyGamesExplorer(props: Props) {
     ? heldIds.flatMap((id) => {
         const g = games.find((g) => g.id === id);
         const current = matched.find((r) => r.game.id === id);
+        if (g && params.filter === "live" && getGamePresentation(g, new Date(now)).freshness === "stale") return [];
         return g ? [current ?? { game: g, distance: undefined }] : [];
       })
     : matched;
@@ -116,6 +117,20 @@ export default function WeeklyGamesExplorer(props: Props) {
       ),
   );
   const displayNow = new Date(now);
+  // Anchor elapsed time to the server snapshot, even offline or with a skewed device clock.
+  useEffect(() => {
+    const anchor = Date.parse(fetchedAt || props.fetchedAt);
+    const started = performance.now();
+    let timer: ReturnType<typeof setTimeout>;
+    function schedule() {
+      const current = anchor + performance.now() - started;
+      setNow(new Date(current).toISOString());
+      const deadline = nextFreshnessDeadline(games, current);
+      if (deadline !== null) timer = setTimeout(schedule, Math.ceil(deadline - current));
+    }
+    schedule();
+    return () => clearTimeout(timer);
+  }, [games, fetchedAt, props.fetchedAt]);
   function update(updates: Partial<WeeklyParams>, replace = false) {
     const next = updateWeeklyParams(params, updates);
     generation.current++;

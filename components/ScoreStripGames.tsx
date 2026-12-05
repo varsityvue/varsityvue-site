@@ -65,7 +65,7 @@ export default function ScoreStripGames({ mode, games }: { mode: "finals" | "upc
                     isFinal ? "text-white/45" : "text-white/50"
                   }`}
                 >
-                  {isFinal ? "Final" : presentation.kind === "verified_live" ? liveGameContext(game.score?.period, game.score?.clock) : presentation.kind === "kickoff_window" ? "Kickoff window" : game.displayStatus}
+                  {isFinal ? "Final" : presentation.freshness === "pending" || presentation.freshness === "stale" ? presentation.label : presentation.kind === "verified_live" ? liveGameContext(game.score?.period, game.score?.clock) : presentation.kind === "kickoff_window" ? "Kickoff window" : game.displayStatus}
                 </span>
 
                 <TickerLogo slug={game.awaySchoolSlug} />

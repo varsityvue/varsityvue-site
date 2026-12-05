@@ -12,7 +12,7 @@ test("pilot is limited to exactly the five authorized schools", () => {
 });
 test("verified live takes priority; an unverified live report does not", () => {
   const final = game("final", { status: "final", kickoff: "2026-10-16T00:00:00Z" });
-  const live = game("live", { status: "live", publicScoreVerified: true, kickoff: "2026-10-18T11:00:00Z" });
+  const live = game("live", { status: "live", scoreVerifiedAt: now.toISOString(), publicScoreVerified: true, kickoff: "2026-10-18T11:00:00Z" });
   assert.equal(getHubGameFocus([final, live], "de-leon", now).featured?.id, "live");
   assert.equal(getHubGameFocus([final, { ...live, publicScoreVerified: false, kickoff: "2026-10-17T00:00:00Z" }], "de-leon", now).featured?.id, "final");
 });

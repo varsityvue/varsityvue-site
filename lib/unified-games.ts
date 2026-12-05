@@ -274,6 +274,7 @@ export function selectWeeklyGames(
     "verified_live",
     "kickoff_window",
     "scheduled",
+    "awaiting_score_update",
     "awaiting_verification",
     "postponed",
     "verified_final",

@@ -108,7 +108,7 @@ test("public DTO allowlist strips member/provenance and repository sources", () 
 });
 test("kickoff inferred LIVE never claims verified score coverage", () => {
   assert.equal(toDiscoveryGame({ ...original, status: "live", publicScoreVerified: undefined }, location).livePresentation, "kickoff_inferred");
-  assert.equal(toDiscoveryGame({ ...original, status: "live", publicScoreVerified: true }, location).livePresentation, "score_available");
+  assert.equal(toDiscoveryGame({ ...original, status: "live", publicScoreVerified: true, scoreVerifiedAt: "2026-10-03T00:00:00Z" }, location, new Date("2026-10-03T00:30:00Z")).livePresentation, "score_available");
 });
 test("client location is transient and discovery does not transmit it", () => {
   const client = readFileSync("components/WeeklyNearbyControls.tsx", "utf8");

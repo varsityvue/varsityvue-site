@@ -8,7 +8,12 @@ import { formatOverallRecord } from "./school-record-presentation";
 
 test("Game Center uses known-record formatting for both teams on both layouts", () => {
   const page = readFileSync("app/games/[gameId]/page.tsx", "utf8");
-  assert.equal((page.match(/record=\{formatOverallRecord\((away|home)Standing\)\}/g) ?? []).length, 4);
+  // Both viewports use the same two team blocks after the responsive scoreboard release.
+  for (const [home, team] of [[false, "awayTeamName"], [true, "homeTeamName"]] as const) {
+    assert.ok(page.includes(`<TeamBlock label={teamCaption(${home})} team={${team}}`));
+  }
+  assert.match(page, /const standing = isHome \? homeStanding : awayStanding/);
+  assert.match(page, /standing\?\.overallRecordKnown \? formatOverallRecord\(standing\) : undefined/);
   assert.doesNotMatch(page, /Standing\.overallWins/);
   const nocona = getStandingForSchoolFromGames("nocona", getGames());
   assert.equal(formatOverallRecord(completePostseasonStanding(nocona, getGames(), "nocona")), "—");

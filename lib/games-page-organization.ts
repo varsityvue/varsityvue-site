@@ -4,7 +4,7 @@ import { deduplicateGamesById, gamesInvolvingFollowedSchools } from '@/lib/follo
 export type GamesView = 'current' | 'completed';
 export type GamesParams = { view: GamesView; q: string; status: string; week: string; season: string };
 export const completedKinds = new Set<GamePresentationKind>(['verified_final','verified_exceptional','cancelled']);
-export const groupLabels: Record<GamePresentationKind,string> = { verified_live:'Verified LIVE', kickoff_window:'Kickoff window · live score unavailable', scheduled:'Upcoming games', awaiting_verification:'Results awaiting verification', postponed:'Postponed games', cancelled:'Cancelled matchups', verified_final:'Verified finals', verified_exceptional:'Verified completed outcomes' };
+export const groupLabels: Record<GamePresentationKind,string> = { awaiting_score_update:'Awaiting score update', verified_live:'Verified LIVE', kickoff_window:'Kickoff window · live score unavailable', scheduled:'Upcoming games', awaiting_verification:'Results awaiting verification', postponed:'Postponed games', cancelled:'Cancelled matchups', verified_final:'Verified finals', verified_exceptional:'Verified completed outcomes' };
 const scalar = (v: string | string[] | undefined) => typeof v === 'string' ? v : '';
 export function parseGamesParams(raw: Record<string,string|string[]|undefined>, games: readonly Game[]): GamesParams {
   const requestedStatus = ['all','upcoming','final','district'].includes(scalar(raw.status)) ? scalar(raw.status) : 'all';
@@ -36,7 +36,7 @@ export function selectGames(games: readonly Game[], p: GamesParams, followed: Re
   const effectiveWeek = incompatible ? 'all' : p.week || (p.q || p.view === 'completed' ? 'all':String(nextScheduled ?? weeks[0] ?? 'all'));
   // Default current view keeps unresolved and active games visible alongside the nearest upcoming slate.
   const selected = candidates.filter(matches).filter(g=>effectiveWeek === 'all' || String(g.week) === effectiveWeek || (!p.week && !p.q && p.view==='current' && getGamePresentation(g,now).kind !== 'scheduled'));
-  const order = ['verified_live','kickoff_window','scheduled','awaiting_verification','postponed','verified_final','verified_exceptional','cancelled'];
+  const order = ['verified_live','kickoff_window','scheduled','awaiting_score_update','awaiting_verification','postponed','verified_final','verified_exceptional','cancelled'];
   selected.sort((a,b)=>p.view==='completed' ? (b.week ?? -1)-(a.week ?? -1) || a.id.localeCompare(b.id) : order.indexOf(getGamePresentation(a,now).kind)-order.indexOf(getGamePresentation(b,now).kind) || (Date.parse(a.kickoff ?? '')||Infinity)-(Date.parse(b.kickoff ?? '')||Infinity) || a.id.localeCompare(b.id));
   const followedGames = gamesInvolvingFollowedSchools(selected,followed);
   const following = followedGames.slice(0,4); const shown = new Set(followedGames.map(g=>g.id));

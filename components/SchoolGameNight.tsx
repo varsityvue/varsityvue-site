@@ -26,7 +26,7 @@ export default function SchoolGameNight({ school, focus, games = [] }: { school:
   return <section aria-label={`${school.name} game night`} className="overflow-hidden rounded-2xl border border-white/15 bg-white/[0.04]" style={{ boxShadow: `inset 4px 0 ${school.colors.primary}` }}>
     <div className="grid gap-5 p-5 sm:p-6 md:grid-cols-[minmax(0,1fr)_minmax(0,0.7fr)]">
       <div className="min-w-0">
-        <p className="text-xs font-black uppercase tracking-[0.18em] text-white/70">{presentation?.kind === "verified_live" ? "Live now" : presentation?.kind === "kickoff_window" ? "Game night" : featured?.status === "final" ? "Latest result" : "Next game"}</p>
+        <p className="text-xs font-black uppercase tracking-[0.18em] text-white/70">{presentation?.freshness === "stale" ? "Last reported score" : presentation?.kind === "verified_live" ? "Live now" : presentation?.kind === "kickoff_window" ? "Game night" : featured?.status === "final" ? "Latest result" : "Next game"}</p>
         {featured ? <>
           <p className="mt-2 text-xs font-bold text-white/70">{enhancedFinal && featured.publicScoreVerified === false ? "Result awaiting verification" : presentation?.label} · {gameDate(featured)}</p>
           <h2 className="mt-3 break-words text-xl font-black leading-tight sm:text-2xl">{featured.awayTeam} {gameOpponentPrefix(featured)} {featured.homeTeam}</h2>
@@ -40,7 +40,7 @@ export default function SchoolGameNight({ school, focus, games = [] }: { school:
             })}
           </dl> : showScore ? <p className="mt-3 text-4xl font-black tabular-nums"><span className="sr-only">{featured.awayTeam} </span>{featured.awayScore ?? featured.score?.away}<span className="px-3 text-white/50">–</span><span className="sr-only">{featured.homeTeam} </span>{featured.homeScore ?? featured.score?.home}</p> : null}
           {presentation?.kind === "verified_exceptional" && <p className="mt-3 font-bold">{featured.resultType === "forfeit" ? "Forfeit" : "No contest"}</p>}
-          {presentation?.kind === "verified_live" && <p className="mt-2 text-sm text-white/80">{liveGameContext(featured.score?.period, featured.score?.clock)}</p>}
+          {presentation?.freshness === "fresh" && <p className="mt-2 text-sm text-white/80">{liveGameContext(featured.score?.period, featured.score?.clock)}</p>}
           {!enhancedFinal && <ScoreAttribution game={featured} detail />}
           <Link href={`/games/${featured.id}`} className="mt-4 inline-flex min-h-11 items-center rounded-xl border border-white/25 bg-white/10 px-4 text-sm font-bold hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Game Center →</Link>
         </> : <p className="mt-3 text-sm text-white/70">No game is currently listed. Check back for schedule updates.</p>}

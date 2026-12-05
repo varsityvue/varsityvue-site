@@ -1,3 +1,5 @@
+import ScoreFreshnessBoundary from "@/components/ScoreFreshnessBoundary";
+import { getGamePresentation } from "@/lib/game-presentation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -100,7 +102,7 @@ function getDistrictGameStatus(game: DistrictGame) {
     return `${game.awayScore}-${game.homeScore} Final`;
   }
 
-  if (game.status === "live") return "Live";
+  if (game.status === "live") return getGamePresentation(game).label;
   if (game.status === "scheduled") return "Result Pending";
   return "Upcoming";
 }
@@ -205,6 +207,7 @@ export default async function DistrictPage({ params }: DistrictPageProps) {
 
   return (
     <main className="min-h-screen bg-[var(--vv-bg)] text-white">
+      <ScoreFreshnessBoundary games={allDistrictGames} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(districtSchema) }}

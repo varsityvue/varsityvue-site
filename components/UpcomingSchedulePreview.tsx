@@ -1,3 +1,4 @@
+import { getGamePresentation } from "@/lib/game-presentation";
 import { gameSiteLabel } from "@/lib/game-site-presentation";
 import Link from "next/link";
 import { isTeamHubV2Pilot } from "@/lib/team-hub-pilot";
@@ -106,7 +107,7 @@ export default async function UpcomingSchedulePreview({ schoolSlug, theme }: Pro
     const enhanced = isTeamHubV2Pilot(schoolSlug);
     const todayKey = getCentralDateKey(new Date());
     const schoolGames = await getDynamicGamesForSchool(schoolSlug);
-    const hasLiveGame = schoolGames.some((game) => game.status === "live");
+    const hasLiveGame = schoolGames.some((game) => getGamePresentation(game).authoritativeLive);
     const upcoming = schoolGames
         .filter((game) => isStillUpcoming(game, todayKey, enhanced))
         .sort((a, b) => getGameTimestamp(a) - getGameTimestamp(b));

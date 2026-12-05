@@ -3,6 +3,7 @@ import type { Game } from "@/types/platform";
 export type GamePresentationKind =
   | "scheduled"
   | "kickoff_window"
+  | "awaiting_score_update"
   | "verified_live"
   | "awaiting_verification"
   | "verified_final"
@@ -13,6 +14,7 @@ export type GamePresentationKind =
 export type GamePresentation = {
   kind: GamePresentationKind;
   label: string;
+  freshness?: "fresh" | "pending" | "stale";
   authoritativeLive: boolean;
   authoritativeScore: boolean;
   showScore: boolean;
@@ -20,6 +22,29 @@ export type GamePresentation = {
 
 const KICKOFF_WINDOW_MS = 4 * 60 * 60 * 1000;
 const CENTRAL_TIME_ZONE = "America/Chicago";
+
+export const LIVE_PENDING_MS = 60 * 60_000;
+export const LIVE_STALE_MS = 120 * 60_000;
+
+export function liveFreshness(verifiedAt: string | undefined, now: number) {
+  // Require an absolute instant. A missing offset otherwise uses the device's timezone.
+  const timestamp = verifiedAt && /T.*(?:Z|[+-]\d{2}:?\d{2})$/i.test(verifiedAt) ? Date.parse(verifiedAt) : NaN;
+  const age = now - timestamp;
+  if (!Number.isFinite(age) || age < 0 || age >= LIVE_STALE_MS) return "stale";
+  return age >= LIVE_PENDING_MS ? "pending" : "fresh";
+}
+
+export function nextFreshnessDeadline(games: readonly Game[], now: number) {
+  let next = Infinity;
+  for (const game of games) {
+    if (game.status !== "live" || !game.publicScoreVerified || !game.scoreVerifiedAt) continue;
+    const freshness = liveFreshness(game.scoreVerifiedAt, now);
+    if (freshness === "stale") continue;
+    const elapsedLimit = freshness === "fresh" ? LIVE_PENDING_MS : LIVE_STALE_MS;
+    next = Math.min(next, Date.parse(game.scoreVerifiedAt) + elapsedLimit);
+  }
+  return Number.isFinite(next) ? next : null;
+}
 
 function exactKickoffTimestamp(game: Pick<Game, "kickoff">): number | null {
   if (!game.kickoff?.includes("T")) return null;
@@ -74,10 +99,12 @@ export function getGamePresentation(game: Game, now = new Date()): GamePresentat
 
   const score = hasNumericScore(game);
   if (game.status === "live" && game.publicScoreVerified === true) {
+    const freshness = liveFreshness(game.scoreVerifiedAt, now.getTime());
     return {
-      kind: "verified_live",
-      label: score ? "LIVE · verified score" : "LIVE · verified status",
-      authoritativeLive: true,
+      freshness,
+      kind: freshness === "stale" ? "awaiting_score_update" : "verified_live",
+      label: freshness === "stale" ? "Awaiting score update" : freshness === "pending" ? "LIVE · Update pending" : score ? "LIVE · verified score" : "LIVE · verified status",
+      authoritativeLive: freshness !== "stale",
       authoritativeScore: score,
       showScore: score,
     };

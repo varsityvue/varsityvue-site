@@ -20,7 +20,7 @@ export type DiscoveryGame = {
   homeSchoolSlug?: string; awaySchoolSlug?: string; kickoff?: string;
   status: GameStatus; gameType: GameType; districtGame: boolean;
   homeScore?: number; awayScore?: number; period?: string; clock?: string;
-  livePresentation: "score_available" | "kickoff_inferred" | null;
+  livePresentation: "score_available" | "pending" | "stale" | "kickoff_inferred" | null;
   location: GameLocation;
 };
 

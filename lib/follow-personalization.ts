@@ -1,6 +1,7 @@
+import { liveFreshness } from "./game-presentation";
 import type { Game, School } from "@/types/platform";
 
-export type FollowGame = Pick<Game, "id" | "status" | "kickoff" | "homeSchoolSlug" | "awaySchoolSlug" | "publicScoreVerified">;
+export type FollowGame = Pick<Game, "id" | "status" | "kickoff" | "homeSchoolSlug" | "awaySchoolSlug" | "publicScoreVerified" | "scoreVerifiedAt">;
 
 export function isSchoolFollowed(slug: string | undefined, followed: ReadonlySet<string>) {
   return Boolean(slug && followed.has(slug));
@@ -32,7 +33,7 @@ function gameTime(game: Pick<FollowGame, "kickoff">) {
 
 function gameRank(game: FollowGame, now: number) {
   const time = gameTime(game);
-  if (game.status === "live" && game.publicScoreVerified === true) return 0;
+  if (game.status === "live" && game.publicScoreVerified === true) return liveFreshness(game.scoreVerifiedAt, now) === "stale" ? 3 : 0;
   if (game.status === "live" || game.status === "upcoming" || (game.status === "scheduled" && time !== null && time > now)) return 1;
   if (game.status === "final") return 2;
   return 3;
@@ -108,7 +109,7 @@ export function relevantFollowedGames<T extends FollowGame>(
     year: "numeric", month: "2-digit", day: "2-digit", timeZone: "America/Chicago",
   }).format(new Date(now));
   return orderFollowedGames(gamesInvolvingFollowedSchools(games, followed).filter((game) => {
-    if (game.status === "live") return true;
+    if (game.status === "live") return gameRank(game, now) < 3;
     if (!game.kickoff) return false;
     const dateOnly = !game.kickoff.includes("T");
     const timestamp = Date.parse(dateOnly ? `${game.kickoff}T12:00:00Z` : game.kickoff);
