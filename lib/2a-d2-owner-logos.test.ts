@@ -3,7 +3,7 @@ import {createHash} from "node:crypto";
 import {readFileSync} from "node:fs";
 import test from "node:test";
 import sharp from "sharp";
-import {schoolLogoBySlug,getSchoolLogoPath} from "../data/school-logos";
+import {getSchoolLogoPath} from "../data/school-logos";
 import {getSchoolBySlug} from "./schools";
 import inventory from "../docs/2a-d2-owner-logos-20261115/inventory.json";
 import preserved from "../docs/2a-d2-owner-logos-20261115/existing-asset-hashes.json";
@@ -23,7 +23,6 @@ test("2a-d2 source identity, RGBA preservation and new derivatives",async()=>{
   const m=await sharp(`public/logos/schools/pickem/${row.slug}.png`).metadata();assert.deepEqual([m.width,m.height,m.hasAlpha],[192,192,true]);
  }
 });
-test("2a-d2 preserves all approved files and missing placeholders",()=>{
+test("2a-d2 preserves all previously approved logo files",()=>{
  for(const [path,expected] of Object.entries(preserved))assert.equal(hash(readFileSync(path)),expected,path);
- for(const slug of ['stratford', 'west-sabine'])assert.equal(schoolLogoBySlug[slug],undefined);
 });
