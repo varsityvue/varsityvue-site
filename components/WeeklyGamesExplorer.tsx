@@ -81,7 +81,7 @@ export default function WeeklyGamesExplorer(props: Props) {
     new Date(now),
     gate.enabled ? center : null,
   );
-  const rows = heldIds
+  const heldRows = heldIds
     ? heldIds.flatMap((id) => {
         const g = games.find((g) => g.id === id);
         const current = matched.find((r) => r.game.id === id);
@@ -89,6 +89,10 @@ export default function WeeklyGamesExplorer(props: Props) {
         return g ? [current ?? { game: g, distance: undefined }] : [];
       })
     : matched;
+  // A verified resumption must re-enter a LIVE-only view even when other rows are held.
+  const rows = heldIds && params.filter === "live"
+    ? [...heldRows, ...matched.filter(({ game }) => !heldIds.includes(game.id))]
+    : heldRows;
   const coverageSnapshot = useMemo(() => ({games, heldIds, now}), [games, heldIds, now]);
   const coverage = useCoverageEpisode(center, JSON.stringify([params.season, params.week, params.mode, params.radius, params.q, params.filter, params.classification, params.district, params.following, params.current, params.verified]), coverageSnapshot,
     () => center && gate.enabled ? buildWeeklySearchSummary(games, center, center.source, params, followed, new Date(now), rows.map(r => r.game), heldIds !== null) : null);
@@ -112,9 +116,8 @@ export default function WeeklyGamesExplorer(props: Props) {
     (g) =>
       String(g.season) === params.season &&
       (params.week === "all" || String(g.week) === params.week) &&
-      ["verified_live", "kickoff_window"].includes(
-        getGamePresentation(g, new Date(now)).kind,
-      ),
+      // Preserve the existing refresh cadence for resumptions without counting stale games as LIVE.
+      ((g.status === "live" && g.publicScoreVerified) || getGamePresentation(g, new Date(now)).kind === "kickoff_window"),
   );
   const displayNow = new Date(now);
   // Anchor elapsed time to the server snapshot, even offline or with a skewed device clock.
