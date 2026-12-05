@@ -36,12 +36,28 @@ test("48 owner assets resolve to exact catalog identities with transparent, read
   }
 });
 
-test("all previously approved asset files stay byte-identical; Beckville keeps its fallback", () => {
+test("the final three 2A logos resolve to transparent school and Pick 'Em assets", async () => {
+  for (const slug of ["beckville", "stratford", "west-sabine"]) {
+    const school = getSchoolBySlug(slug);
+    assert.ok(school);
+    assert.equal(school.slug, slug);
+    assert.equal(school.classification.conference, "2A");
+    const path = `/logos/schools/${slug}.png`;
+    assert.equal(getSchoolLogoPath(slug), path);
+    const image = sharp(`public${path}`);
+    const { width, height, hasAlpha } = await image.metadata();
+    assert.ok(hasAlpha && Math.max(width, height) <= 512);
+    const { min, max } = (await image.stats()).channels[3];
+    assert.deepEqual([min, max], [0, 255]);
+    const pickem = await sharp(`public${getPickemLogoPath(slug)}`).metadata();
+    assert.deepEqual([pickem.width, pickem.height, pickem.hasAlpha], [192, 192, true]);
+    assert.ok(renderToStaticMarkup(<ProgramLogo school={school} />).includes(path));
+    assert.ok(renderToStaticMarkup(<SchoolBadge school={school} preferLogo />).includes(path));
+  }
+});
+
+test("all previously approved asset files stay byte-identical", () => {
   for (const [path, expected] of Object.entries(preserved)) assert.equal(hash(readFileSync(path)), expected, path);
-  assert.equal(schoolLogoBySlug.beckville, undefined);
-  const school = getSchoolBySlug("beckville");
-  assert.ok(school);
-  assert.ok(!renderToStaticMarkup(<ProgramLogo school={school} />).includes("/logos/schools/beckville"));
   for (const alias of ["carlisle", "leon", "pewitt", "union-grove", "highland-park", "johnson-city"]) {
     assert.equal(schoolLogoBySlug[alias], undefined, `no duplicate ${alias} registry identity`);
   }
