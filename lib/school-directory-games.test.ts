@@ -23,7 +23,7 @@ const prior: Game = {
   id: "prior",
   status: "final",
   kickoff: "2026-11-27",
-  publicScoreVerified: true,
+  scoreVerifiedAt: now.toISOString(), publicScoreVerified: true,
   homeScore: 21,
   awayScore: 0,
 };

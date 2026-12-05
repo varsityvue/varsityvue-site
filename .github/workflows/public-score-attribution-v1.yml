@@ -69,7 +69,7 @@ jobs:
           reset role;
           update public.game_state set kickoff_override=now()-interval '1 minute' where game_id='goldthwaite-at-miles-2026-week-6';
           SQL
-          PGPASSWORD=postgres psql -X -At -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54322 -U postgres -d postgres -c "select jsonb_agg(s) from public.public_score_states() s where game_id='goldthwaite-at-miles-2026-week-6'" > "$RUNNER_TEMP/attribution-browser-fixture.json"
+          PGPASSWORD=postgres psql -X -At -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54322 -U postgres -d postgres -c "select jsonb_agg(s) from public.public_score_states_v2() s where game_id='goldthwaite-at-miles-2026-week-6'" > "$RUNNER_TEMP/attribution-browser-fixture.json"
       - name: Responsive mounted-page verification
         env:
           ATTRIBUTION_BROWSER_FIXTURE: ${{ runner.temp }}/attribution-browser-fixture.json

@@ -1,3 +1,4 @@
+import ScoreFreshnessBoundary from "@/components/ScoreFreshnessBoundary";
 import { compareGameChronology } from "@/lib/recent-results";
 import { completePostseasonStanding } from "@/lib/playoff-record-presentation";
 import type { Metadata } from "next";
@@ -84,6 +85,7 @@ export default async function SchoolPage({ params, searchParams }: { params: Pro
 
   return (
     <main className="min-h-screen bg-[var(--vv-bg)] text-white">
+      <ScoreFreshnessBoundary games={dynamicGames.filter(g => g.homeSchoolSlug === slug || g.awaySchoolSlug === slug)} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schoolSchema) }} />
       <SchoolHero enhanced={teamHubV2Pilot} followUnavailable={followFailed} school={school} games={dynamicGames} isAuthenticated={Boolean(userId)} isFollowing={isFollowing} finishFollowing={Boolean(userId) && !isFollowing && followParams.finishFollow === school.slug} followMessage={isFollowing && followParams.followed === school.slug ? `You’re now following ${school.name}.` : !isFollowing && followParams.unfollowed === school.slug ? `You are no longer following ${school.name}.` : Boolean(userId) && !isFollowing && followParams.finishFollow === school.slug ? followParams.followError === "1" ? "Authentication succeeded, but the follow still needs your confirmation." : `Authentication succeeded. Select Finish Following to follow ${school.name}.` : ""} />
       <SchoolSubnav schoolSlug={school.slug} districtSlug={districtSlug} theme={theme} />

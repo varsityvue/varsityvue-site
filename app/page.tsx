@@ -1,3 +1,4 @@
+import ScoreFreshnessBoundary from "@/components/ScoreFreshnessBoundary";
 import { Archive, Activity, ListOrdered, ChartNoAxesCombined, Tv, Radio, ChevronRight } from "lucide-react";
 import { formatPlayoffKickoff, getPlayoffSchedule } from "@/lib/playoffs";
 import type { Metadata } from "next";
@@ -124,6 +125,7 @@ export default async function Home() {
         period: game.score?.period ?? null,
         clock: game.score?.clock ?? null,
         verified: true,
+        verified_at: game.scoreVerifiedAt,
         kickoff_override: game.kickoff ?? null,
         result_type: game.resultType ?? null,
         official_winner_school_slug: game.officialWinnerSchoolSlug ?? null,
@@ -208,6 +210,7 @@ export default async function Home() {
 
   return (
     <main className="min-h-screen bg-[var(--vv-bg)] text-white">
+      <ScoreFreshnessBoundary games={dynamicGames} />
       <h1 className="sr-only">Texas High School Football Scores, Schedules, Standings and Local Coverage</h1>
 
       <section className="px-4 pt-4 sm:px-6 lg:px-8"><div className="mx-auto max-w-[1440px]"><SchoolSearch schools={schools} compact /></div></section>

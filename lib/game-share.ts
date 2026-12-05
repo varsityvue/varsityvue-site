@@ -8,7 +8,7 @@ export function gameShare(game: WeeklyGame, now: Date) {
   const matchup = `${game.awayTeam ?? "Away Team"} ${gameOpponentPrefix(game)} ${game.homeTeam ?? "Home Team"}`;
   const lines = [p.label];
   if (p.authoritativeScore) lines[0] = `${p.label} — ${game.awayTeam} ${game.awayScore ?? game.score?.away}, ${game.homeTeam} ${game.homeScore ?? game.score?.home}`;
-  if (p.authoritativeLive && (game.score?.period || game.score?.clock)) lines.push(liveGameContext(game.score?.period, game.score?.clock));
+  if (p.freshness === "fresh" && (game.score?.period || game.score?.clock)) lines.push(liveGameContext(game.score?.period, game.score?.clock));
   lines.push(`${matchup}${game.week === undefined ? "" : ` · Week ${game.week}`}`);
   if (game.resultType === "forfeit") lines.push(`Forfeit${game.winnerName ? ` · Winner: ${game.winnerName}` : ""}`);
   if (game.resultType === "no_contest") lines.push("No contest");

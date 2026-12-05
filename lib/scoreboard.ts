@@ -1,12 +1,12 @@
-import { getScoreAttribution } from "@/lib/public-score-state";
-import { getGames, normalizeGameStatus } from "@/lib/games";
+import { applyGameState } from "@/lib/resolve-game-score-state";
+import { getGames } from "@/lib/games";
 import { getGamePresentation, isVerifiedLiveGame } from "@/lib/game-presentation";
 import type { Game } from "@/types/platform";
 
 const CENTRAL_TIME_ZONE = "America/Chicago";
 
 export type ScoreboardGame = Game & {
-  displayStatus: "Upcoming" | "Kickoff window" | "Live" | "Final" | "Result pending" | "Postponed" | "Cancelled";
+  displayStatus: "Upcoming" | "Kickoff window" | "Live" | "Awaiting score update" | "LIVE · Update pending" | "Final" | "Result pending" | "Postponed" | "Cancelled";
   isFeatured: boolean;
 };
 
@@ -18,6 +18,7 @@ export type DynamicScoreState = {
   period: string | null;
   clock: string | null;
   verified: boolean;
+  verified_at?: string | null;
   kickoff_override?: string | null;
   attribution_type?: string;
   attribution_username?: string | null;
@@ -100,6 +101,8 @@ function isUpcomingByScheduleDate(game: Game, now = new Date()) {
 
 function getDisplayStatus(game: Game): ScoreboardGame["displayStatus"] {
   const presentation = getGamePresentation(game);
+  if (presentation.freshness === "pending") return "LIVE · Update pending";
+  if (presentation.kind === "awaiting_score_update") return "Awaiting score update";
   if (presentation.kind === "verified_live") return "Live";
   if (presentation.kind === "kickoff_window") return "Kickoff window";
   if (presentation.kind === "verified_final" || presentation.kind === "verified_exceptional") return "Final";
@@ -156,25 +159,10 @@ function applyDynamicScoreState(game: Game, states?: DynamicScoreStateMap): Game
     ? (state.status as Game["status"])
     : game.status;
 
-  return normalizeGameStatus({
-    ...game,
-    status,
-    scoreAttribution: getScoreAttribution({ ...state, status }),
-    publicScoreVerified: true,
-    kickoff: state.kickoff_override ?? game.kickoff,
-    homeScore: state.home_score ?? game.homeScore,
-    awayScore: state.away_score ?? game.awayScore,
-    resultType: state.result_type ?? game.resultType,
-    officialWinnerSchoolSlug: state.official_winner_school_slug ?? game.officialWinnerSchoolSlug,
-    score:
-      state.home_score !== null && state.away_score !== null
-        ? {
-            home: state.home_score,
-            away: state.away_score,
-            period: state.period ?? undefined,
-            clock: state.clock ?? undefined,
-          }
-        : game.score,
+  return applyGameState(game, {
+    ...state, status, kickoff_override: state.kickoff_override ?? null,
+    result_type: state.result_type ?? null,
+    official_winner_school_slug: state.official_winner_school_slug ?? null,
   });
 }
 

@@ -9,14 +9,14 @@ const origin='http://127.0.0.1:3019';const id='00000000-0000-4000-8000-000000000
 const payload={sub:id,aud:'authenticated',role:'authenticated',iat:Math.floor(Date.now()/1000),exp:Math.floor(Date.now()/1000)+3600};const body=[{alg:'HS256',typ:'JWT'},payload].map(x=>Buffer.from(JSON.stringify(x)).toString('base64url')).join('.');const session={access_token:`${body}.${createHmac('sha256','fixture-only').update(body).digest('base64url')}`,refresh_token:'fixture',expires_at:payload.exp,expires_in:3600,token_type:'bearer',user:{id,aud:'authenticated',role:'authenticated',app_metadata:{},user_metadata:{}}};
 let mode='normal';let writes=0;
 const rows=[
- {game_id:'de-leon-at-hawley-2026-week-7',status:'live',home_score:0,away_score:0,verified:true},
+ {game_id:'de-leon-at-hawley-2026-week-7',status:'live',verified_at:new Date().toISOString(),home_score:0,away_score:0,verified:true},
  {game_id:'albany-at-stamford-2026-week-7',status:'final',home_score:7,away_score:0,verified:true,result_type:'played'},
  {game_id:'anson-at-cisco-2026-week-7',status:'postponed',verified:true},
  {game_id:'comanche-at-millsap-2026-week-7',status:'cancelled',verified:true},
  {game_id:'crawford-at-hubbard-2026-week-7',status:'final',verified:true,result_type:'forfeit',official_winner_school_slug:'hubbard'},
  {game_id:'eastland-at-clifton-2026-week-7',status:'scheduled',verified:true,kickoff_override:new Date(Date.now()-3600000).toISOString()},
  {game_id:'hamlin-at-goldthwaite-2026-week-7',status:'final',verified:true,result_type:'no_contest'},
- {game_id:'merkel-at-jacksboro-2026-week-7',status:'live',verified:true},
+ {game_id:'merkel-at-jacksboro-2026-week-7',status:'live',verified_at:new Date().toISOString(),verified:true},
 ];
 const api=http.createServer((req,res)=>{res.setHeader('Content-Type','application/json');const path=req.url;const send=x=>res.end(JSON.stringify(x));if(path.startsWith('/auth/v1/user'))return send(session.user);if(req.method==='POST'&&!path.startsWith('/rest/v1/rpc/public_score_states'))writes++;
  if(mode==='failure'&&(path.includes('public_score_states')||path.includes('public_game_state')||path.includes('school_follows'))){res.statusCode=503;return send({message:'Isolated unavailable fixture'});}

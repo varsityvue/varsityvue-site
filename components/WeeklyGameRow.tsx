@@ -72,7 +72,7 @@ export default function WeeklyGameRow({
           />
           {moved
             ? "Final · moved to Completed"
-            : p.authoritativeLive
+            : p.freshness === "fresh"
               ? `${p.label}${g.score?.period || g.score?.clock ? ` · ${liveGameContext(g.score?.period, g.score?.clock)}` : ""}`
               : p.label}
           {g.classification ? ` · ${g.classification.replace(/Division\s+II\b/i, "DII").replace(/Division\s+I\b/i, "DI")}` : ""}
@@ -90,6 +90,11 @@ export default function WeeklyGameRow({
             {hasScore ? (g.homeScore ?? g.score?.home ?? "—") : ""}
           </strong>
         </div>
+        {p.freshness && g.scoreVerifiedAt && Number.isFinite(Date.parse(g.scoreVerifiedAt)) && (
+          <p className="weekly-meta text-xs">Last verified <time dateTime={g.scoreVerifiedAt}>{new Intl.DateTimeFormat("en-US", {
+            timeZone: "America/Chicago", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short",
+          }).format(new Date(g.scoreVerifiedAt))}</time></p>
+        )}
         {g.resultType === "forfeit" && (
           <p className="weekly-meta">
             Forfeit{g.winnerName ? ` · Winner: ${g.winnerName}` : ""}

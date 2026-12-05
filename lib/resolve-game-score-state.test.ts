@@ -29,3 +29,18 @@ test('an incomplete final cannot splice a previous live score into an advancing 
  assert.deepEqual(applyGameState(live,state({home_score:21,away_score:null})),live);
  assert.deepEqual(applyGameState(live,state({home_score:null,away_score:21})),live);
 });
+
+test("refresh, unrelated edits, fan submissions and late LIVE payloads cannot renew a score or reopen a final", () => {
+  const scoreVerifiedAt = "2026-12-05T02:00:00Z";
+  const live = {...game, status: "live" as const, scoreVerifiedAt, publicScoreVerified: true};
+  const now = new Date("2026-12-05T04:05:00Z");
+  for (const incoming of [state({ status: "live", verified_at: scoreVerifiedAt }),
+    state({ status: "live", verified_at: "2026-12-05T01:00:00Z" }),
+    state({ status: "live", verified: false, verified_at: now.toISOString() })]) {
+    assert.equal(getGamePresentation(applyGameState(live, incoming), now).label, "Awaiting score update");
+  }
+  const update = state({ status: "live", verified_at: now.toISOString(), home_score: 0, away_score: 0 });
+  assert.equal(getGamePresentation(applyGameState(live, update), now).freshness, "fresh");
+  const final = applyGameState(live, state());
+  assert.equal(getGamePresentation(applyGameState(final, update), now).kind, "verified_final");
+});

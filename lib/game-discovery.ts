@@ -40,11 +40,11 @@ export function nearbyGames(games: readonly DiscoveryGame[], center: GeographicP
   const primary = (g: DiscoveryGame) => ["live", "upcoming"].includes(g.status);
   const eligible = inRadius.filter(g => filter === "final" ? g.status === "final" : primary(g));
   const matching = eligible.filter(g => {
-    if (filter === "live" && g.status !== "live") return false;
+    if (filter === "live" && !(g.status === "live" && (g.livePresentation === "score_available" || g.livePresentation === "pending"))) return false;
     if (filter === "upcoming" && g.status !== "upcoming") return false;
     if (filter === "district" && !g.districtGame) return false;
     return `${g.awayTeam} ${g.homeTeam} ${g.location.locationQuality === "verified" ? g.location.venueName + " " + g.location.city : ""} week ${g.week}`.toLowerCase().includes(query.trim().toLowerCase());
-  }).sort((a, b) => (a.status === "live" ? 0 : 1) - (b.status === "live" ? 0 : 1)
+  }).sort((a, b) => (a.status === "live" && a.livePresentation !== "stale" ? 0 : 1) - (b.status === "live" && b.livePresentation !== "stale" ? 0 : 1)
     || a.distance - b.distance || (Date.parse(a.kickoff ?? "") || Infinity) - (Date.parse(b.kickoff ?? "") || Infinity)
     || a.gameId.localeCompare(b.gameId));
   return { games: matching, nearbyCount: eligible.length, unresolved: slate.length - located.length };

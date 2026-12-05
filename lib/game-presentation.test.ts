@@ -33,7 +33,7 @@ test("timing-only kickoff window never claims live authority or score", () => {
 });
 
 test("verified live 0-0 remains a legitimate authoritative score", () => {
-  const game = { ...base, status: "live" as const, publicScoreVerified: true, homeScore: 0, awayScore: 0 };
+  const game = { ...base, status: "live" as const, scoreVerifiedAt: "2026-10-02T19:59:00-05:00", publicScoreVerified: true, homeScore: 0, awayScore: 0 };
   const presentation = getGamePresentation(game, at("2026-10-02T20:00:00-05:00"));
   assert.equal(presentation.kind, "verified_live");
   assert.equal(presentation.authoritativeScore, true);
@@ -41,7 +41,7 @@ test("verified live 0-0 remains a legitimate authoritative score", () => {
 });
 
 test("verified LIVE remains live beyond the four-hour window", () => {
-  const game = { ...base, status: "live" as const, publicScoreVerified: true, homeScore: 21, awayScore: 14 };
+  const game = { ...base, status: "live" as const, scoreVerifiedAt: "2026-10-03T00:05:00-05:00", publicScoreVerified: true, homeScore: 21, awayScore: 14 };
   assert.equal(getGamePresentation(game, at("2026-10-03T00:30:00-05:00")).kind, "verified_live");
 });
 
@@ -94,4 +94,30 @@ test("unverified playoff finals remain pending consistently across public surfac
   assert.equal(pending.authoritativeScore, false);
   assert.equal(getGamePresentation({ ...final, publicScoreVerified: true }).kind, "verified_final");
   assert.equal(getGamePresentation({ ...final, resultType: "forfeit" }).kind, "awaiting_verification");
+});
+
+const verifiedAt = "2026-12-05T05:45:00Z";
+const verified = { ...base, kickoff: "2026-12-04", status: "live" as const, publicScoreVerified: true,
+  scoreVerifiedAt: verifiedAt, awayScore: 0, homeScore: 0 };
+for (const [elapsed, expected, active] of [
+  [0, "fresh", true], [3599999, "fresh", true], [3600000, "pending", true],
+  [7199999, "pending", true], [7200000, "stale", false], [86400000, "stale", false],
+] as const) {
+  test(`verified score age ${elapsed} ms across Central midnight`, () => {
+    const now = new Date(Date.parse(verifiedAt) + elapsed);
+    for (const period of ["Weather delay", "Halftime", "OT", "Suspended", "Interrupted"]) {
+      const p = getGamePresentation({ ...verified, score: { home: 0, away: 0, period } }, now);
+      assert.equal(p.freshness, expected);
+      assert.equal(p.authoritativeLive, active);
+      assert.equal(p.showScore, true);
+    }
+  });
+}
+test("missing, ambiguous, malformed and future timestamps keep scores visible outside LIVE", () => {
+  for (const scoreVerifiedAt of [undefined, "", "yesterday", "2026-12-05", "2026-12-05T05:45:00", "2026-12-06T00:00:00Z"]) {
+    const p = getGamePresentation({ ...verified, scoreVerifiedAt }, new Date(verifiedAt));
+    assert.equal(p.label, "Awaiting score update");
+    assert.equal(p.showScore, true);
+    assert.equal(p.authoritativeLive, false);
+  }
 });

@@ -21,10 +21,10 @@ function gameDetails(game: Game | undefined, schoolSlug: string) {
   const opponent = isHome ? game.awayTeam : game.homeTeam;
   const matchup = `${isHome ? "vs" : "at"} ${opponent ?? "Opponent TBD"}`;
   const presentation = getGamePresentation(game);
-  if (presentation.kind === "verified_live") {
+  if (presentation.freshness) {
     const own = isHome ? game.homeScore ?? game.score?.home : game.awayScore ?? game.score?.away;
     const other = isHome ? game.awayScore ?? game.score?.away : game.homeScore ?? game.score?.home;
-    return { label: "Live · verified", detail: `${matchup}${presentation.showScore && own !== undefined && other !== undefined ? ` · ${own}–${other}` : ""}` };
+    return { label: presentation.label, detail: `${matchup}${presentation.showScore && own !== undefined && other !== undefined ? ` · ${own}–${other}` : ""}` };
   }
   if (presentation.kind === "kickoff_window") {
     return { label: "Kickoff window", detail: `${matchup} · live score unavailable` };

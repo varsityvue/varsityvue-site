@@ -16,7 +16,7 @@ const schools = ["alpha", "beta", "gamma", "delta", "empty"].map((slug) => ({
   slug, name: slug.toUpperCase(),
 }) as School);
 const game = (id: string, status: FollowGame["status"], kickoff: string | undefined, awaySchoolSlug = "alpha", homeSchoolSlug = "beta"): FollowGame =>
-  ({ id, status, kickoff, awaySchoolSlug, homeSchoolSlug, publicScoreVerified: status === "live" ? true : undefined });
+  ({ id, status, kickoff, awaySchoolSlug, homeSchoolSlug, scoreVerifiedAt: new Date(now).toISOString(), publicScoreVerified: status === "live" ? true : undefined });
 
 test("empty follows, one follow, and both teams followed yield one game", () => {
   const match = game("a", "live", "2026-09-28T18:00:00Z");

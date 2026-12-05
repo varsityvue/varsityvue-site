@@ -52,6 +52,7 @@ const rows = [
   {
     game_id: "de-leon-at-hawley-2026-week-7",
     status: "live",
+    verified_at: new Date().toISOString(),
     home_score: 0,
     away_score: 0,
     verified: true,
@@ -98,6 +99,7 @@ const rows = [
   {
     game_id: "merkel-at-jacksboro-2026-week-7",
     status: "live",
+    verified_at: new Date().toISOString(),
     verified: true,
   },
 ];
@@ -107,7 +109,7 @@ const api = http.createServer((req, res) => {
   const send = (x) => res.end(JSON.stringify(x));
   if (
     ["POST", "PUT", "PATCH", "DELETE"].includes(req.method) &&
-    !(req.method === "POST" && new URL(path,"http://127.0.0.1:54329").pathname === "/rest/v1/rpc/public_score_states")
+    !(req.method === "POST" && new URL(path,"http://127.0.0.1:54329").pathname === "/rest/v1/rpc/public_score_states_v2")
   )
     writes++;
   if (directoryFollowFixture && path.includes('/rest/v1/school_follows') && req.method === 'POST') {
@@ -1205,6 +1207,7 @@ try {
   rows[0] = {
     ...rows[0],
     status: "live",
+    verified_at: new Date().toISOString(),
     attribution_type: "publisher",
     attribution_username: "friday_fan",
   };
