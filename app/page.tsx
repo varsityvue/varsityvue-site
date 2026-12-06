@@ -1,6 +1,7 @@
 import ScoreFreshnessBoundary from "@/components/ScoreFreshnessBoundary";
-import { Archive, Activity, ListOrdered, ChartNoAxesCombined, Tv, Radio, ChevronRight } from "lucide-react";
-import { formatPlayoffKickoff, getPlayoffSchedule } from "@/lib/playoffs";
+import { Archive, Activity, ListOrdered, ChartNoAxesCombined } from "lucide-react";
+import { HomePlayoffs } from "@/components/HomePlayoffs";
+import { homeFootballSeason } from "@/lib/home-football-season";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { featureDestination, getActiveHomepageFeature } from "@/lib/homepage-feature";
@@ -8,7 +9,7 @@ import HomeEditorialSpotlight from "@/components/HomeEditorialSpotlight";
 
 import { getSchools, getSchoolBySlug } from "@/lib/schools";
 import { getScoreboardGames, type DynamicScoreState } from "@/lib/scoreboard";
-import { getDynamicGames } from "@/lib/dynamic-games";
+import { getDynamicGamesSnapshot } from "@/lib/dynamic-games";
 import { getVisibleGamePreview } from "@/data/game-previews";
 import { getPublishedGamePreview } from "@/lib/articles";
 import { getStandingForSchoolFromGames } from "@/lib/standings";
@@ -103,14 +104,13 @@ function getMatchupTeamNameSize(teamNames: string[]) {
 
 export default async function Home() {
   const schools = getSchools();
-  const [dynamicGames, followState, feature] = await Promise.all([
-    getDynamicGames(),
+  const [{ games: dynamicGames, scoreLoadStatus }, followState, feature] = await Promise.all([
+    getDynamicGamesSnapshot(),
     getCurrentUserFollowedSchoolSlugs(),
     getActiveHomepageFeature(),
   ]);
-  const upcomingPlayoffs = getPlayoffSchedule(dynamicGames)
-    .filter(({ presentation }) => presentation.kind === "scheduled")
-    .slice(0, 3);
+  const policy = homeFootballSeason(dynamicGames, feature, new Date(), scoreLoadStatus !== "failed");
+  const postseason = ["playoffs", "gap", "complete"].includes(policy.phase);
   const followedTeams = followState.schoolSlugs.size
     ? orderFollowedSchoolsForHome(schools, dynamicGames.filter((game) => game.gameType !== "bye" && game.gameType !== "scrimmage"), followState.schoolSlugs, followState.loadedAt)
     : [];
@@ -132,41 +132,16 @@ export default async function Home() {
       }]),
   );
 
-  // During the postseason, retire the regular-season hero without mutating
-  // the production editorial-feature record. Preserve historical game pages.
-  const playoffFeature = {
-    id: -1,
-    season: 2026,
-    week: 12,
-    feature_type: "playoff_preview" as const,
-    eyebrow: "2026 Texas High School Football",
-    headline: "Playoff Central",
-    description: "The regular season is over. Follow postseason matchups, schedules and results for VarsityVue schools on the road to state.",
-    image_path: null,
-    article_slug: null,
-    destination_path: "/playoffs",
-    cta_label: "Explore Playoffs",
-    game_id: null,
-    active: true,
+  const offseason = policy.phase === "offseason";
+  const fallbackFeature = {
+    id: -1, active: true, season: policy.season, week: 0, feature_type: "general_feature" as const,
+    eyebrow: offseason ? "VarsityVue Legacy" : "Texas High School Football",
+    headline: offseason ? "Every program has a story." : "Your Friday night companion.",
+    description: offseason ? "Explore documented program history, school hubs and past results." : "Find your team, follow the scores and explore local coverage.",
+    destination_path: offseason ? "/legacy" : "/schools", cta_label: offseason ? "Explore Legacy" : "Explore Schools",
+    image_path: null, article_slug: null, game_id: null,
   };
-  const month = Number(new Intl.DateTimeFormat("en-US", { month: "numeric", timeZone: "America/Chicago" }).format(new Date()));
-  const year = Number(new Intl.DateTimeFormat("en-US", { year: "numeric", timeZone: "America/Chicago" }).format(new Date()));
-  const offseason = month >= 1 && month <= 7;
-  const fallbackFeature = offseason ? {
-    ...playoffFeature, season: year, feature_type: "general_feature" as const,
-    eyebrow: "VarsityVue Legacy", headline: "Every program has a story.",
-    description: "Explore documented program history, school hubs and past results.",
-    destination_path: "/legacy", cta_label: "Explore Legacy",
-  } : {
-    ...playoffFeature, season: year, feature_type: "general_feature" as const,
-    eyebrow: "Texas High School Football", headline: "Your Friday night companion.",
-    description: "Find your team, follow the scores and explore local coverage.",
-    destination_path: "/schools", cta_label: "Explore Schools",
-  };
-  const inPlayoffs = month >= 11 && getPlayoffSchedule(dynamicGames).some(({ game, presentation }) => game.season === year && ["scheduled", "verified_live", "kickoff_window"].includes(presentation.kind));
-  const activeFeature = feature?.active && feature.season === year && !offseason && (!inPlayoffs || feature.feature_type !== "game_of_the_week") && (feature.feature_type !== "playoff_preview" || inPlayoffs)
-    ? feature : inPlayoffs ? playoffFeature : fallbackFeature;
-
+  const activeFeature = policy.feature ?? fallbackFeature;
   const featuredGame = activeFeature.feature_type === "game_of_the_week" && feature
     ? getScoreboardGames(dynamicState).find((game) => game.id === feature.game_id)
     : undefined;
@@ -175,7 +150,7 @@ export default async function Home() {
   const featuredRankings = featuredGame?.id === "goldthwaite-at-stamford-2026-week-10"
     ? { away: 6, home: 10 }
     : undefined;
-  const featureHref = activeFeature === playoffFeature ? "/playoffs" : activeFeature === fallbackFeature ? fallbackFeature.destination_path : featuredArticle && activeFeature.feature_type === "game_of_the_week" ? `/coverage/${featuredArticle.slug}` : featureDestination(activeFeature);
+  const featureHref = activeFeature === fallbackFeature ? fallbackFeature.destination_path : featuredArticle && activeFeature.feature_type === "game_of_the_week" ? `/coverage/${featuredArticle.slug}` : featureDestination(activeFeature);
   const featuredPreview = featuredGame ? getVisibleGamePreview(featuredGame) : undefined;
 
   const featuredHomeSchool = featuredGame?.homeSchoolSlug
@@ -221,7 +196,7 @@ export default async function Home() {
       <ScoreStrip />
       <section className="border-b border-white/10 bg-[linear-gradient(120deg,#050505_0%,#090909_52%,#000_100%)] px-4 py-4 sm:px-6 sm:py-5 lg:px-8">
         <div className="mx-auto max-w-[1440px]">
-          <div className="relative overflow-hidden rounded-[1.6rem] border border-white/10 bg-[#080808] shadow-2xl sm:rounded-[2rem]">
+          {postseason ? <HomePlayoffs state={policy} scoresAvailable={scoreLoadStatus !== "failed"} /> : <div className="relative overflow-hidden rounded-[1.6rem] border border-white/10 bg-[#080808] shadow-2xl sm:rounded-[2rem]">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(139,16,32,0.18),transparent_34%),linear-gradient(115deg,rgba(0,0,0,0.98),rgba(0,0,0,0.82)_55%,rgba(0,0,0,0.96))]" />
             <div className="relative z-10 p-3.5 sm:p-7 lg:p-9">
               <div className={activeFeature.feature_type === "playoff_preview" ? "hidden" : "flex justify-center"}>
@@ -294,34 +269,7 @@ export default async function Home() {
                 </div>
               )}
             </div>
-          </div>
-
-          {upcomingPlayoffs.length > 0 && (
-            <section className="mt-4 rounded-2xl border border-white/15 bg-white/[0.04] p-4" aria-labelledby="home-playoff-schedule">
-              <div className="flex flex-wrap items-center justify-between gap-x-4">
-                <h2 id="home-playoff-schedule" className="text-lg font-black">Next playoff games</h2>
-                <Link href="/playoffs#schedule" className="inline-flex min-h-11 items-center text-sm font-bold underline underline-offset-4">Full playoff schedule →</Link>
-              </div>
-              <ul className="grid gap-2 sm:grid-cols-3">
-                {upcomingPlayoffs.map(({ game }) => (
-                  <li key={game.id}>
-                    <Link href={`/games/${game.id}`} className="block rounded-xl border border-white/10 p-3 hover:bg-white/10 focus-visible:outline-2">
-                      <span className="block text-xs text-white/70">{formatPlayoffKickoff(game.kickoff)}</span>
-                      {([{slug: game.awaySchoolSlug, name: game.awayTeam}, {slug: game.homeSchoolSlug, name: game.homeTeam}]).map((team, index) => {
-                        const school = team.slug ? getSchoolBySlug(team.slug) : undefined;
-                        return <div key={index} className="mt-2 flex min-w-0 items-center gap-2">{school && <ProgramLogo school={school} size="xs" className="!h-9 !w-9 !rounded-lg !p-1 !shadow-none" />}<span className="min-w-0 flex-1 text-sm font-bold">{team.name ?? "Opponent TBD"}</span></div>;
-                      })}
-                      <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-white/10 pt-2 text-xs text-white/70">
-                        {(game.mediaLinks ?? []).some(link => link.type === "stream" || link.type === "tv") && <span className="inline-flex items-center gap-1"><Tv size={15} aria-hidden="true" />Video</span>}
-                        {(game.mediaLinks ?? []).some(link => link.type === "radio") && <span className="inline-flex items-center gap-1"><Radio size={15} aria-hidden="true" />Radio</span>}
-                        <span className="ml-auto inline-flex items-center gap-1 font-bold text-white">Game Center <ChevronRight size={15} aria-hidden="true" /></span>
-                      </div>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
+          </div>}
 
           <section className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3" aria-label="Explore VarsityVue">
             {[
@@ -340,7 +288,7 @@ export default async function Home() {
       </section>
 
       <FeaturedSchoolSpotlight />
-      {upcomingPlayoffs.length === 0 && <FeaturedMatchups />}
+      {policy.phase === "regular" && <FeaturedMatchups />}
       <FeaturedCoverage />
       <HomeMembershipCta />
       <section className="border-t border-white/10 bg-[#090909] px-4 py-5 sm:px-6 lg:px-8" aria-labelledby="home-screen-heading">

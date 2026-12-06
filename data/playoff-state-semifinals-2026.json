@@ -1,0 +1,355 @@
+[
+  {
+    "gameId": "2026-state-semifinal-2a-d1-1",
+    "season": 2026,
+    "division": "2A-D1",
+    "regions": [
+      "I",
+      "II"
+    ],
+    "bracketOrderSchoolSlugs": [
+      "panhandle",
+      "muenster"
+    ],
+    "awaySchoolSlug": null,
+    "homeSchoolSlug": null,
+    "homeAwayConfirmed": false,
+    "date": "2026-12-10",
+    "kickoff": "2026-12-10T18:00:00-06:00",
+    "venue": "Fair Park Stadium",
+    "city": "Childress",
+    "state": "TX",
+    "neutralSite": true,
+    "broadcastLinks": [
+      {
+        "provider": "NFHS Network (Subscription)",
+        "url": "https://www.nfhsnetwork.com/events/panhandle-high-school-panhandle-tx/gamf87753be49"
+      }
+    ],
+    "ticketLinks": [],
+    "primarySource": "https://www.uiltexas.org/football/playoff-brackets/2AD1",
+    "secondarySource": "https://www.presspass.news/2026/12/06/2026-uil-texas-high-school-football-state-semifinal-playoff-pairings/",
+    "detailSource": "https://www.muensterisd.net/district-information/district-calendars"
+  },
+  {
+    "gameId": "2026-state-semifinal-2a-d1-2",
+    "season": 2026,
+    "division": "2A-D1",
+    "regions": [
+      "III",
+      "IV"
+    ],
+    "bracketOrderSchoolSlugs": [
+      "san-augustine",
+      "shiner"
+    ],
+    "awaySchoolSlug": null,
+    "homeSchoolSlug": null,
+    "homeAwayConfirmed": false,
+    "date": "2026-12-10",
+    "kickoff": "2026-12-10T19:00:00-06:00",
+    "venue": "Randall Reed Stadium",
+    "city": "New Caney",
+    "state": "TX",
+    "neutralSite": true,
+    "broadcastLinks": [],
+    "ticketLinks": [],
+    "primarySource": "https://www.uiltexas.org/football/playoff-brackets/2AD1",
+    "secondarySource": "https://www.presspass.news/2026/12/06/2026-uil-texas-high-school-football-state-semifinal-playoff-pairings/",
+    "detailSource": "https://txhsfb.net/?p=30656"
+  },
+  {
+    "gameId": "2026-state-semifinal-2a-d2-1",
+    "season": 2026,
+    "division": "2A-D2",
+    "regions": [
+      "I",
+      "II"
+    ],
+    "bracketOrderSchoolSlugs": [
+      "gruver",
+      "windthorst"
+    ],
+    "awaySchoolSlug": null,
+    "homeSchoolSlug": null,
+    "homeAwayConfirmed": false,
+    "date": "2026-12-10",
+    "kickoff": "2026-12-10T19:00:00-06:00",
+    "venue": "First United Liberty Park (Lubbock-Cooper Liberty)",
+    "city": "Lubbock",
+    "state": "TX",
+    "neutralSite": true,
+    "broadcastLinks": [
+      {
+        "provider": "NFHS Network (Subscription)",
+        "url": "https://www.nfhsnetwork.com/events/gruver-high-school-gruver-tx/gam2d57980c64"
+      }
+    ],
+    "ticketLinks": [],
+    "primarySource": "https://www.uiltexas.org/football/playoff-brackets/2AD2",
+    "secondarySource": "https://www.presspass.news/2026/12/06/2026-uil-texas-high-school-football-state-semifinal-playoff-pairings/",
+    "detailSource": "https://www.newschannel10.com/2026/12/05/texas-panhandle-high-school-football-state-semifinals-matchups/"
+  },
+  {
+    "gameId": "2026-state-semifinal-2a-d2-2",
+    "season": 2026,
+    "division": "2A-D2",
+    "regions": [
+      "III",
+      "IV"
+    ],
+    "bracketOrderSchoolSlugs": [
+      "collinsville",
+      "bremond"
+    ],
+    "awaySchoolSlug": null,
+    "homeSchoolSlug": null,
+    "homeAwayConfirmed": false,
+    "date": "2026-12-10",
+    "kickoff": "2026-12-10T19:00:00-06:00",
+    "venue": "Wildcat Stadium",
+    "city": "Godley",
+    "state": "TX",
+    "neutralSite": true,
+    "broadcastLinks": [],
+    "ticketLinks": [
+      {
+        "label": "Tickets",
+        "url": "https://events.hometownticketing.com/boxoffice/godleyisd/L2VtYmVkL2V2ZW50LzM1NQ=="
+      }
+    ],
+    "primarySource": "https://www.uiltexas.org/football/playoff-brackets/2AD2",
+    "secondarySource": "https://www.presspass.news/2026/12/06/2026-uil-texas-high-school-football-state-semifinal-playoff-pairings/",
+    "detailSource": "https://events.hometownticketing.com/boxoffice/godleyisd/entity/schools/2"
+  },
+  {
+    "gameId": "2026-state-semifinal-3a-d1-1",
+    "season": 2026,
+    "division": "3A-D1",
+    "regions": [
+      "I",
+      "II"
+    ],
+    "bracketOrderSchoolSlugs": [
+      "wall",
+      "gunter"
+    ],
+    "awaySchoolSlug": "wall",
+    "homeSchoolSlug": "gunter",
+    "homeAwayConfirmed": true,
+    "date": "2026-12-10",
+    "kickoff": "2026-12-10T18:30:00-06:00",
+    "venue": "Shotwell Stadium",
+    "city": "Abilene",
+    "state": "TX",
+    "neutralSite": true,
+    "broadcastLinks": [],
+    "ticketLinks": [],
+    "primarySource": "https://www.uiltexas.org/football/playoff-brackets/3AD1",
+    "secondarySource": "https://www.presspass.news/2026/12/06/2026-uil-texas-high-school-football-state-semifinal-playoff-pairings/",
+    "detailSource": "https://www.wallisd.net/live-feed/"
+  },
+  {
+    "gameId": "2026-state-semifinal-3a-d1-2",
+    "season": 2026,
+    "division": "3A-D1",
+    "regions": [
+      "III",
+      "IV"
+    ],
+    "bracketOrderSchoolSlugs": [
+      "columbus",
+      "yoakum"
+    ],
+    "awaySchoolSlug": "columbus",
+    "homeSchoolSlug": "yoakum",
+    "homeAwayConfirmed": true,
+    "date": "2026-12-10",
+    "kickoff": "2026-12-10T19:00:00-06:00",
+    "venue": "The Pfield",
+    "city": "Pflugerville",
+    "state": "TX",
+    "neutralSite": true,
+    "broadcastLinks": [],
+    "ticketLinks": [
+      {
+        "label": "Columbus visitor tickets",
+        "url": "https://events.hometownticketing.com/boxoffice/pfisd/L2VtYmVkL2V2ZW50LzE2MjE="
+      },
+      {
+        "label": "Yoakum home tickets",
+        "url": "https://events.hometownticketing.com/boxoffice/pfisd/L2VtYmVkL2V2ZW50LzE2MjA="
+      }
+    ],
+    "primarySource": "https://www.uiltexas.org/football/playoff-brackets/3AD1",
+    "secondarySource": "https://www.presspass.news/2026/12/06/2026-uil-texas-high-school-football-state-semifinal-playoff-pairings/",
+    "detailSource": "https://events.hometownticketing.com/boxoffice/pfisd"
+  },
+  {
+    "gameId": "2026-state-semifinal-3a-d2-1",
+    "season": 2026,
+    "division": "3A-D2",
+    "regions": [
+      "I",
+      "II"
+    ],
+    "bracketOrderSchoolSlugs": [
+      "canadian",
+      "bells"
+    ],
+    "awaySchoolSlug": null,
+    "homeSchoolSlug": null,
+    "homeAwayConfirmed": false,
+    "date": "2026-12-11",
+    "kickoff": "2026-12-11T19:00:00-06:00",
+    "venue": "Memorial Stadium",
+    "city": "Wichita Falls",
+    "state": "TX",
+    "neutralSite": true,
+    "broadcastLinks": [],
+    "ticketLinks": [],
+    "primarySource": "https://www.uiltexas.org/football/playoff-brackets/3AD2",
+    "secondarySource": "https://www.presspass.news/2026/12/06/2026-uil-texas-high-school-football-state-semifinal-playoff-pairings/",
+    "detailSource": "https://txhsfb.net/?p=30656"
+  },
+  {
+    "gameId": "2026-state-semifinal-3a-d2-2",
+    "season": 2026,
+    "division": "3A-D2",
+    "regions": [
+      "III",
+      "IV"
+    ],
+    "bracketOrderSchoolSlugs": [
+      "jefferson",
+      "east-bernard"
+    ],
+    "awaySchoolSlug": "jefferson",
+    "homeSchoolSlug": "east-bernard",
+    "homeAwayConfirmed": true,
+    "date": "2026-12-10",
+    "kickoff": "2026-12-10T19:00:00-06:00",
+    "venue": "Waco ISD Stadium",
+    "city": "Waco",
+    "state": "TX",
+    "neutralSite": true,
+    "broadcastLinks": [],
+    "ticketLinks": [],
+    "primarySource": "https://www.uiltexas.org/football/playoff-brackets/3AD2",
+    "secondarySource": "https://www.presspass.news/2026/12/06/2026-uil-texas-high-school-football-state-semifinal-playoff-pairings/",
+    "detailSource": "https://www.ebisd.org/live-feed/"
+  },
+  {
+    "gameId": "2026-state-semifinal-4a-d1-1",
+    "season": 2026,
+    "division": "4A-D1",
+    "regions": [
+      "I",
+      "II"
+    ],
+    "bracketOrderSchoolSlugs": [
+      "springtown",
+      "lindale"
+    ],
+    "awaySchoolSlug": null,
+    "homeSchoolSlug": null,
+    "homeAwayConfirmed": false,
+    "date": "2026-12-11",
+    "kickoff": "2026-12-11T19:00:00-06:00",
+    "venue": "Children’s Health Stadium",
+    "city": "Prosper",
+    "state": "TX",
+    "neutralSite": true,
+    "broadcastLinks": [],
+    "ticketLinks": [],
+    "primarySource": "https://www.uiltexas.org/football/playoff-brackets/4AD1",
+    "secondarySource": "https://www.presspass.news/2026/12/06/2026-uil-texas-high-school-football-state-semifinal-playoff-pairings/",
+    "detailSource": "https://txhsfb.net/?p=30656"
+  },
+  {
+    "gameId": "2026-state-semifinal-4a-d1-2",
+    "season": 2026,
+    "division": "4A-D1",
+    "regions": [
+      "III",
+      "IV"
+    ],
+    "bracketOrderSchoolSlugs": [
+      "stephenville",
+      "comal-davenport"
+    ],
+    "awaySchoolSlug": null,
+    "homeSchoolSlug": null,
+    "homeAwayConfirmed": false,
+    "date": "2026-12-12",
+    "kickoff": "2026-12-12T15:00:00-06:00",
+    "venue": "The Pfield",
+    "city": "Pflugerville",
+    "state": "TX",
+    "neutralSite": true,
+    "broadcastLinks": [],
+    "ticketLinks": [],
+    "primarySource": "https://www.uiltexas.org/football/playoff-brackets/4AD1",
+    "secondarySource": "https://www.presspass.news/2026/12/06/2026-uil-texas-high-school-football-state-semifinal-playoff-pairings/",
+    "detailSource": "https://txhsfb.net/?p=30656"
+  },
+  {
+    "gameId": "2026-state-semifinal-4a-d2-1",
+    "season": 2026,
+    "division": "4A-D2",
+    "regions": [
+      "I",
+      "II"
+    ],
+    "bracketOrderSchoolSlugs": [
+      "brock",
+      "carthage"
+    ],
+    "awaySchoolSlug": "carthage",
+    "homeSchoolSlug": "brock",
+    "homeAwayConfirmed": true,
+    "date": "2026-12-11",
+    "kickoff": "2026-12-11T19:00:00-06:00",
+    "venue": "City Bank Stadium",
+    "city": "Forney",
+    "state": "TX",
+    "neutralSite": true,
+    "broadcastLinks": [],
+    "ticketLinks": [
+      {
+        "label": "Tickets",
+        "url": "https://events.hometownticketing.com/boxoffice/forneyisd/L2VtYmVkL2V2ZW50LzI1NTQ="
+      }
+    ],
+    "primarySource": "https://www.uiltexas.org/football/playoff-brackets/4AD2",
+    "secondarySource": "https://www.presspass.news/2026/12/06/2026-uil-texas-high-school-football-state-semifinal-playoff-pairings/",
+    "detailSource": "https://www.carthageisd.org/live-feed?page_no=1"
+  },
+  {
+    "gameId": "2026-state-semifinal-4a-d2-2",
+    "season": 2026,
+    "division": "4A-D2",
+    "regions": [
+      "III",
+      "IV"
+    ],
+    "bracketOrderSchoolSlugs": [
+      "west-orange-stark",
+      "robinson"
+    ],
+    "awaySchoolSlug": null,
+    "homeSchoolSlug": null,
+    "homeAwayConfirmed": false,
+    "date": "2026-12-11",
+    "kickoff": "2026-12-11T19:00:00-06:00",
+    "venue": "Cy-Fair FCU Stadium",
+    "city": "Cypress",
+    "state": "TX",
+    "neutralSite": true,
+    "broadcastLinks": [],
+    "ticketLinks": [],
+    "primarySource": "https://www.uiltexas.org/football/playoff-brackets/4AD2",
+    "secondarySource": "https://www.presspass.news/2026/12/06/2026-uil-texas-high-school-football-state-semifinal-playoff-pairings/",
+    "detailSource": "https://txhsfb.net/?p=30656"
+  }
+]

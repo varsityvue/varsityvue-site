@@ -17,6 +17,8 @@ export type WeeklyGame = Game & {
   statsLabel?: string;
 };
 export type WeeklyParams = {
+  // Only an implicitly selected results week offers a shortcut to the next playoff slate.
+  upcomingPlayoffWeek?: string;
   season: string;
   week: string;
   q: string;
@@ -57,13 +59,13 @@ export function weeklyStatusLabel(p: WeeklyParams) {
 }
 export function applyWeeklyStatus(p: WeeklyParams, value: string) {
   return isStatusFilter(value)
-    ? { filter: value, current: false, verified: false }
+    ? { filter: value, current: false, verified: false, ...(value === "upcoming" && p.upcomingPlayoffWeek ? { week: p.upcomingPlayoffWeek } : {}) }
     : { filter: p.filter, current: p.current, verified: p.verified };
 }
 // An explicit modern status clears inherited scopes unless the caller
 // deliberately retains an individual scope (for example, clearing only status).
 export function updateWeeklyParams(p: WeeklyParams, updates: Partial<WeeklyParams>) {
-  return { ...p, ...(updates.filter ? applyWeeklyStatus(p, updates.filter) : {}), ...updates };
+  return { ...p, ...(updates.filter ? applyWeeklyStatus(p, updates.filter) : {}), ...updates, ...(updates.week !== undefined && p.upcomingPlayoffWeek ? { upcomingPlayoffWeek: undefined } : {}) };
 }
 export function weeklyAppliedRefinements(p: WeeklyParams): {
   key: string; label: string; clear: Partial<WeeklyParams>;
@@ -150,6 +152,8 @@ export function parseWeeklyParams(
     view === "current";
   const week = explicit
     ? requested
+    : filter === "upcoming" && upcoming?.week !== undefined
+      ? String(upcoming.week)
     : legacyArchive
       ? "all"
       : String(
@@ -157,7 +161,10 @@ export function parseWeeklyParams(
             ? (live ?? finals ?? upcoming)?.week
             : (currentWeek ?? upcoming?.week ?? byTime.at(-1)?.week)) ?? "all",
         );
+  const nextPlayoffWeek = !explicit && !legacyArchive && !live && upcoming?.gameType === "playoff"
+    && finals?.gameType === "playoff" && upcoming.week !== undefined && String(upcoming.week) !== week;
   return {
+    ...(nextPlayoffWeek ? { upcomingPlayoffWeek: String(upcoming.week) } : {}),
     season,
     week,
     q,

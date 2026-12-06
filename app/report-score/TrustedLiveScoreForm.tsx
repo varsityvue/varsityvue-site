@@ -1,11 +1,14 @@
 "use client";
 
+import { gameOpponentPrefix } from "@/lib/game-site-presentation";
+
 import { LIVE_PERIODS, normalizeLivePeriod } from "@/lib/live-period";
 import { useState } from "react";
 import { useFormStatus } from "react-dom";
 import { submitAssignedLiveScore } from "./actions";
 
 export type TrustedLiveGame = {
+  isNeutralSite?: boolean | null; designatedSidesConfirmed?: boolean;
   id: string; awayName: string; homeName: string;
   awayScore: number; homeScore: number; period: string | null; clock: string | null;
   updatedAt: string; scoreRevision: number;
@@ -28,8 +31,8 @@ function LiveForm({ game }: { game: TrustedLiveGame }) {
     <input type="hidden" name="expected_state_revision" value={game.scoreRevision} />
     <p className="text-sm text-white/70">Current LIVE: {game.awayName} {game.awayScore} – {game.homeScore} {game.homeName}. This action publishes immediately.</p>
     <div className="grid gap-4 sm:grid-cols-2">
-      <label className="min-w-0 text-sm">{game.awayName} (away)<input required name="away_score" type="number" min="0" max="150" value={away} onChange={(e) => { setAway(e.target.value); setConfirmed(false); }} className="mt-1 w-full rounded-lg border border-white/20 bg-black/30 p-3" /></label>
-      <label className="min-w-0 text-sm">{game.homeName} (home)<input required name="home_score" type="number" min="0" max="150" value={home} onChange={(e) => { setHome(e.target.value); setConfirmed(false); }} className="mt-1 w-full rounded-lg border border-white/20 bg-black/30 p-3" /></label>
+      <label className="min-w-0 text-sm">{game.awayName}{game.designatedSidesConfirmed !== false && " (away)"}<input required name="away_score" type="number" min="0" max="150" value={away} onChange={(e) => { setAway(e.target.value); setConfirmed(false); }} className="mt-1 w-full rounded-lg border border-white/20 bg-black/30 p-3" /></label>
+      <label className="min-w-0 text-sm">{game.homeName}{game.designatedSidesConfirmed !== false && " (home)"}<input required name="home_score" type="number" min="0" max="150" value={home} onChange={(e) => { setHome(e.target.value); setConfirmed(false); }} className="mt-1 w-full rounded-lg border border-white/20 bg-black/30 p-3" /></label>
       <label className="text-sm">Quarter / period<input name="period" list="trusted-live-periods" value={period} onChange={(e) => { setPeriod(e.target.value); if (normalizeLivePeriod(e.target.value) === "Halftime") setClock(""); }} placeholder="1st, 2nd, Halftime, 3rd, 4th, OT…" maxLength={30} className="mt-1 w-full rounded-lg border border-white/20 bg-black/30 p-3" /></label>
       <datalist id="trusted-live-periods">{LIVE_PERIODS.map((value) => <option key={value} value={value} />)}</datalist>
       <label className="text-sm">Clock<input name="clock" disabled={halftime} value={clock} onChange={(e) => setClock(e.target.value)} placeholder={halftime ? "No clock at halftime" : "12:00"} pattern="((0?[0-9]|1[0-4]):[0-5][0-9]|15:00)" className="mt-1 w-full rounded-lg border border-white/20 bg-black/30 p-3" /><span className="text-xs text-white/60">Optional; 0:00 through 15:00.</span></label>
@@ -45,7 +48,7 @@ export default function TrustedLiveScoreForm({ games, selectedGameId }: { games:
   return <section className="mt-6 rounded-[1.5rem] border border-emerald-300/20 bg-white/[0.04] p-5 sm:p-7">
     <h2 className="text-xl font-bold">Trusted LIVE Update</h2>
     <p className="mt-2 text-sm leading-6 text-white/60">Available only for an existing verified LIVE game covered by your active scorekeeper assignment.</p>
-    <label className="mt-4 block text-sm">LIVE game<select value={selected} onChange={(e) => setSelected(e.target.value)} className="mt-1 w-full rounded-lg border border-white/20 bg-black p-3">{games.map((g) => <option key={g.id} value={g.id}>{g.awayName} at {g.homeName}</option>)}</select></label>
+    <label className="mt-4 block text-sm">LIVE game<select value={selected} onChange={(e) => setSelected(e.target.value)} className="mt-1 w-full rounded-lg border border-white/20 bg-black p-3">{games.map((g) => <option key={g.id} value={g.id}>{g.awayName} {gameOpponentPrefix(g)} {g.homeName}</option>)}</select></label>
     {game ? <LiveForm key={`${game.id}:${game.updatedAt}:${game.scoreRevision}`} game={game} /> : null}
   </section>;
 }

@@ -4,11 +4,13 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
+import { gameOpponentPrefix } from "@/lib/game-site-presentation";
 import type { PendingScoreReport } from "@/lib/scoring-operations";
 import { submitOperationalScore } from "./actions";
 
 export type OperationalGame = {
   id: string; awayName: string; homeName: string; awayLogo: string | null; homeLogo: string | null;
+  isNeutralSite?: boolean | null; designatedSidesConfirmed?: boolean;
   kickoff: string | null; status: string; awayScore: number | null; homeScore: number | null;
   period: string | null; clock: string | null; updatedAt: string | null; scoreRevision: number | null; hasState: boolean;
   verified: boolean; identityMissing: boolean; featured: boolean; reports: PendingScoreReport[]; attention: string[]; intelligenceOpen: boolean;
@@ -38,7 +40,7 @@ function LiveEditor({ game, week, receipt, stale, error, now, onChoose }: { game
   return <section className="rounded-2xl border border-white/15 bg-white/[0.045] p-4 sm:p-5" aria-label="Selected game">
     <p className="text-[10px] font-black uppercase tracking-widest text-[var(--vv-accent)]">Selected matchup</p>
     <button type="button" onClick={onChoose} className="mt-2 rounded-lg border border-white/20 px-3 py-2 text-xs font-bold lg:hidden">Find another game ↓</button>
-    <h2 className="mt-1 text-xl font-black leading-tight">{game.awayName} at {game.homeName}</h2>
+    <h2 className="mt-1 text-xl font-black leading-tight">{game.awayName} {gameOpponentPrefix(game)} {game.homeName}</h2>
     <p className="mt-1 text-xs text-white/50">{centralTime(game.kickoff)} · {game.status.toUpperCase()}{game.period ? ` · ${game.period}` : ""}{game.clock ? ` · ${game.clock}` : ""}</p>
     <div className="mt-3 flex flex-wrap gap-2 text-xs"><Link href={`/games/${encodeURIComponent(game.id)}`} className="rounded-lg border border-white/20 px-3 py-2.5">View Game Center</Link><Link href="/games?intent=scores" className="rounded-lg border border-white/20 px-3 py-2.5">View public Scores</Link></div>
     {stale && <p role="alert" className="mt-4 rounded-xl border border-amber-300/30 bg-amber-300/10 p-3 text-sm text-amber-100">Game changed — review the current score below before submitting again.</p>}
@@ -59,8 +61,8 @@ function LiveEditor({ game, week, receipt, stale, error, now, onChoose }: { game
       <input type="hidden" name="expected_absent" value={String(!game.hasState)} />
       <input type="hidden" name="confirm_final" value={finalReview ? "yes" : "no"} />
       <div className="grid grid-cols-2 gap-3">
-        <label className="min-w-0 text-xs font-bold"><span className="block min-h-9 leading-4">{game.awayName} (away)</span><input name="away_score" type="number" inputMode="numeric" min="0" max="150" required value={away} onChange={(event) => { setAway(event.target.value); setFinalReview(false); }} className={input} /></label>
-        <label className="min-w-0 text-xs font-bold"><span className="block min-h-9 leading-4">{game.homeName} (home)</span><input name="home_score" type="number" inputMode="numeric" min="0" max="150" required value={home} onChange={(event) => { setHome(event.target.value); setFinalReview(false); }} className={input} /></label>
+        <label className="min-w-0 text-xs font-bold"><span className="block min-h-9 leading-4">{game.awayName}{game.designatedSidesConfirmed !== false && " (away)"}</span><input name="away_score" type="number" inputMode="numeric" min="0" max="150" required value={away} onChange={(event) => { setAway(event.target.value); setFinalReview(false); }} className={input} /></label>
+        <label className="min-w-0 text-xs font-bold"><span className="block min-h-9 leading-4">{game.homeName}{game.designatedSidesConfirmed !== false && " (home)"}</span><input name="home_score" type="number" inputMode="numeric" min="0" max="150" required value={home} onChange={(event) => { setHome(event.target.value); setFinalReview(false); }} className={input} /></label>
       </div>
       <div className="grid grid-cols-2 gap-3">
         <label className="text-xs font-bold">Period<select name="period" value={period} onChange={(event) => { setPeriod(event.target.value); if (event.target.value === "Halftime") setClock(""); setFinalReview(false); }} className="mt-1 w-full rounded-xl border border-white/20 bg-black/50 px-3 py-3 text-base"><option value="">Unknown</option>{["1st", "2nd", "Halftime", "3rd", "4th", "OT", "OT2", "OT3", "OT4"].map((value) => <option key={value}>{value}</option>)}</select></label>

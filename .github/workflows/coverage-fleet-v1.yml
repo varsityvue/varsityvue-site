@@ -62,12 +62,19 @@ jobs:
         run: |
           git rev-parse HEAD HEAD^{tree} > coverage-fleet-evidence/identity.txt
           git diff --name-only origin/main...HEAD > coverage-fleet-evidence/changed-files.txt
-          test -z "$(git diff origin/main...HEAD -- vercel.json supabase/migrations lib/coverage-demand-client.ts types/coverage-demand.ts)"
-          # Package 2 already changes this shared renderer without activating analytics.
-          # Accept only its exact reviewed blob; every other UI change still fails closed.
-          if test -n "$(git diff origin/main...HEAD -- components/WeeklyGamesExplorer.tsx)"; then
-            test "$CANDIDATE_BRANCH" = "fix/package2-public-resilience"
-            test "$(git rev-parse HEAD:components/WeeklyGamesExplorer.tsx)" = "6d81fc7fdea69125071b6bc530e4bd9c2a74d12c"
+          git diff --quiet origin/main...HEAD -- vercel.json lib/coverage-demand-client.ts types/coverage-demand.ts
+          if [ "$CANDIDATE_BRANCH" = "feat/score-verification-freshness" ]; then
+            # The reviewed read-only RPC and renderer do not activate fleet analytics.
+            migration=supabase/migrations/20261205090000_public_score_freshness.sql
+            git diff --quiet origin/main...HEAD -- supabase/migrations ":(exclude)$migration"
+            test "$(git rev-parse "HEAD:$migration")" = "64a5ac2000f20d7244c386e326b2e0033ce1bc28"
+            test "$(git rev-parse HEAD:components/WeeklyGamesExplorer.tsx)" = "eb72252e9f805b9dce83d1b44f36e60f2dda0683"
+          else
+            git diff --quiet origin/main...HEAD -- supabase/migrations
+            if ! git diff --quiet origin/main...HEAD -- components/WeeklyGamesExplorer.tsx; then
+              test "$CANDIDATE_BRANCH" = "fix/package2-public-resilience"
+              test "$(git rev-parse HEAD:components/WeeklyGamesExplorer.tsx)" = "6d81fc7fdea69125071b6bc530e4bd9c2a74d12c"
+            fi
           fi
       - uses: actions/upload-artifact@v4
         if: always()

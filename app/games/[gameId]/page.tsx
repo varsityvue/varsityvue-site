@@ -1,8 +1,7 @@
 import ScoreFreshnessBoundary from "@/components/ScoreFreshnessBoundary";
 import { completePostseasonStanding } from "@/lib/playoff-record-presentation";
-import { gameSiteLabel, gameOpponentPrefix } from "@/lib/game-site-presentation";
+import { gameCenterTeamCaption, gameOpponentPrefix } from "@/lib/game-site-presentation";
 import { normalizePlayoffDivision } from "@/lib/playoff-division";
-import { formatOverallRecord } from "@/lib/school-record-presentation";
 import { safeGamesReturn } from "@/lib/unified-games";
 import { pairedRegionalFinal } from "@/lib/featured-regional-finals";
 import { verifiedWinner } from "@/lib/playoff-bracket-advancement";
@@ -104,16 +103,7 @@ export default async function GamePage({ params, searchParams }: GamePageProps) 
   const gameStateLabel = gamePresentation.freshness === "fresh" ? liveGameContext(game.score?.period, game.score?.clock) : gamePresentation.kind === "verified_exceptional" && game.resultType === "forfeit" ? "Final · Forfeit" : gamePresentation.label;
   const showReportScore = game.season === 2026 && game.week !== undefined && game.gameType !== "scrimmage" && game.gameType !== "bye" && ["live", "scheduled"].includes(game.status);
   const sportsEventSchema = { "@context": "https://schema.org", "@type": "SportsEvent", name: `${awayTeamName} ${gameOpponentPrefix(game)} ${homeTeamName}`, startDate: hasReliableKickoff ? kickoffValue : undefined, eventStatus: getSchemaEventStatus(game.status), eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode", url: `https://varsityvue.com/games/${game.id}`, location: hasVenue ? { "@type": "Place", name: venueName, address: game.venueAddress || undefined } : undefined, competitor: [{ "@type": "SportsTeam", name: awayTeamName }, { "@type": "SportsTeam", name: homeTeamName }] };
-  const teamCaption = (isHome: boolean) => {
-    const standing = isHome ? homeStanding : awayStanding;
-    const record = standing?.overallRecordKnown ? formatOverallRecord(standing) : undefined;
-    let side = gameSiteLabel(game, isHome);
-    if (game.gameType === "playoff") {
-      side = game.designatedSidesConfirmed === true ? (isHome ? "Home" : "Away") : "";
-    }
-    if (!side || side === "Matchup") return record;
-    return [side, record].filter(Boolean).join(" · ");
-  };
+  const teamCaption = (isHome: boolean) => gameCenterTeamCaption(game, isHome, isHome ? homeStanding : awayStanding);
   const venueCard = <InfoCard label="Venue" value={hasVenue ? `${venueName} →` : venueName}
     note={game.gameType === "playoff" && game.isNeutralSite === true ? "Neutral site" : undefined} />;
   const venueDetail = hasVenue ? (
@@ -256,7 +246,7 @@ const broadcastLabels: Record<string, string> = {
 };
 
 function broadcastActionLabel(link: MediaLink) {
-  if (link.type === "tickets") return "Get Tickets";
+  if (link.type === "tickets") return link.label === "Tickets" ? "Get Tickets" : link.label;
   if (["NFHS Network (Subscription)", "NFHS Network Goldthwaite video", "NFHS Network Mason Tioga video", "NFHS Network Cisco Johnson City video"].includes(link.label)) {
     return "Watch Live · NFHS Network (Subscription)";
   }

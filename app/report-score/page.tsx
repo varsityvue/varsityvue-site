@@ -144,7 +144,7 @@ export default async function ReportScorePage({ searchParams }: PageProps) {
     : { data: null };
   const trustedGames = (liveStates ?? []).filter((state) => eligibleAssignedLiveState(isRestrictedScorekeeper, assignments ?? [], state)).flatMap((state) => {
     const game = relevantGames.find((g) => g.id === state.game_id);
-    return game ? [{ id: game.id, awayName: displayTeamName(game.awayTeam, game.awaySchoolSlug), homeName: displayTeamName(game.homeTeam, game.homeSchoolSlug),
+    return game ? [{ id: game.id, isNeutralSite: game.isNeutralSite, designatedSidesConfirmed: game.designatedSidesConfirmed, awayName: displayTeamName(game.awayTeam, game.awaySchoolSlug), homeName: displayTeamName(game.homeTeam, game.homeSchoolSlug),
       awayScore: state.away_score!, homeScore: state.home_score!, period: state.period, clock: state.clock,
       updatedAt: state.updated_at, scoreRevision: state.score_revision }] : [];
   });
@@ -179,6 +179,7 @@ export default async function ReportScorePage({ searchParams }: PageProps) {
     return {
       id: game.id,
       week: game.week,
+      isNeutralSite: game.isNeutralSite, designatedSidesConfirmed: game.designatedSidesConfirmed,
       awayName: displayTeamName(game.awayTeam, game.awaySchoolSlug),
       homeName: displayTeamName(game.homeTeam, game.homeSchoolSlug),
       awayIdentity: teamVisualIdentity(game.awaySchoolSlug, game.awayTeam),

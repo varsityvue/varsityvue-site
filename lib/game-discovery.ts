@@ -19,7 +19,7 @@ export function pilotGate(games: readonly DiscoveryGame[], week: number) {
 }
 
 // Central Monday through Sunday, from canonical kickoff dates, independent of Pick 'Em lifecycle.
-export function currentScheduleWeek(games: readonly DiscoveryGame[], now = new Date()): number | undefined {
+export function currentScheduleWeek(games: readonly Pick<DiscoveryGame, "gameType" | "kickoff" | "week">[], now = new Date()): number | undefined {
   const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(now);
   const value = (type: string) => Number(parts.find(p => p.type === type)?.value);
   const today = Date.UTC(value("year"), value("month") - 1, value("day"));
