@@ -1,5 +1,7 @@
 "use client";
 
+import { gameOpponentPrefix } from "@/lib/game-site-presentation";
+
 import { useMemo, useState } from "react";
 
 import { submitScore } from "./actions";
@@ -22,6 +24,7 @@ type PendingReport = {
 } | null;
 
 type ScoreGameOption = {
+  isNeutralSite?: boolean | null; designatedSidesConfirmed?: boolean;
   id: string;
   week?: number;
   awayName: string;
@@ -129,7 +132,7 @@ export default function ScoreReportForm({ games, selectedGameId, disabled, restr
           <option value="" disabled>Select a game</option>
           {games.map((game) => (
             <option key={game.id} value={game.id}>
-              Week {game.week}: {game.awayName} at {game.homeName} · {game.status === "live" ? "Live" : "Awaiting result"}{game.pendingReport ? " · Pending report" : ""}
+              Week {game.week}: {game.awayName} {gameOpponentPrefix(game)} {game.homeName} · {game.status === "live" ? "Live" : "Awaiting result"}{game.pendingReport ? " · Pending report" : ""}
             </option>
           ))}
         </select>
@@ -146,18 +149,18 @@ export default function ScoreReportForm({ games, selectedGameId, disabled, restr
             <div className="flex min-w-0 flex-1 flex-col items-center text-center">
               <TeamMark name={selectedGame.awayName} identity={selectedGame.awayIdentity} />
               <p className="mt-2 line-clamp-2 text-xs font-black text-white sm:text-sm">{selectedGame.awayName}</p>
-              <span className="mt-1 text-[9px] font-black uppercase tracking-[0.14em] text-white/30">Away</span>
+              <span className="mt-1 text-[9px] font-black uppercase tracking-[0.14em] text-white/30">{selectedGame.designatedSidesConfirmed !== false && "Away"}</span>
             </div>
 
             <div className="shrink-0 text-center">
               <p className="text-[9px] font-black uppercase tracking-[0.16em] text-white/30">Week {selectedGame.week}</p>
-              <p className="mt-1 text-sm font-black text-white/60">AT</p>
+              <p className="mt-1 text-sm font-black text-white/60">{gameOpponentPrefix(selectedGame).toUpperCase()}</p>
             </div>
 
             <div className="flex min-w-0 flex-1 flex-col items-center text-center">
               <TeamMark name={selectedGame.homeName} identity={selectedGame.homeIdentity} />
               <p className="mt-2 line-clamp-2 text-xs font-black text-white sm:text-sm">{selectedGame.homeName}</p>
-              <span className="mt-1 text-[9px] font-black uppercase tracking-[0.14em] text-white/30">Home</span>
+              <span className="mt-1 text-[9px] font-black uppercase tracking-[0.14em] text-white/30">{selectedGame.designatedSidesConfirmed !== false && "Home"}</span>
             </div>
           </div>
         </div>
