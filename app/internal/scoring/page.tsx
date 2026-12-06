@@ -47,6 +47,7 @@ export default async function ScoringOperationsPage({ searchParams }: {
     return {
       id: game.id, awayName, homeName, awayLogo: getProgramLogoPath(game.awaySchoolSlug ?? "") ?? null,
       homeLogo: getProgramLogoPath(game.homeSchoolSlug ?? "") ?? null,
+      isNeutralSite: game.isNeutralSite, designatedSidesConfirmed: game.designatedSidesConfirmed,
       kickoff: game.kickoff ?? null, status: game.status,
       awayScore: state?.verified ? state.away_score : game.awayScore ?? null,
       homeScore: state?.verified ? state.home_score : game.homeScore ?? null,

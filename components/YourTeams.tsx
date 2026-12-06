@@ -1,6 +1,7 @@
 import Link from "next/link";
 import ProgramLogo from "@/components/ProgramLogo";
 import type { FollowedSchoolGame } from "@/lib/follow-personalization";
+import { gameOpponentPrefix } from "@/lib/game-site-presentation";
 import { getGamePresentation } from "@/lib/game-presentation";
 import type { Game } from "@/types/platform";
 
@@ -19,7 +20,7 @@ function gameDetails(game: Game | undefined, schoolSlug: string) {
   if (!game) return { label: "School Hub", detail: "See schedules, scores, and coverage." };
   const isHome = game.homeSchoolSlug === schoolSlug;
   const opponent = isHome ? game.awayTeam : game.homeTeam;
-  const matchup = `${isHome ? "vs" : "at"} ${opponent ?? "Opponent TBD"}`;
+  const matchup = `${gameOpponentPrefix(game, isHome)} ${opponent ?? "Opponent TBD"}`;
   const presentation = getGamePresentation(game);
   if (presentation.kind === "verified_live") {
     const own = isHome ? game.homeScore ?? game.score?.home : game.awayScore ?? game.score?.away;

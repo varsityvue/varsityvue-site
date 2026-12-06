@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
+import YourTeams from "@/components/YourTeams";
+import { getSchoolBySlug } from "./schools";
 import { HomePlayoffs } from "@/components/HomePlayoffs";
 import { homeFootballSeason } from "./home-football-season";
 import { getGames } from "./games";
@@ -64,4 +66,12 @@ test("Central season rollover expires previous features and playoff promotions",
   assert.equal(homeFootballSeason(games, feature, new Date("2027-06-01T12:00:00Z")).phase, "offseason");
   const following = homeFootballSeason(games, feature, new Date("2027-09-01T12:00:00Z"));
   assert.equal(following.phase, "regular"); assert.equal(following.feature, null); assert.equal(following.season, 2027);
+});
+
+test("a followed semifinalist links to its neutral matchup without implying an away trip", () => {
+  const school = getSchoolBySlug("stephenville")!;
+  const game = semifinals.find(g => g.awaySchoolSlug === school.slug)!;
+  const html = renderToStaticMarkup(<YourTeams teams={[{ school, game }]} />);
+  assert.match(html, /vs\. Davenport/);
+  assert.ok(html.includes("/games/" + game.id));
 });
