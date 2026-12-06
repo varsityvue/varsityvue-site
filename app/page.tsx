@@ -161,7 +161,7 @@ export default async function Home() {
     description: "Find your team, follow the scores and explore local coverage.",
     destination_path: "/schools", cta_label: "Explore Schools",
   };
-  const inPlayoffs = month >= 11 && getPlayoffSchedule(dynamicGames).some(({ game, presentation }) => game.season === year && ["scheduled", "verified_live", "kickoff_window"].includes(presentation.kind));
+  const inPlayoffs = month >= 11 && getPlayoffSchedule(dynamicGames).some(({ game }) => game.season === year);
   const activeFeature = feature?.active && feature.season === year && !offseason && (!inPlayoffs || feature.feature_type !== "game_of_the_week") && (feature.feature_type !== "playoff_preview" || inPlayoffs)
     ? feature : inPlayoffs ? playoffFeature : fallbackFeature;
 

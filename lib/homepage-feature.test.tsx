@@ -35,3 +35,13 @@ test("a traditional editorial matchup links to its canonical game independently 
   assert.equal(featureDestination(game), "/games/jacksboro-at-cisco-2026-week-5");
   assert.equal(featureDestination({ ...district, active: false }), null);
 });
+
+// A completed round must not reactivate the regular-season editorial hero.
+test("homepage postseason selection does not require an upcoming or live playoff game", async () => {
+  const { readFileSync } = await import("node:fs");
+  const source = readFileSync("app/page.tsx", "utf8");
+  const predicate = source.split("\n").find(line => line.includes("const inPlayoffs ="));
+  assert.ok(predicate);
+  assert.match(predicate, /some\(\(\{ game \}\) => game\.season === year\)/);
+  assert.doesNotMatch(predicate, /presentation\.kind/);
+});
