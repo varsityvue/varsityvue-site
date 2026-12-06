@@ -260,7 +260,18 @@
     "city": "Prosper",
     "state": "TX",
     "neutralSite": true,
-    "broadcastLinks": [],
+    "broadcastLinks": [
+      {
+        "provider": "OnTheCall.net (Free audio)",
+        "url": "https://onthecall.net/",
+        "type": "radio"
+      },
+      {
+        "provider": "NFHS Network school channel (Subscription)",
+        "url": "https://www.nfhsnetwork.com/schools/lindale-high-school-lindale-tx/football"
+      }
+    ],
+    "broadcastSource": "https://x.com/LindaleISDNews/status/2129085613445968049",
     "ticketLinks": [],
     "primarySource": "https://www.uiltexas.org/football/playoff-brackets/4AD1",
     "secondarySource": "https://www.presspass.news/2026/12/06/2026-uil-texas-high-school-football-state-semifinal-playoff-pairings/",

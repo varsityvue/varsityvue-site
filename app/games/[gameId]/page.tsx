@@ -243,6 +243,8 @@ const broadcastLabels: Record<string, string> = {
   "KOXE Goldthwaite video": "Video · KOXE broadcast page",
   "FTLG Radio": "Listen Live · FTLG Radio",
   "KSTV 93.1 FM": "Listen Live · KSTV 93.1 FM",
+  "OnTheCall.net (Free audio)": "Listen free · OnTheCall.net",
+  "NFHS Network school channel (Subscription)": "NFHS school channel · Subscription",
 };
 
 function broadcastActionLabel(link: MediaLink) {

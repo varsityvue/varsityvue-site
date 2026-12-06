@@ -36,7 +36,11 @@ test("twelve unique statewide slots link region winners, both school hubs and sc
     }
     assert.equal(g.status, "upcoming"); assert.equal(g.isNeutralSite, true);
     if (!r.homeAwayConfirmed) assert.equal(gameSiteLabel(g, true), "Neutral site");
-    assert.deepEqual(g.mediaLinks?.map(l => [l.type, l.url]) ?? [], [...r.broadcastLinks.map(l => ["stream", l.url]), ...r.ticketLinks.map(l => ["tickets", l.url])]);
+    const expectedLinks = [
+      ...r.broadcastLinks.map(link => ["type" in link ? link.type : "stream", link.provider, link.url]),
+      ...r.ticketLinks.map(link => ["tickets", link.label, link.url]),
+    ];
+    assert.deepEqual(g.mediaLinks?.map(link => [link.type, link.label, link.url]) ?? [], expectedLinks);
   }
   assert.match(formatPlayoffKickoff("2026-12-10"), /Time TBD/);
 });
