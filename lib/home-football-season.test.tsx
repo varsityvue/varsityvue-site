@@ -51,9 +51,17 @@ test("one or twelve published semifinals provide the correct Game Centers, links
 });
 
 test("verified live gets first placement and an overdue unverified score never establishes a champion", () => {
-  const live = { ...semifinals[4], status: "live" as const, publicScoreVerified: true, homeScore: 0, awayScore: 7 };
+  const live = { ...semifinals[4], status: "live" as const, scoreVerifiedAt: "2026-12-10T19:00:00-06:00", publicScoreVerified: true, homeScore: 0, awayScore: 7 };
   const state = homeFootballSeason([...semifinals.filter(g => g.id !== live.id), live], null, new Date("2026-12-10T19:10:00-06:00"));
   assert.equal(state.games[0].game.id, live.id); assert.equal(state.games[0].presentation.showScore, true);
+  const pending = homeFootballSeason([...semifinals.filter(g => g.id !== live.id), live], null, new Date("2026-12-10T20:00:00-06:00"));
+  assert.equal(pending.games[0].game.id, live.id);
+  assert.match(renderToStaticMarkup(<HomePlayoffs state={pending} scoresAvailable />), /LIVE · Update pending/);
+  const stale = homeFootballSeason([...semifinals.filter(g => g.id !== live.id), live], null, new Date("2026-12-10T21:00:00-06:00"));
+  assert.notEqual(stale.games[0].game.id, live.id);
+  const staleGame = stale.games.find(entry => entry.game.id === live.id)!;
+  assert.equal(staleGame.presentation.showScore, true);
+  assert.match(renderToStaticMarkup(<HomePlayoffs state={stale} scoresAvailable />), /Awaiting score update/);
   const finals = statewideDivisions.map((d, i): Game => final({ ...semifinals[i], id: "champ-" + i, kickoff: "2026-12-18T18:00:00-06:00", playoff: { round: "State Championship", division: d.label } }));
   const end = new Date("2026-12-20T12:00:00Z");
   const complete = homeFootballSeason(finals, null, end);

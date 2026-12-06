@@ -19,7 +19,7 @@ test("upcoming shares canonical game, Central kickoff and available venue", () =
   assert.match(gameShare({...base, venue:undefined, locationInfo:{locationQuality:"verified",locationSource:"home_venue",venueName:"Verified Field",city:"Hamilton",latitude:31.7,longitude:-98.1}},now).text,/Verified Field · Hamilton/);
 });
 test("only authoritative scores and live context enter share text, including zero", () => {
-  const live = {...base, status:"live" as const, publicScoreVerified:true, awayScore:0,homeScore:14,score:{away:0,home:14,period:"3rd",clock:"2:05"}};
+  const live = {...base, status:"live" as const, scoreVerifiedAt:now.toISOString(), publicScoreVerified:true, awayScore:0,homeScore:14,score:{away:0,home:14,period:"3rd",clock:"2:05"}};
   assert.match(gameShare(live,now).text, /LIVE.*Test 0, Home 14/);
   assert.match(gameShare(live,now).text, /3rd · 2:05/);
   assert.doesNotMatch(gameShare({...live,publicScoreVerified:false},now).text, /Test 0|3rd|Follow the live/);

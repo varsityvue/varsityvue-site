@@ -7,7 +7,7 @@ import { getScoreAttribution, projectPublicScoreState, scoreAttributionText, typ
 import { loadPublicScoreStates } from "./public-score-loader";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-const state: PublicScoreState = { game_id: "test-game", status: "live", home_score: 0,
+const state: PublicScoreState = { game_id: "test-game", verified_at: "2026-10-03T01:00:00Z", status: "live", home_score: 0,
   away_score: 7, period: "1st", clock: "08:00", verified: true, kickoff_override: null,
   result_type: null, official_winner_school_slug: null,
   attribution_type: "publisher", attribution_username: "zachbowles" };

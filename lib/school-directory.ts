@@ -21,6 +21,7 @@ const gamePriority: Record<GamePresentationKind, number> = {
   verified_live: 0,
   kickoff_window: 1,
   scheduled: 2,
+  awaiting_score_update: 3,
   postponed: 3,
   cancelled: 3,
   awaiting_verification: 3,
@@ -70,7 +71,7 @@ export function getDirectoryGames(games: readonly Game[], now = new Date()) {
       if (presentation.showScore && home !== undefined && away !== undefined) {
         const [team, other] = isHome ? [home, away] : [away, home];
         const result = team === other ? "T" : team > other ? "W" : "L";
-        detail = presentation.authoritativeLive
+        detail = presentation.freshness && presentation.freshness !== "fresh" ? `${presentation.label} · ${team}–${other}` : presentation.authoritativeLive
           ? `Live · ${team}–${other}`
           : `Final · ${result} ${team}–${other}`;
       }

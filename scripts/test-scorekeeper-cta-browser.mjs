@@ -17,7 +17,7 @@ const server=http.createServer(async(req,res)=>{
  const send=x=>res.end(JSON.stringify(x));
  if(path==='/auth/v1/verify'){send(session(users[0]));return;}
  if(path==='/auth/v1/user'){send(session(user??users[0]).user);return;}
- if(req.method!=='GET'&&req.method!=='HEAD'&&req.method!=='OPTIONS'&&path!=='/rest/v1/rpc/public_score_states'){unknownWrites++;res.statusCode=403;send({message:'Fixture write not enabled'});return;}
+ if(req.method!=='GET'&&req.method!=='HEAD'&&req.method!=='OPTIONS'&&path!=='/rest/v1/rpc/public_score_states_v2'){unknownWrites++;res.statusCode=403;send({message:'Fixture write not enabled'});return;}
  if(path.endsWith('/member_account_status')){send(user?[{status:user.state==='suspended'?'suspended':'active'}]:[]);return;}
  if(path.endsWith('/user_roles')){send(user&&['keeper','coach','revoked','suspended'].includes(user.state)?[{role:'scorekeeper'}]:[]);return;}
  if(path.endsWith('/contributor_school_assignments')){send(user&&['keeper','coach','revoked','removed-role','suspended'].includes(user.state)?[{school_slug:'de-leon',assignment_role:user.state==='coach'?'coach':'scorekeeper',active:user.state!=='revoked'}]:[]);return;}

@@ -15,5 +15,6 @@ export function getHubGameFocus(games: Game[], slug: string, now = new Date()) {
   const latest = ordered.filter(game => game.status === "final").at(-1);
   const next = [...ordered].sort((a, b) => (a.kickoff ?? a.date ?? "9999").localeCompare(b.kickoff ?? b.date ?? "9999")).find(game => (game.status === "upcoming" || game.status === "scheduled") &&
     getGamePresentation(game, now).kind === "scheduled");
-  return { featured: live ?? window ?? latest ?? next, next };
+  const lastReported = ordered.filter(game => getGamePresentation(game, now).freshness === "stale").at(-1);
+  return { featured: live ?? window ?? latest ?? next ?? lastReported, next };
 }

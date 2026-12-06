@@ -1,3 +1,4 @@
+import ScoreFreshnessBoundary from "@/components/ScoreFreshnessBoundary";
 import type { Metadata } from "next";
 import { getScoreboardTeamIdentity } from "@/data/scoreboard-team-identities";
 import { createPublicReadClient, readPublicClaims } from "@/lib/supabase/server";
@@ -113,6 +114,7 @@ export default async function SchoolsPage() {
   }));
   return (
     <main className="min-h-screen bg-[#101111] text-white">
+      <ScoreFreshnessBoundary games={games} />
       <div className="mx-auto max-w-7xl px-4 pb-12 pt-4 sm:px-8 sm:pt-6">
         <h1 className="mb-3 text-2xl font-black tracking-tight sm:mb-4 sm:text-3xl">Teams</h1>
         <SchoolDirectory

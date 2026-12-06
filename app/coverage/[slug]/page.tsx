@@ -1,3 +1,5 @@
+import { getGamePresentation } from "@/lib/game-presentation";
+import ScoreFreshnessBoundary from "@/components/ScoreFreshnessBoundary";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -165,7 +167,7 @@ export default async function ArticlePage({ params, searchParams }: ArticlePageP
   const nextPrimaryGame = primarySchoolSlug
     ? scoreboardGames.find(
         (game) =>
-          (game.status === "upcoming" || game.status === "live") &&
+          (game.status === "upcoming" || getGamePresentation(game).authoritativeLive) &&
           (game.homeSchoolSlug === primarySchoolSlug || game.awaySchoolSlug === primarySchoolSlug),
       )
     : undefined;
@@ -329,10 +331,12 @@ export default async function ArticlePage({ params, searchParams }: ArticlePageP
               <section className="rounded-[1.35rem] border border-white/10 bg-white/[0.045] p-4 shadow-2xl sm:rounded-[1.75rem] sm:p-6">
                 <p className="text-[10px] font-black uppercase tracking-[0.22em] text-[var(--vv-accent)] sm:text-xs sm:tracking-[0.28em]">Related Matchups</p>
                 <div className="mt-3 flex flex-col gap-2 sm:mt-5 sm:gap-3">
+                  <ScoreFreshnessBoundary games={relatedGames} />
                   {relatedGames.map((game) => {
                     const awaySchool = game.awaySchoolSlug ? getSchoolBySlug(game.awaySchoolSlug) : undefined;
                     const homeSchool = game.homeSchoolSlug ? getSchoolBySlug(game.homeSchoolSlug) : undefined;
-                    const showScore = game.status === "live" || game.status === "final";
+                    const presentation = getGamePresentation(game);
+                    const showScore = presentation.showScore;
                     const awayScore = showScore ? game.awayScore ?? game.score?.away : undefined;
                     const homeScore = showScore ? game.homeScore ?? game.score?.home : undefined;
                     return (
@@ -342,7 +346,7 @@ export default async function ArticlePage({ params, searchParams }: ArticlePageP
                           <div className="flex items-center gap-2.5 sm:gap-3">{awaySchool && <SchoolBadge school={awaySchool} size="xs" />}<p className="min-w-0 flex-1 truncate text-[13px] font-black text-white sm:text-sm">{game.awayTeam}</p>{awayScore !== undefined && <span className="text-[13px] font-black tabular-nums text-white sm:text-sm">{awayScore}</span>}</div>
                           <div className="flex items-center gap-2.5 sm:gap-3">{homeSchool && <SchoolBadge school={homeSchool} size="xs" />}<p className="min-w-0 flex-1 truncate text-[13px] font-black text-white sm:text-sm">{game.homeTeam}</p>{homeScore !== undefined && <span className="text-[13px] font-black tabular-nums text-white sm:text-sm">{homeScore}</span>}</div>
                         </div>
-                        <p className="mt-2 text-[9px] font-bold uppercase tracking-[0.12em] text-white/35 sm:mt-3 sm:text-[10px] sm:tracking-[0.14em]">{formatShortDate(game.kickoff ?? game.date ?? "")} · View Matchup →</p>
+                        <p className="mt-2 text-[9px] font-bold uppercase tracking-[0.12em] text-white/35 sm:mt-3 sm:text-[10px] sm:tracking-[0.14em]">{presentation.freshness && `${presentation.label} · `}{formatShortDate(game.kickoff ?? game.date ?? "")} · View Matchup →</p>
                       </Link>
                     );
                   })}

@@ -48,7 +48,7 @@ const games = [
   game("pending"),
   game("live", 6, {
     status: "live",
-    publicScoreVerified: true,
+    scoreVerifiedAt: now.toISOString(), publicScoreVerified: true,
     homeScore: 0,
     awayScore: 0,
   }),
@@ -317,6 +317,18 @@ test("scoreboard prefers a dated final over undated and malformed kickoffs", () 
   ];
   assert.equal(parseWeeklyParams({ intent: "scores" }, finals, now).week, "14");
   assert.equal(parseWeeklyParams({ intent: "scores" }, finals.slice(1), now).week, "12");
+});
+
+test("verified LIVE filters, ranking and share state change at the authoritative deadline", () => {
+  const stamp = now.toISOString();
+  const fresh = game("recent", 7, { status: "live", publicScoreVerified: true, scoreVerifiedAt: stamp, homeScore: 0, awayScore: 0 });
+  const old = { ...fresh, id: "older", scoreVerifiedAt: new Date(+now - 7200000).toISOString() };
+  const params = parseWeeklyParams({ week: "7", filter: "live" }, [old, fresh], now);
+  for (const elapsed of [0, 3600000, 7199999, 7200000]) {
+    const filtered = selectWeeklyGames([old, fresh], params, new Set(), new Date(+now + elapsed));
+    assert.deepEqual(filtered.map(({game}) => game.id), elapsed < 7200000 ? ["recent"] : []);
+  }
+  assert.deepEqual(selectWeeklyGames([old, fresh], {...params, filter: "all"}, new Set(), now).map(r => r.game.id), ["recent", "older"]);
 });
 
 test("an inferred postseason results week links Upcoming to verified next-round schedules and preserves explicit weeks", () => {

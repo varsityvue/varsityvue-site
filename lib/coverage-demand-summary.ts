@@ -55,7 +55,7 @@ export function buildSearchSummary(games: readonly DiscoveryGame[], center: Geog
   if (!bucket || !gate.enabled) return null;
   const slate = games.filter(g => g.season === 2026 && g.week === week && realGame(g));
   const inRadius = slate.filter(g => g.location.locationQuality === "verified" && distanceMiles(center, g.location) <= radius);
-  const result = nearbyGames(games, center, radius, week, query, filter).games.filter(g => filter !== "live" || g.livePresentation === "score_available");
+  const result = nearbyGames(games, center, radius, week, query, filter).games.filter(g => filter !== "live" || (g.livePresentation === "score_available" || g.livePresentation === "pending"));
   const withoutQuery = nearbyGames(games, center, radius, week, "", filter).games;
   const reason: ZeroResultReason = result.length ? "none" : !slate.length ? "no_real_games"
     : gate.unresolved ? "week_location_incomplete" : !inRadius.length ? "no_games_in_radius"
@@ -67,10 +67,10 @@ export function buildSearchSummary(games: readonly DiscoveryGame[], center: Geog
     week_real_game_count: slate.length, week_located_game_count: slate.length - gate.unresolved,
     week_unlocated_game_count: gate.unresolved, in_radius_real_game_count: inRadius.length,
     in_radius_default_eligible_count: inRadius.length,
-    returned_game_count: result.length, live_game_count: result.filter(g => g.status === "live" && g.livePresentation === "score_available").length,
+    returned_game_count: result.length, live_game_count: result.filter(g => g.status === "live" && (g.livePresentation === "score_available" || g.livePresentation === "pending")).length,
     kickoff_window_game_count: result.filter(g => g.status === "live" && g.livePresentation === "kickoff_inferred").length,
     upcoming_game_count: result.filter(g => g.status === "upcoming").length, final_game_count: result.filter(g => g.status === "final").length,
-    other_game_count: 0, game_selected: false, zero_result_reason: reason, location_catalog_version: LOCATION_CATALOG_VERSION,
+    other_game_count: result.filter(g => g.livePresentation === "stale").length, game_selected: false, zero_result_reason: reason, location_catalog_version: LOCATION_CATALOG_VERSION,
     schedule_catalog_version: SCHEDULE_CATALOG_VERSION };
 }
 
@@ -78,7 +78,7 @@ export function buildSearchSummary(games: readonly DiscoveryGame[], center: Geog
 // Modifier presence is bounded; classification text and followed school identities never leave memory.
 export function buildWeeklySearchSummary(games: readonly WeeklyGame[], center: GeographicPoint, source: CenterSource,
   params: WeeklyParams, followed: ReadonlySet<string>, now: Date, displayed: readonly WeeklyGame[], held = false): GamesNearMeSearchSummary | null {
-  const discovery = games.map(g => toDiscoveryGame(g, g.locationInfo));
+  const discovery = games.map(g => toDiscoveryGame(g, g.locationInfo, now));
   const base = buildSearchSummary(discovery, center, source, Number(params.week), params.radius, "", "all");
   if (!base || params.mode !== "nearby" || params.season !== "2026") return null;
   const kinds = displayed.map(g => getGamePresentation(g, now).kind);
@@ -92,6 +92,6 @@ export function buildWeeklySearchSummary(games: readonly WeeklyGame[], center: G
     kickoff_window_game_count: kinds.filter(k => k === "kickoff_window").length,
     upcoming_game_count: kinds.filter(k => k === "scheduled").length,
     final_game_count: kinds.filter(k => k === "verified_final" || k === "verified_exceptional").length,
-    other_game_count: kinds.filter(k => ["awaiting_verification", "postponed", "cancelled"].includes(k)).length,
+    other_game_count: kinds.filter(k => ["awaiting_score_update", "awaiting_verification", "postponed", "cancelled"].includes(k)).length,
     zero_result_reason: reason};
 }

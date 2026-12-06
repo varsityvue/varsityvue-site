@@ -66,6 +66,7 @@ export function weeklyGameDto(g: Game, games: Game[]): WeeklyGame {
         }
       : undefined,
     publicScoreVerified: g.publicScoreVerified,
+    scoreVerifiedAt: g.scoreVerifiedAt,
     scoreAttribution: g.scoreAttribution
       ? {
           type: g.scoreAttribution.type,

@@ -13,6 +13,7 @@ export type PublicScoreState = {
   period: string | null;
   clock: string | null;
   verified: boolean;
+  verified_at?: string | null;
   kickoff_override: string | null;
   result_type: Game["resultType"] | null;
   official_winner_school_slug: string | null;
@@ -31,6 +32,7 @@ export function projectPublicScoreState(row: PublicScoreState): PublicScoreState
   return {
     game_id: row.game_id, status: row.status, home_score: row.home_score,
     away_score: row.away_score, period: row.period, clock: row.clock,
+    verified_at: row.verified ? row.verified_at : null,
     verified: row.verified, kickoff_override: row.kickoff_override,
     result_type: row.result_type, official_winner_school_slug: row.official_winner_school_slug,
     attribution_type: row.attribution_type,

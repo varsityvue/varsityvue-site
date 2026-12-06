@@ -190,6 +190,7 @@ export type Game = {
   scoreAttribution?: ScoreAttribution;
   /** True only when the public score contract returned a verified state for this game. */
   publicScoreVerified?: boolean;
+  scoreVerifiedAt?: string;
 
   resultType?: "played" | "tie" | "forfeit" | "no_contest";
   officialWinnerSchoolSlug?: string;

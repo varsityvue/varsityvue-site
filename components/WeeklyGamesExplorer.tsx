@@ -16,7 +16,7 @@ import {
   type WeeklyGame,
   type WeeklyParams,
 } from "@/lib/unified-games";
-import { getGamePresentation } from "@/lib/game-presentation";
+import { supersededLiveUpdate, nextFreshnessDeadline, getGamePresentation } from "@/lib/game-presentation";
 import { toDiscoveryGame } from "@/lib/game-location";
 import { pilotGate, NEARBY_RADII, PILOT_SEASON } from "@/lib/game-discovery";
 import type { GeographicPoint } from "@/lib/geo-distance";
@@ -81,13 +81,18 @@ export default function WeeklyGamesExplorer(props: Props) {
     new Date(now),
     gate.enabled ? center : null,
   );
-  const rows = heldIds
+  const heldRows = heldIds
     ? heldIds.flatMap((id) => {
         const g = games.find((g) => g.id === id);
         const current = matched.find((r) => r.game.id === id);
+        if (g && params.filter === "live" && getGamePresentation(g, new Date(now)).freshness === "stale") return [];
         return g ? [current ?? { game: g, distance: undefined }] : [];
       })
     : matched;
+  // A verified resumption must re-enter a LIVE-only view even when other rows are held.
+  const rows = heldIds && params.filter === "live"
+    ? [...heldRows, ...matched.filter(({ game }) => !heldIds.includes(game.id))]
+    : heldRows;
   const coverageSnapshot = useMemo(() => ({games, heldIds, now}), [games, heldIds, now]);
   const coverage = useCoverageEpisode(center, JSON.stringify([params.season, params.week, params.mode, params.radius, params.q, params.filter, params.classification, params.district, params.following, params.current, params.verified]), coverageSnapshot,
     () => center && gate.enabled ? buildWeeklySearchSummary(games, center, center.source, params, followed, new Date(now), rows.map(r => r.game), heldIds !== null) : null);
@@ -111,11 +116,24 @@ export default function WeeklyGamesExplorer(props: Props) {
     (g) =>
       String(g.season) === params.season &&
       (params.week === "all" || String(g.week) === params.week) &&
-      ["verified_live", "kickoff_window"].includes(
-        getGamePresentation(g, new Date(now)).kind,
-      ),
+      // Preserve the existing refresh cadence for resumptions without counting stale games as LIVE.
+      ((g.status === "live" && g.publicScoreVerified) || getGamePresentation(g, new Date(now)).kind === "kickoff_window"),
   );
   const displayNow = new Date(now);
+  // Anchor elapsed time to the server snapshot, even offline or with a skewed device clock.
+  useEffect(() => {
+    const anchor = Date.parse(fetchedAt || props.fetchedAt);
+    const started = performance.now();
+    let timer: ReturnType<typeof setTimeout>;
+    function schedule() {
+      const current = anchor + performance.now() - started;
+      setNow(new Date(current).toISOString());
+      const deadline = nextFreshnessDeadline(games, current);
+      if (deadline !== null) timer = setTimeout(schedule, Math.ceil(deadline - current));
+    }
+    schedule();
+    return () => clearTimeout(timer);
+  }, [games, fetchedAt, props.fetchedAt]);
   function update(updates: Partial<WeeklyParams>, replace = false) {
     const next = updateWeeklyParams(params, updates);
     generation.current++;
@@ -166,7 +184,11 @@ export default function WeeklyGamesExplorer(props: Props) {
       )
         throw new Error("invalid");
       setHeldIds((old) => old ?? rows.map((r) => r.game.id));
-      setGames(data.games);
+      const previous = new Map(games.map(game => [game.id, game]));
+      setGames(data.games.map(game => {
+        const current = previous.get(game.id);
+        return current && supersededLiveUpdate(current, game) ? current : game;
+      }));
       setNow(data.fetchedAt);
       setFetchedAt(data.fetchedAt);
       setLoadStatus(data.scoreLoadStatus);

@@ -95,7 +95,7 @@ export default function GameCenterRefresh({ game, relatedGame, scoreLoadStatus, 
     <div className="bg-[#050505] px-4 py-2 text-white sm:px-6 lg:px-8">
       <div className="mx-auto max-w-[1440px]">
         <div className="flex items-center justify-between gap-3 text-xs text-white/50">
-          <span>{busy || pending ? "Checking scores…" : checkedAt ? `Scores checked ${new Date(checkedAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}` : "Scores refresh automatically near kickoff and during LIVE games."}</span>
+          <span>{busy || pending ? "Checking scores…" : checkedAt ? `Scores checked ${new Date(checkedAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit", timeZone: "America/Chicago", timeZoneName: "short" })}` : "Scores refresh automatically near kickoff and during LIVE games."}</span>
           <button type="button" disabled={busy || pending || offline} onClick={() => void refresh()} className="shrink-0 rounded-full border border-white/15 px-3 py-2 font-bold text-white/75 disabled:opacity-40">{error || scoreLoadStatus === "failed" ? "Retry scores" : "Refresh scores"}</button>
         </div>
         {offline ? <p role="status" className="mt-2 text-xs text-amber-100">Offline · score refresh paused. Showing the last available game information.</p> : error || scoreLoadStatus === "failed" ? <p role="status" className="mt-2 text-xs text-amber-100">Scores could not be refreshed. Keeping the last available scores and attribution. Retry when connected.</p> : null}
