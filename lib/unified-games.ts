@@ -150,6 +150,8 @@ export function parseWeeklyParams(
     view === "current";
   const week = explicit
     ? requested
+    : filter === "upcoming" && upcoming?.week !== undefined
+      ? String(upcoming.week)
     : legacyArchive
       ? "all"
       : String(

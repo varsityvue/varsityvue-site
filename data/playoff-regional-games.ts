@@ -3,18 +3,22 @@ import { playoffSchoolIdentities } from "./playoff-school-slugs";
 import finals from "./playoff-regional-finals-2026.json";
 import semifinals from "./playoff-regional-semifinals-2026.json";
 
+import stateSemifinals from "./playoff-state-semifinals-2026.json";
+
 const schedules = [
   ...semifinals.map(row => ({ ...row, round: "Regional Semifinal" as const })),
+  ...stateSemifinals.map(row => ({ ...row, round: "State Semifinal" as const })),
   ...finals.map(row => ({ ...row, round: "Regional Final" as const })),
 ];
 
 export const regionalPlayoffGames: Game[] = schedules.map(row => {
   const [conference, flight] = row.division.split("-");
   const division = conference + (flight === "D1" ? " Division I" : " Division II");
-  const field = playoffSchoolIdentities.filter(school =>
-    school.division === division && school.region === "Region " + row.region);
+  const regions = "regions" in row ? row.regions : [row.region, row.region];
   const name = (slug: string) => {
-    const matches = field.filter(school => school.schoolSlug === slug);
+    const index = row.bracketOrderSchoolSlugs.indexOf(slug);
+    const matches = playoffSchoolIdentities.filter(school => school.schoolSlug === slug &&
+      school.division === division && school.region === "Region " + regions[index]);
     if (matches.length !== 1) throw new Error("Unknown or ambiguous bracket school: " + slug);
     return matches[0].bracketName;
   };
@@ -25,9 +29,9 @@ export const regionalPlayoffGames: Game[] = schedules.map(row => {
   return {
     id: row.gameId,
     season: row.season,
-    week: row.round === "Regional Final" ? 15 : 14,
+    week: row.round === "State Semifinal" ? 16 : row.round === "Regional Final" ? 15 : 14,
     gameType: "playoff",
-    playoff: { round: row.round, division, region: row.region },
+    playoff: { round: row.round, division, region: "region" in row ? row.region : undefined },
     homeTeam: name(homeSchoolSlug),
     awayTeam: name(awaySchoolSlug),
     homeSchoolSlug,
@@ -44,7 +48,7 @@ export const regionalPlayoffGames: Game[] = schedules.map(row => {
         label: link.provider,
         url: link.url,
       })),
-      ...(row.ticketUrl ? [{ type: "tickets" as const, label: "Tickets", url: row.ticketUrl }] : []),
+      ...("ticketLinks" in row ? row.ticketLinks.map(link => ({ ...link, type: "tickets" as const })) : row.ticketUrl ? [{ type: "tickets" as const, label: "Tickets", url: row.ticketUrl }] : []),
     ],
     districtGame: false,
     status: "upcoming",

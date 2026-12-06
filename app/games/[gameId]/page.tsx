@@ -259,7 +259,7 @@ const broadcastLabels: Record<string, string> = {
 };
 
 function broadcastActionLabel(link: MediaLink) {
-  if (link.type === "tickets") return "Get Tickets";
+  if (link.type === "tickets") return link.label === "Tickets" ? "Get Tickets" : link.label;
   if (["NFHS Network (Subscription)", "NFHS Network Goldthwaite video", "NFHS Network Mason Tioga video", "NFHS Network Cisco Johnson City video"].includes(link.label)) {
     return "Watch Live · NFHS Network (Subscription)";
   }
