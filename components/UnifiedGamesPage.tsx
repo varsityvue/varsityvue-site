@@ -61,7 +61,6 @@ export default async function UnifiedGamesPage({
         <WeeklyGamesExplorer
           games={games}
           route={route}
-          explicitWeek={typeof raw.week === "string" && /^(all|\d{1,2})$/.test(raw.week)}
           initialParams={parseWeeklyParams(route === "/scoreboard" ? { ...raw, intent: "scores" } : raw, games, now)}
           centers={weeklyCenters()}
           followedSlugs={followedSlugs}

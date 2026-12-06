@@ -33,7 +33,6 @@ type Props = {
   route?: "/games" | "/scoreboard";
   games: WeeklyGame[];
   initialParams: WeeklyParams;
-  explicitWeek?: boolean;
   centers: SchoolCenter[];
   followedSlugs: string[];
   pendingIds: string[];
@@ -60,7 +59,6 @@ export default function WeeklyGamesExplorer(props: Props) {
     [heldIds, setHeldIds] = useState<string[] | null>(null),
     [showAll, setShowAll] = useState(false),
     [seasonNotice, setSeasonNotice] = useState("");
-  const [weekChosen, setWeekChosen] = useState(Boolean(props.explicitWeek));
   const request = useRef<AbortController | null>(null),
     generation = useRef(0),
     selectedTab = useRef<HTMLAnchorElement | null>(null);
@@ -119,7 +117,6 @@ export default function WeeklyGamesExplorer(props: Props) {
   );
   const displayNow = new Date(now);
   function update(updates: Partial<WeeklyParams>, replace = false) {
-    if (updates.week !== undefined) setWeekChosen(true);
     const next = updateWeeklyParams(params, updates);
     generation.current++;
     request.current?.abort();
@@ -191,7 +188,6 @@ export default function WeeklyGamesExplorer(props: Props) {
   const finishCoverageFromEvent = useEffectEvent(coverage.finish);
   useEffect(() => {
     const restore = () => {
-      setWeekChosen(new URLSearchParams(location.search).has("week"));
       // A pending Next router commit can otherwise overwrite a rapid Back/Forward
       // traversal. Re-sync its canonical URL through the supported history API;
       // preserve the exact restored query/hash without adding an entry or a read.
@@ -330,12 +326,6 @@ export default function WeeklyGamesExplorer(props: Props) {
         .map((g) => g.classification),
     ),
   ].sort();
-  function shortcut(value: WeeklyParams["filter"]) {
-    const status = applyWeeklyStatus(params, value);
-    if (value !== "upcoming" || weekChosen || params.week === "all") return status;
-    const candidates = selectWeeklyGames(games, { ...params, ...status, week: "all" }, followed, displayNow);
-    return { ...status, week: String(candidates[0]?.game.week ?? params.week) };
-  }
   function navigation(
     e: React.MouseEvent<HTMLAnchorElement>,
     updates: Partial<WeeklyParams>,
@@ -475,7 +465,7 @@ export default function WeeklyGamesExplorer(props: Props) {
         ))}
       </nav>
       <nav className="flex flex-wrap gap-2 py-2" aria-label="Quick game status">
-        {([["all", "All"], ["live", "Live"], ["upcoming", "Upcoming"], ["completed", "Finals"]] as const).map(([filter, label]) => <a key={filter} href={weeklyUrl(params, shortcut(filter))} onClick={e => navigation(e, shortcut(filter))} aria-current={params.filter === filter && !params.current && !params.verified ? "page" : undefined} className={`flex min-h-11 flex-1 items-center justify-center rounded-lg border px-2 text-xs font-bold ${params.filter === filter && !params.current && !params.verified ? "border-[var(--vv-primary)] bg-[var(--vv-primary)] text-white" : "border-white/15 bg-white/5 text-white/75"}`}>{label}</a>)}
+        {([["all", "All"], ["live", "Live"], ["upcoming", "Upcoming"], ["completed", "Finals"]] as const).map(([filter, label]) => <a key={filter} href={weeklyUrl(params, applyWeeklyStatus(params, filter))} onClick={e => navigation(e, applyWeeklyStatus(params, filter))} aria-current={params.filter === filter && !params.current && !params.verified ? "page" : undefined} className={`flex min-h-11 flex-1 items-center justify-center rounded-lg border px-2 text-xs font-bold ${params.filter === filter && !params.current && !params.verified ? "border-[var(--vv-primary)] bg-[var(--vv-primary)] text-white" : "border-white/15 bg-white/5 text-white/75"}`}>{label}</a>)}
         <a href={weeklyUrl(params, {following: !params.following})} onClick={e => navigation(e, {following: !params.following})} aria-label={params.following ? "Show all teams" : "Show my teams"} aria-current={params.following ? "true" : undefined} className={`flex min-h-11 items-center gap-1 rounded-lg border px-2 text-xs font-bold ${params.following ? "border-[var(--vv-primary)] bg-[var(--vv-primary)]" : "border-white/15 bg-white/5"}`}><Star size={15} aria-hidden="true" />My Teams</a>
       </nav>
       <div className="weekly-toolbar">

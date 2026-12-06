@@ -318,3 +318,17 @@ test("scoreboard prefers a dated final over undated and malformed kickoffs", () 
   assert.equal(parseWeeklyParams({ intent: "scores" }, finals, now).week, "14");
   assert.equal(parseWeeklyParams({ intent: "scores" }, finals.slice(1), now).week, "12");
 });
+
+test("an inferred postseason results week links Upcoming to verified next-round schedules and preserves explicit weeks", () => {
+  const slate = [
+    game("quarter", 15, { gameType: "playoff", publicScoreVerified: true, status: "final", homeScore: 14, awayScore: 7, kickoff: "2026-12-04T19:00:00-06:00" }),
+    game("semi", 16, { gameType: "playoff", kickoff: "2026-12-10T19:00:00-06:00" }),
+  ];
+  const sunday = new Date("2026-12-06T12:00:00-06:00");
+  const inferred = parseWeeklyParams({ intent: "scores" }, slate, sunday);
+  assert.equal(inferred.week, "15");
+  assert.equal(applyWeeklyStatus(inferred, "upcoming").week, "16");
+  assert.equal(parseWeeklyParams({ filter: "upcoming" }, slate, sunday).week, "16");
+  const pinned = parseWeeklyParams({ week: "15" }, slate, sunday);
+  assert.equal(applyWeeklyStatus(pinned, "upcoming").week, undefined);
+});
