@@ -30,8 +30,9 @@ export default async function ScoringOperationsPage({ searchParams }: {
   const playable = allGames.filter((game) => game.season === 2026 && game.week != null && game.gameType !== "bye" && game.gameType !== "scrimmage");
   const availableWeeks = [...new Set(playable.map((game) => game.week as number))].sort((a, b) => a - b);
   const chosenWeek = Number(params.week);
+  const requestedGame = params.game ? playable.find(game => game.id === params.game) : undefined;
   const week = Number.isInteger(chosenWeek) && availableWeeks.includes(chosenWeek)
-    ? chosenWeek : weekForOperations(playable, now) ?? availableWeeks[0];
+    ? chosenWeek : requestedGame?.week ?? weekForOperations(playable, now) ?? availableWeeks[0];
   const stateById = new Map((states as CanonicalScoreState[] ?? []).map((state) => [state.game_id, state]));
   const pendingByGame = new Map<string, PendingScoreReport[]>();
   for (const report of (pending as PendingScoreReport[] ?? [])) {
@@ -46,6 +47,7 @@ export default async function ScoringOperationsPage({ searchParams }: {
     return {
       id: game.id, awayName, homeName, awayLogo: getProgramLogoPath(game.awaySchoolSlug ?? "") ?? null,
       homeLogo: getProgramLogoPath(game.homeSchoolSlug ?? "") ?? null,
+      isNeutralSite: game.isNeutralSite, designatedSidesConfirmed: game.designatedSidesConfirmed,
       kickoff: game.kickoff ?? null, status: game.status,
       awayScore: state?.verified ? state.away_score : game.awayScore ?? null,
       homeScore: state?.verified ? state.home_score : game.homeScore ?? null,
