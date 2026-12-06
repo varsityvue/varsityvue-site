@@ -59,7 +59,7 @@ export function homeFootballSeason(games: Game[], feature: HomepageFeature | nul
   if (scoresAvailable && divisions.length && divisions.every(d => {
     const matches = finals.filter(e => normalizePlayoffDivision(e.game.playoff?.division) === d);
     return matches.length === 1 && Boolean(verifiedWinner(matches[0].game));
-  })) return { ...state, phase: "complete", title: season + " State Champions", games: finals };
+  })) return { ...state, phase: "complete", title: "State Champions", games: finals };
 
   const actionable = ordered.filter(e => ["verified_live", "kickoff_window", "scheduled"].includes(e.presentation.kind));
   const latest = Math.max(-1, ...ordered.filter(e => kickoffDay(e.game) && kickoffDay(e.game) <= today).map(e => rounds.indexOf(e.game.playoff!.round)));
