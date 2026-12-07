@@ -71,3 +71,28 @@ test("production registration rejects changed winners and conflicting slots, the
     assert.deepEqual(await snapshot(), previous);
   } finally { await db.close(); }
 });
+
+test("verified December 7 NFHS semifinal destinations retain matchup identity and distinct feeds", () => {
+  const expected = [
+    ["2a-d1-2", "san-augustine", "shiner", "gam17646f1180", "NFHS Network (Subscription)"],
+    ["2a-d1-2", "san-augustine", "shiner", "gamecc8062923", "NFHS Network (Shiner broadcast; subscription)"],
+    ["2a-d2-2", "collinsville", "bremond", "gam63779c5fa4", "NFHS Network (Subscription)"],
+    ["3a-d1-2", "columbus", "yoakum", "gam4b40588394", "NFHS Network (Subscription)"],
+    ["3a-d2-1", "canadian", "bells", "gam123dc04fdc", "NFHS Network (Subscription)"],
+    ["3a-d2-2", "jefferson", "east-bernard", "gam1bca33b36b", "NFHS Network (Subscription)"],
+    ["4a-d2-1", "brock", "carthage", "gam06e3f1fe7c", "NFHS Network (Brock broadcast; subscription)"],
+    ["4a-d2-1", "brock", "carthage", "gam86767a0c31", "NFHS Network (Carthage broadcast; subscription)"],
+  ] as const;
+  for (const [slot, first, second, event, label] of expected) {
+    const g = games.find(game => game.id === "2026-state-semifinal-" + slot)!;
+    assert.deepEqual(new Set([g.awaySchoolSlug, g.homeSchoolSlug]), new Set([first, second]));
+    const url = "https://www.nfhsnetwork.com/events/uil/" + event;
+    assert.deepEqual(g.mediaLinks?.filter(link => link.url === url), [{ type: "stream", label, url }]);
+    assert.equal(games.filter(game => game.mediaLinks?.some(link => link.url === url)).length, 1);
+  }
+  const springtown = games.find(game => game.id === "2026-state-semifinal-4a-d1-1")!;
+  assert.ok(springtown.mediaLinks?.some(link => link.type === "radio" && link.url === "https://onthecall.net/"));
+  for (const row of schedules) {
+    assert.equal(new Set(row.broadcastLinks.map(link => link.url)).size, row.broadcastLinks.length);
+  }
+});
