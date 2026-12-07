@@ -327,7 +327,12 @@
     "city": "Pflugerville",
     "state": "TX",
     "neutralSite": true,
-    "broadcastLinks": [],
+    "broadcastLinks": [
+      {
+        "provider": "NFHS Network (Subscription)",
+        "url": "https://www.nfhsnetwork.com/events/uil/gamf9432c2713"
+      }
+    ],
     "ticketLinks": [],
     "primarySource": "https://www.uiltexas.org/football/playoff-brackets/4AD1",
     "secondarySource": "https://www.presspass.news/2026/12/06/2026-uil-texas-high-school-football-state-semifinal-playoff-pairings/",
