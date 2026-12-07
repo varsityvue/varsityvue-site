@@ -80,6 +80,7 @@ test("verified December 7 NFHS semifinal destinations retain matchup identity an
     ["3a-d1-2", "columbus", "yoakum", "gam4b40588394", "NFHS Network (Subscription)"],
     ["3a-d2-1", "canadian", "bells", "gam123dc04fdc", "NFHS Network (Subscription)"],
     ["3a-d2-2", "jefferson", "east-bernard", "gam1bca33b36b", "NFHS Network (Subscription)"],
+    ["4a-d1-2", "stephenville", "comal-davenport", "gamf9432c2713", "NFHS Network (Subscription)"],
     ["4a-d2-1", "brock", "carthage", "gam06e3f1fe7c", "NFHS Network (Brock broadcast; subscription)"],
     ["4a-d2-1", "brock", "carthage", "gam86767a0c31", "NFHS Network (Carthage broadcast; subscription)"],
   ] as const;
