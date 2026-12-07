@@ -52,7 +52,16 @@
     "city": "New Caney",
     "state": "TX",
     "neutralSite": true,
-    "broadcastLinks": [],
+    "broadcastLinks": [
+      {
+        "provider": "NFHS Network (Subscription)",
+        "url": "https://www.nfhsnetwork.com/events/uil/gam17646f1180"
+      },
+      {
+        "provider": "NFHS Network (Shiner broadcast; subscription)",
+        "url": "https://www.nfhsnetwork.com/events/uil/gamecc8062923"
+      }
+    ],
     "ticketLinks": [],
     "primarySource": "https://www.uiltexas.org/football/playoff-brackets/2AD1",
     "secondarySource": "https://www.presspass.news/2026/12/06/2026-uil-texas-high-school-football-state-semifinal-playoff-pairings/",
@@ -111,7 +120,12 @@
     "city": "Godley",
     "state": "TX",
     "neutralSite": true,
-    "broadcastLinks": [],
+    "broadcastLinks": [
+      {
+        "provider": "NFHS Network (Subscription)",
+        "url": "https://www.nfhsnetwork.com/events/uil/gam63779c5fa4"
+      }
+    ],
     "ticketLinks": [
       {
         "label": "Tickets",
@@ -170,7 +184,12 @@
     "city": "Pflugerville",
     "state": "TX",
     "neutralSite": true,
-    "broadcastLinks": [],
+    "broadcastLinks": [
+      {
+        "provider": "NFHS Network (Subscription)",
+        "url": "https://www.nfhsnetwork.com/events/uil/gam4b40588394"
+      }
+    ],
     "ticketLinks": [
       {
         "label": "Columbus visitor tickets",
@@ -206,7 +225,12 @@
     "city": "Wichita Falls",
     "state": "TX",
     "neutralSite": true,
-    "broadcastLinks": [],
+    "broadcastLinks": [
+      {
+        "provider": "NFHS Network (Subscription)",
+        "url": "https://www.nfhsnetwork.com/events/uil/gam123dc04fdc"
+      }
+    ],
     "ticketLinks": [],
     "primarySource": "https://www.uiltexas.org/football/playoff-brackets/3AD2",
     "secondarySource": "https://www.presspass.news/2026/12/06/2026-uil-texas-high-school-football-state-semifinal-playoff-pairings/",
@@ -233,7 +257,12 @@
     "city": "Waco",
     "state": "TX",
     "neutralSite": true,
-    "broadcastLinks": [],
+    "broadcastLinks": [
+      {
+        "provider": "NFHS Network (Subscription)",
+        "url": "https://www.nfhsnetwork.com/events/uil/gam1bca33b36b"
+      }
+    ],
     "ticketLinks": [],
     "primarySource": "https://www.uiltexas.org/football/playoff-brackets/3AD2",
     "secondarySource": "https://www.presspass.news/2026/12/06/2026-uil-texas-high-school-football-state-semifinal-playoff-pairings/",
@@ -325,7 +354,16 @@
     "city": "Forney",
     "state": "TX",
     "neutralSite": true,
-    "broadcastLinks": [],
+    "broadcastLinks": [
+      {
+        "provider": "NFHS Network (Brock broadcast; subscription)",
+        "url": "https://www.nfhsnetwork.com/events/uil/gam06e3f1fe7c"
+      },
+      {
+        "provider": "NFHS Network (Carthage broadcast; subscription)",
+        "url": "https://www.nfhsnetwork.com/events/uil/gam86767a0c31"
+      }
+    ],
     "ticketLinks": [
       {
         "label": "Tickets",
