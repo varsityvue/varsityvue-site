@@ -18,7 +18,11 @@ test("a verified elimination leaves all later school path rounds unreached", () 
     playoff: { round: "Bi-District", division: "2A D1", region: "II" } } as Game;
   const html = renderToStaticMarkup(<TeamPlayoffPath games={[game]} selectedSchool="De Leon" />);
   assert.match(html, /Eliminated/);
-  assert.equal((html.match(/Not reached/g) ?? []).length, 3);
+  assert.equal((html.match(/Not reached/g) ?? []).length, 5);
+  assert.match(html, /State Semifinals/);
+  assert.match(html, /State Championship/);
+  assert.doesNotMatch(html, /Not reached · FINAL/);
+  assert.equal((html.match(/href="\/games\//g) ?? []).length, 1);
   assert.doesNotMatch(html, />Advanced</);
 });
 
