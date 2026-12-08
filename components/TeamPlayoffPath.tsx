@@ -10,14 +10,14 @@ import { statewideDivisions } from "@/data/statewide-playoff-brackets";
 import { regionLabels, stateSemifinalRegionPairs } from "@/data/statewide-playoff-brackets";
 import { findSchoolBracketLocation } from "@/lib/playoff-school-location";
 import { buildRegionalRounds, verifiedWinner } from "@/lib/playoff-bracket-advancement";
+import { getStateChampionshipPath } from "@/lib/state-championship-path";
+import { normalizePlayoffDivision } from "@/lib/playoff-division";
 
 const schoolOptions = statewideDivisions.flatMap(division => division.regions.flatMap((field, regionIndex) =>
   (field ?? []).flatMap(pair => pair.map(name => ({ value: `${division.id}|${regionIndex}|${name}`,
     label: `${resolveBracketSchool(name, division.id, regionLabels[regionIndex])?.name ?? name} · ${division.label} · ${regionLabels[regionIndex]}`
   }))))).sort((a,b) => a.label.localeCompare(b.label));
-import { getStateChampionshipPath } from "@/lib/state-championship-path";
-import { normalizePlayoffDivision } from "@/lib/playoff-division";
-const labels = playoffRoundLabels;
+const labels = playoffRoundLabels.map((label, index) => index === 4 ? "State Semifinals" : label);
 const subscribeHydration = () => () => {};
 const clientReady = () => true;
 const serverReady = () => false;
