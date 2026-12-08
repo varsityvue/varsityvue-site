@@ -393,6 +393,50 @@ try{
  await logoPage.setContent(`<body style="display:grid;grid-template-columns:repeat(6,1fr)">${supplied.map(row=>`<div>${row.name}${['white','#202127'].map(bg=>`<div style="background:${bg};padding:12px"><img src="${origin}/logos/schools/${row.slug}.png" style="width:64px;height:64px;object-fit:contain;filter:${getSchoolLogoImageStyle(row.slug).filter??'none'}"></div>`).join('')}</div>`).join('')}</body>`);
  await logoPage.locator('img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())));await logoPage.screenshot({path:`${output}/2a-d2-light-dark.png`,fullPage:true});
 
+ // Exercise the new six-round My Team path against every published semifinal pairing.
+ // The scores here are isolated topology fixtures, not actual game results.
+ const scheduleRows=JSON.parse(readFileSync('data/playoff-state-semifinals-2026.json','utf8'));
+ const areaFeederRows=JSON.parse(readFileSync('data/playoff-regional-semifinals-2026.json','utf8'));
+ const regionalFeederRows=JSON.parse(readFileSync('data/playoff-regional-finals-2026.json','utf8'));
+ const feederWinners=new Map();
+ for(const row of areaFeederRows)row.bracketOrderSchoolSlugs.forEach((slug,i)=>feederWinners.set(`2026-area-${row.division.toLowerCase()}-${row.region.toLowerCase()}-${row.regionSlot*2-1+i}`,slug));
+ for(const row of regionalFeederRows)row.bracketOrderSchoolSlugs.forEach((slug,i)=>feederWinners.set(`2026-regional-semifinal-${row.division.toLowerCase()}-${row.region.toLowerCase()}-${i+1}`,slug));
+ for(const row of scheduleRows)row.bracketOrderSchoolSlugs.forEach((slug,i)=>feederWinners.set(`2026-regional-final-${row.division.toLowerCase()}-${row.regions[i].toLowerCase()}-1`,slug));
+ const baseGames=getGames(new Date('2026-12-08T12:00:00Z'));
+ const originalStates=states.slice();
+ try {
+  for(const [id,slug] of feederWinners){
+   const g=baseGames.find(g=>g.id===id);assert.ok(g,id);
+   assert.ok([g.homeSchoolSlug,g.awaySchoolSlug].includes(slug),id);
+   states.push({game_id:id,home_score:Number(g.homeSchoolSlug===slug),away_score:Number(g.awaySchoolSlug===slug),status:'final',verified:true,period:null,clock:null,kickoff_override:null,result_type:null,official_winner_school_slug:null,attribution_type:'verified'});
+  }
+  for(const [device,options] of [['desktop',{viewport:{width:1280,height:900}}],['iphone',devices['iPhone 13']],['android',devices['Pixel 7']]]){
+   const ctx=await browser.newContext(options);const p=await ctx.newPage();activePage=p;
+   for(const row of scheduleRows){
+    const game=baseGames.find(g=>g.id===row.gameId);assert.ok(game,row.gameId);
+    for(const [index,slug] of row.bracketOrderSchoolSlugs.entries()){
+     const school=game.homeSchoolSlug===slug?game.homeTeam:game.awayTeam;
+     const opponent=game.homeSchoolSlug===slug?game.awayTeam:game.homeTeam;
+     const selection=`${row.division}|${['I','II','III','IV'].indexOf(row.regions[index])}|${school}`;
+     await p.goto(origin+'/playoffs?school='+encodeURIComponent(selection));
+     const section=p.locator('#team-path');
+     await section.locator('select').waitFor();
+     await p.waitForFunction(value=>document.querySelector('#playoff-team-select')?.value===value,selection);
+     const semifinal=section.locator('div.rounded-xl').filter({has:p.getByText('Confirmed matchup · State Semifinals',{exact:true})});
+     await semifinal.waitFor();
+     assert.ok((await semifinal.innerText()).includes(opponent),slug);
+     assert.equal(await semifinal.locator(`a[href="/games/${row.gameId}"]`).count(),1,slug);
+     assert.ok((await semifinal.innerText()).includes(row.venue),slug);
+     const championship=section.locator('div.rounded-xl').filter({has:p.getByText('State Championship',{exact:true})});
+     assert.equal(await championship.locator('a[href^="/games/"]').count(),0,slug);
+     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),slug);
+     results.push({device,school:slug,surface:'six-round personalized semifinal path',pass:true});
+     if(row.gameId==='2026-state-semifinal-2a-d1-1'&&index===0)await semifinal.screenshot({path:`${output}/${device}-personalized-semifinal.png`});
+    }
+   }
+   await ctx.close();
+  }
+ } finally { states.splice(0,states.length,...originalStates); }
  await logoContext.close();
  const fallbackContext=await browser.newContext();const fallbackPage=await fallbackContext.newPage();
  fixtureFailure=true;

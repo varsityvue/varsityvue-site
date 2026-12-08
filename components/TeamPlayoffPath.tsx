@@ -4,18 +4,20 @@ import { useState, useSyncExternalStore } from "react";
 import type { Game } from "@/types/platform";
 import { getGamePresentation } from "@/lib/game-presentation";
 import { formatPlayoffKickoff } from "@/lib/playoffs";
-import { regionalPlayoffRoundLabels } from "@/lib/playoff-round-labels";
+import { playoffRoundLabels } from "@/lib/playoff-round-labels";
 import { resolveBracketSchool } from "@/lib/playoff-school-catalog";
 import { statewideDivisions } from "@/data/statewide-playoff-brackets";
-import { regionLabels } from "@/data/statewide-playoff-brackets";
+import { regionLabels, stateSemifinalRegionPairs } from "@/data/statewide-playoff-brackets";
 import { findSchoolBracketLocation } from "@/lib/playoff-school-location";
 import { buildRegionalRounds, verifiedWinner } from "@/lib/playoff-bracket-advancement";
+import { getStateChampionshipPath } from "@/lib/state-championship-path";
+import { normalizePlayoffDivision } from "@/lib/playoff-division";
 
 const schoolOptions = statewideDivisions.flatMap(division => division.regions.flatMap((field, regionIndex) =>
   (field ?? []).flatMap(pair => pair.map(name => ({ value: `${division.id}|${regionIndex}|${name}`,
     label: `${resolveBracketSchool(name, division.id, regionLabels[regionIndex])?.name ?? name} · ${division.label} · ${regionLabels[regionIndex]}`
   }))))).sort((a,b) => a.label.localeCompare(b.label));
-const labels = regionalPlayoffRoundLabels;
+const labels = playoffRoundLabels.map((label, index) => index === 4 ? "State Semifinals" : label);
 const subscribeHydration = () => () => {};
 const clientReady = () => true;
 const serverReady = () => false;
@@ -33,7 +35,15 @@ export default function TeamPlayoffPath({ games, asOf, selectedSchool, onSelectS
   const { roundTeams, roundGames } = buildRegionalRounds(field, games, 2026, division.id, ["I", "II", "III", "IV"][regionIndex]);
 
   const now = asOf ? new Date(asOf) : undefined;
+  const statePath = getStateChampionshipPath(division.id, games);
+  const semifinalIndex = stateSemifinalRegionPairs.findIndex(regions => regions.some(index => index === regionIndex));
   const path = labels.map((label, round) => {
+    if (round >= 4) {
+      const pair = (round === 4 ? statePath?.semifinals[semifinalIndex] : statePath?.final) ?? [null, null];
+      const matches = pair.every(Boolean) ? games.filter(game => game.season === 2026 && game.gameType === "playoff" && game.playoff?.round === (round === 4 ? "State Semifinal" : "State Championship") && normalizePlayoffDivision(game.playoff?.division) === normalizePlayoffDivision(division.id) && ((game.homeTeam === pair[0] && game.awayTeam === pair[1]) || (game.homeTeam === pair[1] && game.awayTeam === pair[0]))) : [];
+      const game = matches.length === 1 ? matches[0] : undefined;
+      return { label, round, game, pair, involved: pair.includes(school), presentation: game && getGamePresentation(game, now) };
+    }
     const slot = Math.floor(firstIndex / (2 ** round));
     const pair = roundTeams[round][slot];
     const game = roundGames[round][slot];
@@ -70,20 +80,16 @@ export default function TeamPlayoffPath({ games, asOf, selectedSchool, onSelectS
         {visiblePath.map(({ label, round, pair, game, involved, presentation }) => {
           const winner = verifiedWinner(game);
           const opponent = involved ? pair.find((name) => name !== school) : null;
-          const previousEliminated = roundGames.slice(0, round).some((games, priorRound) => {
-            const priorSlot = Math.floor(firstIndex / (2 ** priorRound));
-            const priorWinner = verifiedWinner(games[priorSlot]);
-            return roundTeams[priorRound][priorSlot].includes(school) && Boolean(priorWinner && priorWinner !== school);
-          });
-          const status = previousEliminated || !involved ? "Not reached"
-            : winner === school ? "Advanced"
+          const previousEliminated = path.slice(0, round).some(prior => prior.involved && Boolean(verifiedWinner(prior.game) && verifiedWinner(prior.game) !== school));
+          const status = previousEliminated ? "Not reached" : !involved ? "To be determined"
+            : winner === school ? (round === 5 ? "Champion" : "Advanced")
             : winner ? "Eliminated"
             : presentation?.label ?? (round === 0 ? "Matchup pending" : "To be determined");
           return (
             <div key={label} className="rounded-xl border border-white/15 bg-black/30 p-3">
               <p className="text-[11px] font-black uppercase tracking-wide text-white/55">{round === latestFinal?.round ? "Latest verified result · " : round === nextMatchup?.round ? "Confirmed matchup · " : ""}{label}</p>
               <p className="mt-3 min-h-10 text-sm font-bold text-white">{previousEliminated || !involved ? "—" : opponent ?? "Opponent TBD"}</p>
-              <p className="mt-1 text-xs text-white/70">{status}{winner ? ` · ${presentation?.label}` : ""}</p>
+              <p className="mt-1 text-xs text-white/70">{status}{involved && !previousEliminated && winner && presentation ? ` · ${presentation.label}` : ""}</p>
               {involved && presentation?.showScore && game && <p className="mt-2 text-xs font-semibold tabular-nums text-white">{game.awayTeam} {game.awayScore ?? game.score?.away} · {game.homeTeam} {game.homeScore ?? game.score?.home}</p>}
               {involved && game && <><p className="mt-2 text-xs font-semibold text-white/80">{formatPlayoffKickoff(game.kickoff)}</p><p className="mt-1 text-xs text-white/60">{game.venue ?? "Venue details pending"}</p></>}
               {round === 1 && !previousEliminated && !involved && <p className="mt-2 text-xs leading-5 text-white/60">Potential opponent: winner of {field[firstIndex ^ 1].join(" vs. ")}. Pending verified results.</p>}
