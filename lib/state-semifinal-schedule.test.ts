@@ -76,6 +76,7 @@ test("verified December 7 NFHS semifinal destinations retain matchup identity an
   const expected = [
     ["2a-d1-2", "san-augustine", "shiner", "gam17646f1180", "NFHS Network (Subscription)"],
     ["2a-d1-2", "san-augustine", "shiner", "gamecc8062923", "NFHS Network (Shiner broadcast; subscription)"],
+    ["2a-d2-1", "gruver", "windthorst", "game457035168", "NFHS Network (UIL semifinal; subscription)"],
     ["2a-d2-2", "collinsville", "bremond", "gam63779c5fa4", "NFHS Network (Subscription)"],
     ["3a-d1-2", "columbus", "yoakum", "gam4b40588394", "NFHS Network (Subscription)"],
     ["3a-d2-1", "canadian", "bells", "gam123dc04fdc", "NFHS Network (Subscription)"],
