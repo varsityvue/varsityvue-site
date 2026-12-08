@@ -111,3 +111,15 @@ test("Robinson district-announced semifinal video and radio destinations retain 
     assert.deepEqual(g.mediaLinks?.filter(item => item.url === link.url), [link]);
   }
 });
+
+test("Springtown–Lindale UIL semifinal event preserves existing video and radio destinations", () => {
+  const g = games.find(game => game.id === "2026-state-semifinal-4a-d1-1")!;
+  assert.deepEqual(new Set([g.awaySchoolSlug, g.homeSchoolSlug]), new Set(["springtown", "lindale"]));
+  const expected = [
+    { type: "radio", label: "OnTheCall.net (Free audio)", url: "https://onthecall.net/" },
+    { type: "stream", label: "NFHS Network (Subscription)", url: "https://www.nfhsnetwork.com/events/springtown-high-school-springtown-tx/gam9f6f4778d1" },
+    { type: "stream", label: "NFHS Network (UIL semifinal; subscription)", url: "https://www.nfhsnetwork.com/events/uil/gam2f3c571e36" },
+  ];
+  for (const link of expected) assert.deepEqual(g.mediaLinks?.filter(item => item.url === link.url), [link]);
+  assert.equal(games.filter(game => game.mediaLinks?.some(link => link.url === "https://www.nfhsnetwork.com/events/uil/gam2f3c571e36")).length, 1);
+});
