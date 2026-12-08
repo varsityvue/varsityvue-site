@@ -98,3 +98,16 @@ test("verified December 7 NFHS semifinal destinations retain matchup identity an
     assert.equal(new Set(row.broadcastLinks.map(link => link.url)).size, row.broadcastLinks.length);
   }
 });
+
+
+test("Robinson district-announced semifinal video and radio destinations retain matchup and access labels", () => {
+  const g = games.find(game => game.id === "2026-state-semifinal-4a-d2-2")!;
+  assert.deepEqual(new Set([g.awaySchoolSlug, g.homeSchoolSlug]), new Set(["west-orange-stark", "robinson"]));
+  const expected = [
+    { type: "stream", label: "Dave Campbell's Texas Sports (Free video; YouTube channel)", url: "https://www.youtube.com/@DaveCampbells" },
+    { type: "radio", label: "Rocket Vision / Rogue Media (Audio; access unconfirmed)", url: "https://www.risdweb.org/page/livestream" },
+  ];
+  for (const link of expected) {
+    assert.deepEqual(g.mediaLinks?.filter(item => item.url === link.url), [link]);
+  }
+});
