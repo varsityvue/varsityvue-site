@@ -302,6 +302,10 @@
       {
         "provider": "NFHS Network (Subscription)",
         "url": "https://www.nfhsnetwork.com/events/springtown-high-school-springtown-tx/gam9f6f4778d1"
+      },
+      {
+        "provider": "NFHS Network (UIL semifinal; subscription)",
+        "url": "https://www.nfhsnetwork.com/events/uil/gam2f3c571e36"
       }
     ],
     "broadcastSource": "https://x.com/LindaleISDNews/status/2129085613445968049",
