@@ -90,6 +90,10 @@
     "neutralSite": true,
     "broadcastLinks": [
       {
+        "provider": "NFHS Network (UIL semifinal; subscription)",
+        "url": "https://www.nfhsnetwork.com/events/uil/game457035168"
+      },
+      {
         "provider": "NFHS Network (Subscription)",
         "url": "https://www.nfhsnetwork.com/events/gruver-high-school-gruver-tx/gam2d57980c64"
       }
