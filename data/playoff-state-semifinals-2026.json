@@ -404,7 +404,17 @@
     "city": "Cypress",
     "state": "TX",
     "neutralSite": true,
-    "broadcastLinks": [],
+    "broadcastLinks": [
+      {
+        "provider": "Dave Campbell's Texas Sports (Free video; YouTube channel)",
+        "url": "https://www.youtube.com/@DaveCampbells"
+      },
+      {
+        "provider": "Rocket Vision / Rogue Media (Audio; access unconfirmed)",
+        "url": "https://www.risdweb.org/page/livestream",
+        "type": "radio"
+      }
+    ],
     "ticketLinks": [],
     "primarySource": "https://www.uiltexas.org/football/playoff-brackets/4AD2",
     "secondarySource": "https://www.presspass.news/2026/12/06/2026-uil-texas-high-school-football-state-semifinal-playoff-pairings/",
