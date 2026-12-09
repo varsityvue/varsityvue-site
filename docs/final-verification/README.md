@@ -1,12 +1,12 @@
 # Independent final score verification
 
-**Decision for December 9, 2026.** The verification and publication path can be reviewed and released dormant. Keep production off. Two retrospective games qualified. Both scores were correct, but we have no measured game-night arrival times or approved production source pair for De Leon or Cisco. Opening a public scoreboard and licensing its automated use are separate decisions.
+**Decision for December 9, 2026.** The verification and publication path can be reviewed and released dormant. Keep production off. Three retrospective games qualified. All three scores were correct, but we have no measured game-night arrival times or approved production source pair for De Leon or Cisco. Opening a public scoreboard and licensing its automated use are separate decisions.
 
 ## What was recovered
 
 The December 9 audit found 629 registered game identities, 148 missing-score queue entries and 121 automated evidence records across 63 games in production. Thirty games had excerpts from more than one domain. All 121 records came from search excerpts. Twelve correction audit records existed across the database. The legacy worker starts looking four hours after kickoff and revisits a game on a two-hour cooldown. Its Brave search, moderator evidence review and missing-score queue remain in service. Candidate scores from that queue can block publication if they disagree. Excerpts contribute zero affirmative votes.
 
-The inspected Work context, local checkouts and working trees, 243 upstream branches, draft/open PRs, repository fixtures, research files, migrations and production catalogs did not yield an unfinished autonomous final publisher or a historical replay of its rules. Existing evidence intake, score freshness (#208), state semifinals (#210), personalized brackets (#218), subsequent broadcast updates and the official score approval trigger provided the starting point.
+The inspected Work context, local checkouts and working trees, 243 upstream branches, draft/open PRs, repository fixtures, research files, migrations and production catalogs did not yield an unfinished autonomous final publisher or a historical replay of its rules. The normalized function bodies of the production approval trigger, owner correction and both public score readers matched the isolated pre-migration baseline. Existing evidence intake, score freshness (#208), state semifinals (#210), personalized brackets (#218), subsequent broadcast updates and the official score approval trigger provided the starting point.
 
 ## What happens at game time
 
@@ -26,19 +26,19 @@ The 175 unique fixtures cover the 148 Scout cases, the 25 distinct De Leon/Cisco
 
 | Eligibility result | Games | Evidence |
 | --- | ---: | --- |
-| Eligible and correct | 2 | Albany 7, De Leon 42 and Stafford 14, Stephenville 43 |
-| Eligible and incorrect | 0 | Both eligible results had a held-out comparison |
-| Single or unproven | 40 | Includes identical scoreboard totals without documented firsthand reporting |
+| Eligible and correct | 3 | De Leon 42–7 over Albany, Stephenville 43–14 over Stafford and Muenster 55–48 over Mason |
+| Eligible and incorrect | 0 | All three eligible results had a held-out comparison |
+| Single or unproven | 125 | Includes identical scoreboard totals without documented firsthand reporting |
 | Dependent sources | 1 | De Leon–Cisco game tabs resolve to the same scorekeeper and provider |
-| Conflicting final scores | 1 | Madisonville–West Orange-Stark had competing 63–0 and 8–0 reports |
+| Conflicting final scores | 2 | Madisonville–West Orange-Stark had competing 63–0 and 8–0 reports. Mason–De Leon had competing 28–6 and 21–0 reports |
 | Conflicting opponent identity | 1 | Regional coverage named both Lorena and Loraine |
-| Insufficient | 130 | No normalized external report in the replay |
+| Insufficient | 43 | No normalized external report in the replay |
 
-Seventy-five public observations were manually normalized across 45 fixtures. Only two qualifying pairs could be documented. Each had a named team scorekeeper and an independently reported Big Country Preps game story. The two articles ran the day after the game. Public publication dates cannot establish when both results first became available. A UIL page embedding a MaxPreps widget belongs to the same reporting chain as the corresponding MaxPreps result. [MaxPreps partnership description](https://support.maxpreps.com/hc/en-us/articles/53622864961051-MaxPreps-and-the-University-Interscholastic-League-UIL)
+The replay includes 168 public observations across 132 fixtures. The initial 75 were manually normalized. A further 92 dated statewide results matched on both school names, and a separately bylined game story supplied the last observation. Three qualifying pairs could be documented. Two combined a named team scorekeeper with an independently reported Big Country Preps article. The third paired Brandon McAuliffe’s game story with Paul Harris’s independently reported scoring summary. The Big Country Preps articles ran the day after each game. Public publication dates cannot establish when both results first became available. A UIL page embedding a MaxPreps widget belongs to the same reporting chain as the corresponding MaxPreps result. [MaxPreps partnership description](https://support.maxpreps.com/hc/en-us/articles/53622864961051-MaxPreps-and-the-University-Interscholastic-League-UIL)
 
-The replay calls the same SQL policy used by the worker inside a read-only transaction. It opens the held-out answer key only after the eligibility query finishes. Albany’s comparison comes from the already published static score, Stafford’s from the verified public score read model. Source URLs and the rationale for each reporting origin are in [replay.json](replay.json). [Scout archive summary](scout-archive.json) · [Held-out scores](held-out-finals.json)
+The replay calls the same SQL policy used by the worker inside a read-only transaction. It opens the held-out answer key only after the eligibility query finishes. Albany’s comparison comes from the already published static score, the other two from the verified public score read model. Source URLs and the rationale for each reporting origin are in [replay.json](replay.json). [Scout archive summary](scout-archive.json) · [Held-out scores](held-out-finals.json)
 
-Two of 175 screened games qualified (1.1%), or two of the 45 with normalized reports (4.4%). The remaining 173 would still need evidence or manual handling if full coverage were mandatory. There is no defensible 90% supported-coverage figure or 15-minute publication-latency result. Defining “supported” after seeing which two games passed would make the eligibility metric circular.
+Three of 175 screened games qualified (1.7%), or three of the 132 with normalized reports (2.3%). The remaining 172 would still need evidence or manual handling if full coverage were mandatory. There is no defensible 90% supported-coverage figure or 15-minute publication-latency result. Defining “supported” after seeing which games passed would make the eligibility metric circular.
 
 ## Isolated validation and the operator desk
 
@@ -74,7 +74,7 @@ Set FINAL_VERIFICATION_MODE=off separately and remove/rotate the affected token.
 
 For a wrong score or winner, use the existing admin correction editor with a reason and confirm both schools, score, bracket, standings and public history afterwards. Use the existing exceptional-outcome workflow for a documented forfeit or no-contest. A full reopening of a finalized game is outside the authorized correction workflow and requires a separately reviewed recovery. A code rollback cannot retract previously delivered notifications. Do not bulk-delete official rows.
 
-**Cost and workload.** The worker adds no scheduled service, paid provider or AI inference. With the mode off it makes zero new source requests. At most two games and four endpoints per game are checked per invocation, with 24 checks per game per mode. Two games with four distinct endpoints each could generate 192 requests over their windows in one mode. Shared endpoints are fetched once per batch. Polls use a five-minute minimum gap, an early 15-minute gap for empty results, provider retry instructions, six-second fetch timeouts and a 128 KiB per-response cap. Two games can wait for a later tick; timeouts, source availability or a late final can miss the target. Existing infrastructure has variable runtime, network and retention costs. Actual marginal dollars, publication latency and owner time saved were not measured. At five minutes per displaced manual check the two retrospective decisions represent ten gross minutes before exception review and source maintenance.
+**Cost and workload.** The worker adds no scheduled service, paid provider or AI inference. With the mode off it makes zero new source requests. At most two games and four endpoints per game are checked per invocation, with 24 checks per game per mode. Two games with four distinct endpoints each could generate 192 requests over their windows in one mode. Shared endpoints are fetched once per batch. Polls use a five-minute minimum gap, an early 15-minute gap for empty results, provider retry instructions, six-second fetch timeouts and a 128 KiB per-response cap. Two games can wait for a later tick; timeouts, source availability or a late final can miss the target. Existing infrastructure has variable runtime, network and retention costs. Actual marginal dollars, publication latency and owner time saved were not measured. At five minutes per displaced manual check the three retrospective decisions represent fifteen gross minutes before exception review and source maintenance.
 
 **Integrity boundary.** Only reviewed operators can change origins and lineage. Worker credentials and the collector remain trusted components. Hashes support comparison and investigation, not authorship proofs. Full copyrighted documents are not archived; the normalized report, endpoint, digest and decision are retained. Undisclosed common suppliers can still defeat independence, and an unavailable source sacrifices coverage in favor of a hold. Logged provider rights and a prospective independent-source pilot are prerequisites to a production go decision.
 

@@ -1,10 +1,23 @@
 {
   "albany-at-de-leon-2026-week-3": {
-    "awayHome": [7, 42],
+    "awayHome": [
+      7,
+      42
+    ],
     "reference": "Published verified static final in data/live-game-additions.ts, inspected after the eligibility replay."
   },
   "2026-regional-final-4a-d1-iii-1": {
-    "awayHome": [14, 43],
+    "awayHome": [
+      14,
+      43
+    ],
     "reference": "Verified played final in the public score read model, inspected read-only after the eligibility replay on December 9, 2026."
+  },
+  "2026-regional-final-2a-d1-ii-1": {
+    "awayHome": [
+      48,
+      55
+    ],
+    "reference": "Verified played final in the public score read model, inspected read-only after the expanded eligibility replay on December 9, 2026."
   }
 }
