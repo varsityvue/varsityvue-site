@@ -11,10 +11,17 @@ export async function runFinalVerification() {
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   const token = mode === "shadow" ? process.env.FINAL_SHADOW_TOKEN : process.env.FINAL_PUBLISH_TOKEN;
   // Preview and staging require an explicitly pinned isolated project. Never follow the site's production fallback.
-  if (!url || !key || !token || url !== process.env.FINAL_VERIFICATION_DATABASE ||
-      (process.env.VERCEL_ENV !== "production" && (mode === "publish" || new URL(url).hostname === "outsnqcwrqfllusnljtv.supabase.co")))
-    return {status:"configuration_blocked"};
-  const fixtures = verificationFixtures(getGames(), Date.now());
+  if (!url || !key || !token || url !== process.env.FINAL_VERIFICATION_DATABASE) return {status:"configuration_blocked"};
+  if (process.env.VERCEL_ENV !== "production") {
+    const target = new URL(url);
+    const ref = process.env.FINAL_ISOLATED_PROJECT_REF;
+    const loopback = target.protocol === "http:" && ["127.0.0.1","localhost"].includes(target.hostname);
+    const staging = ref && /^[a-z0-9]{20}$/.test(ref) && ref !== "outsnqcwrqfllusnljtv" && target.origin === `https://${ref}.supabase.co`;
+    if (mode !== "shadow" || (!loopback && !staging)) return {status:"configuration_blocked"};
+  }
+  const schools = new Set((process.env.FINAL_COVERAGE_SCHOOLS ?? "de-leon,cisco").split(",").map(s => s.trim()).filter(Boolean));
+  const fixtures = verificationFixtures(getGames(), Date.now()).filter(f => schools.has(f.away) || schools.has(f.home));
+  if (fixtures.length > 128) return {status:"coverage_limit"};
   if (!fixtures.length) return {status:"idle"};
   const client = createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});
   const {data,error} = await client.rpc("claim_final_checks",{token,requested:mode,fixtures}).retry(false);
@@ -27,7 +34,9 @@ export async function runFinalVerification() {
     results.push(failed ? "finish_failed" : decision?.status);
     if (decision?.status === "published" && !failed) {
       const f = jobs.find(j => j.ticket === sample.ticket)!.fixture;
-      for (const path of ["/","/games","/scoreboard","/playoffs",`/games/${f.id}`,
+      revalidatePath("/districts/[slug]", "page");
+      revalidatePath("/playoffs", "layout");
+      for (const path of ["/","/games","/scoreboard","/internal/scoring","/internal/score-review","/pickem",`/games/${f.id}`,
         ...[f.home,f.away].flatMap(slug=>[`/schools/${slug}`,`/schools/${slug}/schedule`])]) revalidatePath(path);
     }
   }

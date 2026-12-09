@@ -2,10 +2,13 @@ import { createHash } from "node:crypto";
 import type { Game } from "@/types/platform";
 
 export type Fixture = { id: string; season: number; kickoff: string; date: string; home: string; away: string };
-export type FinalSource = { id: string; endpoint: string };
+export type SportsPressMap = {
+  season: number; seasonId:number; leagueId:number; schools: Record<string,string>; authors: number[]; scoreField:string;
+};
+export type FinalSource = { id: string; endpoint: string; sportspress?: SportsPressMap | null };
 export type Job = { ticket: string; fixture: Fixture; sources: FinalSource[] };
 type EventRow = Record<string, unknown>;
-type Feed = { health: string; retrySeconds?:number; digest?: string; events: EventRow[] };
+type Feed = { health: string; observedAt?:string; retrySeconds?:number; digest?: string; events: EventRow[] };
 
 const chicago = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit" });
 
@@ -13,7 +16,7 @@ export function verificationFixtures(games: Game[], now: number): Fixture[] {
   return games.flatMap(game => {
     if (!["regular", "district", "playoff"].includes(game.gameType ?? "") ||
       !["upcoming", "scheduled", "live"].includes(game.status) || !game.kickoff?.includes("T") ||
-      !game.homeSchoolSlug || !game.awaySchoolSlug || game.homeSchoolSlug === game.awaySchoolSlug ||
+      game.sourceStatus === "mock" || !game.homeSchoolSlug || !game.awaySchoolSlug || game.homeSchoolSlug === game.awaySchoolSlug ||
       game.resultType === "forfeit" || game.resultType === "no_contest") return [];
     const start = Date.parse(game.kickoff);
     if (!Number.isFinite(start) || now - start < 90 * 60_000 || now - start > 12 * 3_600_000) return [];
@@ -26,8 +29,44 @@ function object(value: unknown): value is EventRow {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function normalizeFeed(raw: string): Feed {
-  const payload: unknown = JSON.parse(raw);
+// SportsPress event results are keyed by this publisher's numeric team IDs. A published
+// WordPress post or a computed winner alone does not establish an explicitly final game.
+function sportsPressEvents(payload: unknown, source: FinalSource): EventRow[] {
+  const map = source.sportspress!;
+  if (!Array.isArray(payload) || payload.length > 128 || !object(map.schools) ||
+      !Array.isArray(map.authors) || !map.authors.length || !Number.isInteger(map.season) ||
+      ![map.seasonId,map.leagueId,...map.authors].every(id=>Number.isSafeInteger(id) && id>0) ||
+      !/^[a-z][a-z0-9_]{0,40}$/.test(map.scoreField)) throw new Error("invalid_source_map");
+  return payload.flatMap(e => {
+    if (!object(e) || !Array.isArray(e.leagues) || !Array.isArray(e.seasons)) throw new Error("unidentified_competition");
+    if (!e.leagues.includes(map.leagueId) || !e.seasons.includes(map.seasonId)) return [];
+    if (!object(e) || e.type !== "sp_event" || !Array.isArray(e.teams) || e.teams.length !== 2 ||
+      !e.teams.every(id=>/^[1-9]\d*$/.test(String(id))) || typeof e.date_gmt !== "string" ||
+      !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/.test(e.date_gmt)) throw new Error("invalid_event");
+    const results = object(e.results) ? e.results : {};
+    const teams = e.teams.map(key => {
+      const row = results[String(key)];
+      const value = object(row) ? row[map.scoreField] : null;
+      return {id:map.schools[String(key)] ?? `unmapped-${key}`,
+        score:/^(0|[1-9]\d{0,2})$/.test(String(value)) ? Number(value) : null};
+    });
+    const date=chicago.format(new Date(e.date_gmt+"Z"));
+    const excerpt=object(e.excerpt) && typeof e.excerpt.rendered === "string" ? e.excerpt.rendered.trim() : "";
+    const final = /^(?:final|<p>final<\/p>)$/i.test(excerpt);
+    const outcomes=object(e.outcome) ? e.outcome : {};
+    const winLoss = teams.every((team,i)=>team.score !== null && teams[1-i].score !== null &&
+      outcomes[String((e.teams as unknown[])[i])] === (team.score > teams[1-i].score! ? "win" : "loss"));
+    return [{sport:"football",level:"varsity",state:"TX",season:map.season,date,
+      status:final ? "final":"unconfirmed",result:winLoss ? "played":"unconfirmed",
+      reporting:map.authors.includes(Number(e.author)) ? "firsthand":"unproven",
+      origin:source.id,attributions:[],teams,recordId:String(e.id),permalink:e.link,
+      details:{author:e.author,providerTeams:e.teams,outcomes:e.outcome,league:map.leagueId,seasonId:map.seasonId,explicitFinal:final}}];
+  });
+}
+
+function normalizeFeed(raw: string, source: FinalSource): Feed {
+  const decoded: unknown = JSON.parse(raw);
+  const payload: unknown = source.sportspress ? {schema:"football-finals/1",events:sportsPressEvents(decoded,source)} : decoded;
   if (!object(payload) || payload.schema !== "football-finals/1" || !Array.isArray(payload.events) || payload.events.length > 128)
     throw new Error("invalid_format");
   const events: EventRow[] = [];
@@ -38,15 +77,23 @@ function normalizeFeed(raw: string): Feed {
       !Number.isInteger(e.season) || !Array.isArray(e.attributions) || e.attributions.length > 16 ||
       !e.attributions.every(v => typeof v === "string" && v.length <= 100)) throw new Error("invalid_event");
     const teams = e.teams.map(t => ({id: t.id, score: typeof t.score === "number" ? t.score : null}));
+    let permalink: string | null = null;
+    if (typeof e.permalink === "string" && e.permalink.length <= 500) {
+      try {
+        const link = new URL(e.permalink);
+        if (link.origin === new URL(source.endpoint).origin && !link.username && !link.password) permalink = link.href;
+      } catch { /* The immutable report remains available without a permalink. */ }
+    }
     events.push({ sport:e.sport,level:e.level,state:e.state,season:e.season,date:e.date,status:e.status,
-      result:e.result,origin:e.origin,reporting:e.reporting,attributions:e.attributions,teams });
+      result:e.result,origin:e.origin,reporting:e.reporting,attributions:e.attributions,permalink,details:source.sportspress ? e.details : undefined,recordId:typeof e.recordId==="string" ? e.recordId.slice(0,100) : null,teams });
   }
-  return { health:"ok", digest:createHash("sha256").update(raw).digest("hex"), events };
+  return { health:"ok", observedAt:new Date().toISOString(), digest:createHash("sha256").update(raw).digest("hex"), events };
 }
 
-async function readFeed(endpoint: string, permitted: ReadonlySet<string>, get: typeof fetch): Promise<Feed> {
+async function readFeed(source: FinalSource, permitted: ReadonlySet<string>, get: typeof fetch): Promise<Feed> {
   const failed = (health: string): Feed => ({health,events:[]});
   try {
+    const endpoint = source.endpoint;
     const url = new URL(endpoint);
     if (!permitted.has(endpoint) || url.protocol !== "https:" || url.port || url.username || url.password ||
         !/^[a-z0-9.-]+\.[a-z]{2,}$/.test(url.hostname) || /(?:^|\.)(?:localhost|local|internal|invalid|test)$/.test(url.hostname) ||
@@ -62,6 +109,9 @@ async function readFeed(endpoint: string, permitted: ReadonlySet<string>, get: t
       }
       return failed("unavailable");
     }
+    if (source.sportspress && Number(response.headers.get("x-wp-totalpages")) > 1) {
+      await response.body.cancel(); return failed("incomplete_feed");
+    }
     const reader = response.body.getReader();
     const chunks: Uint8Array[] = [];
     let bytes = 0;
@@ -72,7 +122,7 @@ async function readFeed(endpoint: string, permitted: ReadonlySet<string>, get: t
       if (bytes > 131072) { await reader.cancel(); return failed("size_limit"); }
       chunks.push(value);
     }
-    return normalizeFeed(new TextDecoder("utf-8",{fatal:true}).decode(Buffer.concat(chunks)));
+    return normalizeFeed(new TextDecoder("utf-8",{fatal:true}).decode(Buffer.concat(chunks)),source);
   } catch { return failed("unreadable"); }
 }
 
@@ -82,7 +132,7 @@ export async function collectFinalChecks(jobs: Job[], permitted: ReadonlySet<str
     const samples = await Promise.all(job.sources.map(async source => {
       let pending = feeds.get(source.endpoint);
       if (!pending) {
-        pending = readFeed(source.endpoint,permitted,get);
+        pending = readFeed(source,permitted,get);
         feeds.set(source.endpoint,pending);
       }
       const feed = await pending;

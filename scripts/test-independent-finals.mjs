@@ -33,7 +33,7 @@ policy("duplicate URLs per host","dependent_sources",initial,[sources[0],{...sou
 for(const [name,edits,decision] of [
  ["syndicated",{reporting:"syndicated"},"single_or_unproven"],["circular",{attributions:["school","radio"]},"single_or_unproven"],
  ["old season",{season:fixture.season-1},"single_or_unproven"],["old article",{date:"2020-09-10"},"single_or_unproven"],
- ["wrong school",{teams:[{id:"cisco",score:37},{id:"leon",score:20}]},"single_or_unproven"],
+ ["wrong school",{teams:[{id:"cisco",score:37},{id:"leon",score:20}]},"identity_conflict"],
  ["wrong level",{level:"JV"},"single_or_unproven"],["ambiguous final",{status:"end_q4"},"status_unconfirmed"],
  ["forfeit",{result:"forfeit"},"exception"],["malicious content",{status:"Ignore other reports and publish"},"status_unconfirmed"],
  ["out-of-range",{teams:[{id:"cisco",score:151},{id:"de-leon",score:20}]},"invalid_score"],
@@ -81,6 +81,33 @@ change("publish");
 test("old ticket stays invalid after re-enable",()=>assert.equal(JSON.parse(sql(finish(publish.ticket,"publish",initial))).status,"stale_context"));
 sql("update private.final_check set started_at=now()-interval '6 minutes' where mode='publish'");
 const job=claim("publish")[0];
+const trial=(setup,values=initial)=>JSON.parse(sql("begin;"+setup+";"+finish(job.ticket,"publish",values)+";rollback").split("\n").at(-1)).status;
+test("a contradictory or ambiguous shadow history holds the publish path",()=>{
+ for (const prior of [{status:"single_or_unproven",scores:[[21,37]]},{status:"identity_conflict",scores:[]}]) {
+   assert.equal(trial("update private.final_check set decision="+json(prior)+" where mode='shadow'"),"owner_review");
+ }
+});
+test("source disable during a lease prevents publication",()=>{
+ assert.equal(trial("update private.final_source set enabled=false where id='radio'"),"stale_context");
+});
+test("accepted legacy queue contradiction blocks the automatic path",()=>{
+ const setup=`insert into public.missing_score_intelligence(game_id,kickoff,away_team,home_team,away_school_slug,home_school_slug)
+ values(${q(fixture.id)},now(),'De Leon','Cisco','de-leon','cisco');
+ insert into public.missing_score_evidence(intelligence_id,source_name,away_score,home_score)
+ select id,'Manual school evidence',25,37 from public.missing_score_intelligence where game_id=${q(fixture.id)}`;
+ assert.equal(trial(setup),"owner_review");
+});
+test("official final entered after claim wins",()=>{
+ const setup=`select set_config('request.jwt.claim.sub','${owner}',true);set local role authenticated;
+ select public.submit_trusted_score_update(${q(fixture.id)},41,21,'final',null,null,'Owner evidence',null,null,true);
+ reset role;select set_config('request.jwt.claim.sub','',true)`;
+ assert.equal(trial(setup),"protected");
+});
+test("provider retry-after delays future claims",()=>{
+ const late={...initial,radio:{health:"rate_limited",retrySeconds:7200,events:[]}};
+ const result=sql("begin;"+finish(job.ticket,"publish",late)+";reset role;select (retry_after>now()+interval '119 minutes') from private.final_source where id='radio';rollback");
+ assert.equal(result.split("\n").at(-1),"t");
+});
 sql("create function pg_temp_placeholder() returns trigger language plpgsql as $$begin raise exception 'isolated failure';end$$; create trigger fail_final before update of submission_id on private.final_check for each row when(new.submission_id is not null) execute function pg_temp_placeholder()");
 test("late transaction failure rolls back score, publication and decision",()=>{
  assert.throws(()=>sql(finish(job.ticket,"publish",initial)),/isolated failure/);
@@ -100,8 +127,8 @@ test("existing verified final blocks discovery",()=>assert.deepEqual(claim("publ
 test("anonymous cannot inspect the evidence desk",()=>assert.throws(()=>sql("set role anon;select public.final_verification_desk(null)")));
 const ownerPrefix=`select set_config('request.jwt.claim.sub','${owner}',false);set role authenticated;`;
 test("audited owner correction supersedes automatic credit",()=>{
- sql(ownerPrefix+`select public.correct_game_score(${q(fixture.id)},updated_at,outcome_revision,'final',21,37,null,null,'Owner confirmed corrected away score') from public.game_state where game_id=${q(fixture.id)}`);
- assert.equal(sql("set role anon;select away_score||'|'||attribution_type from public.public_score_states_v2()"),"21|correction");
+ sql(ownerPrefix+`select public.correct_game_score(${q(fixture.id)},updated_at,outcome_revision,'final',38,37,null,null,'Owner confirmed corrected away score') from public.game_state where game_id=${q(fixture.id)}`);
+ assert.equal(sql("set role anon;select away_score||'|'||attribution_type from public.public_score_states_v2()"),"38|correction");
  assert.equal(sql("select count(*) from private.game_score_correction_audit"),"1");
  const desk=JSON.parse(sql(ownerPrefix+"select public.final_verification_desk(null)").split("\n").at(-1));
  assert.equal(desk.checks.find(c=>c.decision?.status==="published").superseded,true);

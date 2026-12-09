@@ -6,6 +6,8 @@ on:
       - 'app/api/cron/product-emails/route.ts'
       - 'app/internal/score-intelligence/**'
       - 'lib/final-*'
+      - 'scripts/final-verification-scope.ts'
+      - 'docs/final-verification/*.json'
       - 'lib/public-score-state*'
       - 'scripts/*independent-final*'
       - 'supabase/migrations/*independent_final*'
@@ -32,3 +34,27 @@ jobs:
         env:
           PGPASSWORD: postgres
           FINAL_DISPOSABLE_DB: '1'
+      - run: node scripts/backtest-independent-finals.mjs
+        env:
+          PGPASSWORD: postgres
+      - name: Browser prerequisites
+        run: |
+          npm install --no-save --package-lock=false playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Validate the protected desk with local Auth and PostgreSQL
+        run: |
+          supabase status -o env > "$RUNNER_TEMP/final.env"
+          source "$RUNNER_TEMP/final.env"
+          export NEXT_PUBLIC_SUPABASE_URL="$API_URL" NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY="$ANON_KEY"
+          export P1_LOGO_FIXTURE="$PWD/public/logos/varsityvue-logo.png"
+          export NODE_OPTIONS="--import=$PWD/scripts/week8-p0-build-network-guard.mjs"
+          npm run build
+          npm run start -- --hostname 127.0.0.1 >/tmp/final-next.log 2>&1 &
+          trap 'kill $! || true' EXIT
+          for i in {1..60}; do if curl -fsS http://127.0.0.1:3000/login >/dev/null; then break; fi; sleep 1; done
+          FINAL_LOCAL_ENV="$RUNNER_TEMP/final.env" node scripts/browser-independent-finals.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-verification-browser
+          path: final-verification-browser/
+          if-no-files-found: error

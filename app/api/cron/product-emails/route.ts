@@ -10,14 +10,14 @@ export async function GET(request: Request) {
     return Response.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const [pickemEnqueue, scoreIntelligence, finalVerification] = await Promise.all([
+  const [pickemEnqueue, scoreIntelligence] = await Promise.all([
     enqueuePickemEmailReminders(),
     syncMissingScoreIntelligence(),
-    runFinalVerification().catch(() => ({ status: "worker_failed" })),
   ]);
-  const [outcomes, pickemOutcomes] = await Promise.all([
+  const [outcomes, pickemOutcomes, finalVerification] = await Promise.all([
     drainProductEmails(5),
     drainPickemEmailReminders(3),
+    runFinalVerification().catch(() => ({ status: "worker_failed" })),
   ]);
   return Response.json({ outcomes, pickemEnqueue, pickemOutcomes, scoreIntelligence, finalVerification });
 }

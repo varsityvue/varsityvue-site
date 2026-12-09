@@ -30,9 +30,10 @@ create table private.final_source (
   id text primary key check(id ~ '^[a-z0-9_-]{1,60}$'),
   endpoint text not null unique check(endpoint ~ '^https://[a-z0-9.-]+/[A-Za-z0-9._~/%?=&-]*$'),
   -- Include the editorial owner, reporter pool, score supplier and any upstream feed.
-  lineage text[] not null check(cardinality(lineage)>0 and array_position(lineage,null) is null),
+  lineage text[] not null check(cardinality(lineage) between 1 and 32 and array_position(lineage,null) is null and array_to_string(lineage,' ') ~ '^[a-z0-9][-a-z0-9_.]*( [a-z0-9][-a-z0-9_.]*)*$'),
   approval text not null check(length(btrim(approval)) >= 12),
   schools text[] not null,
+  sportspress jsonb check(sportspress is null or jsonb_typeof(sportspress)='object'),
   retry_after timestamptz,
   enabled boolean not null default false
 );
@@ -96,6 +97,10 @@ returns jsonb language sql immutable set search_path='' as $$
                     where b.lineage ? x))
  select jsonb_build_object('policy',1,'status',case
    when (select count(*) from scores)>1 then 'conflict'
+   when exists(select from reports where e->>'sport'='football' and e->>'state'='TX' and e->>'level'='varsity'
+      and e->'season'=f->'season' and e->>'date'=f->>'date'
+      and (a->>'id' in (f->>'away',f->>'home') or b->>'id' in (f->>'away',f->>'home'))
+      and not coalesce((a->>'id'=f->>'away' and b->>'id'=f->>'home') or (a->>'id'=f->>'home' and b->>'id'=f->>'away'),false)) then 'identity_conflict'
    when exists(select from matched where e->>'status' in ('postponed','cancelled','forfeit','no_contest')
        or (e->>'status'='final' and (e->>'result' is distinct from 'played' or away=home))) then 'exception'
    when exists(select from registry where samples->id->>'health' is distinct from 'ok') then 'source_unavailable'
@@ -130,7 +135,8 @@ begin
      or exists(select from public.game_state where game_id=f->>'id' and
        (status in ('final','postponed','cancelled') or (kickoff_override is not null and kickoff_override<>k)))
      or exists(select from private.final_check where game_id=f->>'id' and mode=requested
-       and (started_at>now()-interval '5 minutes' or decision->>'status' in ('eligible','published','conflict','exception','owner_review')))
+       and (started_at>now()-case when now()-k<interval '150 minutes' and coalesce(decision->>'status','insufficient')='insufficient'
+              then interval '15 minutes' else interval '5 minutes' end or decision->>'status' in ('eligible','published','conflict','identity_conflict','exception','owner_review')))
      or (select count(*) from private.final_check where game_id=f->>'id' and mode=requested)>=24
    then continue; end if;
    src:=private.final_sources(f);
@@ -178,18 +184,20 @@ begin
     where i.game_id=j.game_id order by e.id for update of e;
    score:=verdict->'scores'->0; a:=(score->>0)::int; h:=(score->>1)::int;
    if exists(select from private.final_check p cross join lateral jsonb_array_elements(p.decision->'scores') previous
-      where p.game_id=j.game_id and p.mode=j.mode and previous<>score)
+      where p.game_id=j.game_id and previous<>score)
+     or exists(select from private.final_check p where p.game_id=j.game_id
+        and p.decision->>'status' in ('conflict','identity_conflict','exception','owner_review'))
      or exists(select from public.missing_score_evidence e join public.missing_score_intelligence i on i.id=e.intelligence_id
         where i.game_id=j.game_id and e.review_status in ('pending','deferred','approved') and e.away_score is not null
         and (e.away_score,e.home_score) is distinct from (a,h))
-     or exists(select from public.missing_score_intelligence where game_id=j.game_id and status='dismissed')
+     or exists(select from public.missing_score_intelligence where game_id=j.game_id and (status='dismissed' or (status='open' and last_discovery_status='searching')))
      or exists(select from public.score_submissions where game_id=j.game_id and status='pending' and game_status='final' and (away_score,home_score) is distinct from (a,h))
      or exists(select from private.game_score_correction_audit where game_id=j.game_id)
      or (g.verified and (g.home_score>h or g.away_score>a)) then
       verdict:=verdict||'{"status":"owner_review"}';
    elsif j.mode='publish' then
      if c.actor is null or exists(select from public.user_roles where user_id=c.actor and role<>'member')
-       or not exists(select from auth.users where id=c.actor and banned_until='infinity'::timestamptz)
+       or not exists(select from auth.users where id=c.actor and banned_until>=clock_timestamp()+interval '30 days')
        then raise exception 'A locked non-privileged automation identity is required'; end if;
      -- Ordinary pending submission and existing approval trigger; no direct game_state writes.
      insert into public.score_submissions(game_id,submitted_by,home_score,away_score,game_status,source_note,
@@ -201,7 +209,7 @@ begin
      select * into strict receipt from public.game_state where game_id=j.game_id and source_submission_id=sub
        and verified and status='final' and result_type='played' and home_score=h and away_score=a
        and home_school_slug=j.fixture->>'home' and away_school_slug=j.fixture->>'away';
-     verdict:=verdict||'{"status":"published"}';
+     verdict:=verdict||jsonb_build_object('status','published','outcome_revision',receipt.outcome_revision);
    end if;
  end if;
  update private.final_check set samples=finish_final_check.samples,decision=verdict,
@@ -214,7 +222,9 @@ create function public.automated_final_ids() returns setof text
 language sql stable security definer set search_path='' as $$
  select j.game_id from private.final_check j join public.game_state g
  on g.game_id=j.game_id and g.source_submission_id=j.submission_id
- where g.verified and g.status='final' and j.mode='publish' and j.submission_id is not null
+ where g.verified and g.status='final' and g.result_type='played' and j.mode='publish' and j.submission_id is not null
+   and j.decision->'scores'->0=jsonb_build_array(g.away_score,g.home_score)
+   and j.decision->'outcome_revision'=to_jsonb(g.outcome_revision)
 $$;
 create or replace function public.public_score_states_v2()
 returns table(game_id text,status text,home_score integer,away_score integer,period text,clock text,
@@ -228,21 +238,26 @@ language sql stable security invoker set search_path='' as $$
  left join public.automated_final_ids() a(id) on a.id=s.game_id where g.verified and s.verified
 $$;
 
-create function public.final_verification_desk(game_filter text default null)
+create function public.final_verification_desk(game_filter text default null, category text default 'recent')
 returns jsonb language plpgsql stable security definer set search_path='' as $$
 begin
  if auth.uid() is null or not private.can_moderate_scores() then raise insufficient_privilege; end if;
  return jsonb_build_object('as_of',statement_timestamp(),'mode',(select mode from private.final_control),'sources',(select count(*) from private.final_source where enabled),
   'checks',coalesce((select jsonb_agg(to_jsonb(rows) order by started_at desc) from (
    select j.id,j.mode,j.game_id,j.started_at,j.finished_at,j.decision,j.fixture,j.submission_id,
-    j.sources,j.samples,case when j.submission_id is not null then g.source_submission_id is distinct from j.submission_id end as superseded
-   from private.final_check j left join public.game_state g using(game_id)
-   where game_filter is null or j.game_id=game_filter order by j.started_at desc limit 100) rows),'[]'::jsonb));
+    j.sources,j.samples,case when j.submission_id is not null then credit.id is null end as superseded
+   from private.final_check j left join public.automated_final_ids() credit(id) on credit.id=j.game_id
+   where (game_filter is null or j.game_id=game_filter) and case category
+    when 'recent' then true when 'eligible' then j.decision->>'status'='eligible'
+    when 'published' then j.submission_id is not null
+    when 'exceptions' then (coalesce(j.decision->>'status','pending') not in ('published','eligible','protected'))
+     and not exists(select from private.final_check newer where newer.game_id=j.game_id and newer.mode=j.mode and newer.started_at>j.started_at)
+    else false end order by j.started_at desc limit 100) rows),'[]'::jsonb));
 end $$;
 revoke all on function private.bump_final_control(),private.final_authorized(private.final_control,text,text),private.final_sources(jsonb),
  private.assess_final(jsonb,jsonb,jsonb), public.automated_final_ids(),public.claim_final_checks(text,text,jsonb),
- public.finish_final_check(text,uuid,jsonb),public.final_verification_desk(text) from public,anon,authenticated,service_role;
+ public.finish_final_check(text,uuid,jsonb),public.final_verification_desk(text,text) from public,anon,authenticated,service_role;
 grant execute on function public.automated_final_ids() to anon,authenticated;
 grant execute on function public.claim_final_checks(text,text,jsonb),public.finish_final_check(text,uuid,jsonb) to anon;
-grant execute on function public.final_verification_desk(text) to authenticated;
+grant execute on function public.final_verification_desk(text,text) to authenticated;
 commit;
