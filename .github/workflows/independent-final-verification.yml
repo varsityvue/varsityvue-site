@@ -1,0 +1,34 @@
+name: Independent final verification
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/independent-final-verification.yml'
+      - 'app/api/cron/product-emails/route.ts'
+      - 'app/internal/score-intelligence/**'
+      - 'lib/final-*'
+      - 'lib/public-score-state*'
+      - 'scripts/*independent-final*'
+      - 'supabase/migrations/*independent_final*'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node --import tsx --test lib/final-discovery.test.ts lib/public-score-state.test.tsx lib/resolve-game-score-state.test.ts lib/playoff-bracket-advancement.test.ts lib/standings-display.test.tsx
+      - uses: supabase/setup-cli@v2
+        with:
+          version: 2.119.0
+      - run: supabase init && supabase start -x studio,imgproxy,storage-api,realtime,edge-runtime,logflare,vector,supavisor,inbucket
+      - run: supabase db reset --local --no-seed
+      - run: node --import tsx scripts/test-independent-finals.mjs
+        env:
+          PGPASSWORD: postgres
+          FINAL_DISPOSABLE_DB: '1'

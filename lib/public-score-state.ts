@@ -1,7 +1,7 @@
 import type { Game } from "@/types/platform";
 
 export type ScoreAttribution = {
-  type: "reporter" | "owner-report" | "publisher" | "correction" | "outcome" | "verified" | "owner-confirmed";
+  type: "reporter" | "owner-report" | "publisher" | "correction" | "outcome" | "verified" | "owner-confirmed" | "automated-final";
   username?: string;
 };
 
@@ -50,6 +50,7 @@ export function getScoreAttribution(state: Pick<PublicScoreState, "verified" | "
     case "publisher":
       return state.status === "live" && typeof state.home_score === "number" && typeof state.away_score === "number"
         ? { type: "publisher", username: safeScoreUsername(state.attribution_username) } : undefined;
+    case "automated-final": return state.status === "final" && typeof state.home_score === "number" && typeof state.away_score === "number" ? { type: "automated-final" } : undefined;
     case "correction": return state.status === "live" || state.status === "final" ? { type: "correction" } : undefined;
     case "outcome": return state.status === "final" ? { type: "outcome" } : undefined;
     case "verified": return state.status === "final" ? { type: "verified" } : undefined;
@@ -61,6 +62,7 @@ export function scoreAttributionText(game: Pick<Game, "status" | "scoreAttributi
   const attribution = game.scoreAttribution;
   if (!attribution || (game.status !== "live" && game.status !== "final")) return undefined;
   if (game.status === "final" && !detail && attribution.type !== "reporter" && attribution.type !== "owner-report") return undefined;
+  if (detail && game.status === "final" && attribution.type === "automated-final") return "Final verified automatically by VarsityVue";
   if (attribution.type === "owner-report") return "Score reported by VarsityVue";
   if (attribution.type === "reporter") {
     const username = safeScoreUsername(attribution.username);
