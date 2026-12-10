@@ -1,3 +1,4 @@
+import { muenster2026BackfillIds } from "@/data/historical-game-ids";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -13,7 +14,7 @@ import {getRegionalRoundReadiness} from './regional-round-readiness';
 import {gameSiteLabel} from './game-site-presentation';
 // Use the release-time clock for the historical preservation baseline.
 const baselineTime = new Date("2026-11-16T21:35:23-06:00");
-const games=getGames(baselineTime),game=games.find(g=>g.id===before.id)!;
+const games=getGames(baselineTime).filter(g => !muenster2026BackfillIds.has(g.id)),game=games.find(g=>g.id===before.id)!;
 const hash=(x:unknown)=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const sql=readFileSync(new URL('../docs/release-sql/2026-de-leon-axtell-home-away.sql',import.meta.url),'utf8');
 test('owner-confirmed De Leon home / Axtell away changes only orientation and provenance',()=>{

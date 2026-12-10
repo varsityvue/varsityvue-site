@@ -1,3 +1,4 @@
+import { muenster2026BackfillIds } from "@/data/historical-game-ids";
 import { publicKeys } from "./games-route-compatibility";
 export { publicKeys, scoresDestination } from "./games-route-compatibility";
 import type { Game } from "@/types/platform";
@@ -268,6 +269,7 @@ export function selectWeeklyGames(
       if (p.mode === "nearby") {
         if (
           !center ||
+          muenster2026BackfillIds.has(game.id) ||
           game.gameType === "scrimmage" ||
           game.locationInfo.locationQuality !== "verified"
         )

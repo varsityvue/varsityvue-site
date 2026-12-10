@@ -68,3 +68,20 @@ test("published scheduled Area games remain discoverable as upcoming on both sch
  assert.equal(filterUpcomingGamesForSchool([{...future,kickoff:"2026-11-14T19:00:00-06:00"}],future.homeSchoolSlug!,now).length,0);
  assert.equal(filterUpcomingGamesForSchool([{...future,gameType:"bye"}],future.homeSchoolSlug!,now).length,0);
 });
+
+test("Muenster’s complete 2026 regular season has nine wins and five district wins", () => {
+  const games = getGames().filter(game => game.season === 2026 &&
+    [game.homeSchoolSlug, game.awaySchoolSlug].includes("muenster") &&
+    ["regular", "district"].includes(game.gameType)).sort((a, b) => a.week! - b.week!);
+  const results = games.map(game => {
+    const home = game.homeSchoolSlug === "muenster";
+    assert.equal(game.status, "final");
+    return [home ? game.awaySchoolSlug : game.homeSchoolSlug, home ? game.homeScore : game.awayScore, home ? game.awayScore : game.homeScore];
+  });
+  assert.deepEqual(results, [
+    ["lindsay", 55, 0], ["holliday", 54, 21], ["windthorst", 33, 28],
+    ["collinsville", 47, 50], ["fort-worth-christian", 38, 21], ["tioga", 53, 48],
+    ["alvord", 56, 7], ["nocona", 56, 31], ["chico", 66, 14], ["olney", 76, 0],
+  ]);
+  assert.deepEqual(games.filter(game => game.districtGame).map(game => game.week), [7, 8, 9, 10, 11]);
+});

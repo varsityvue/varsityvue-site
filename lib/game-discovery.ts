@@ -1,3 +1,4 @@
+import { muenster2026BackfillIds } from "@/data/historical-game-ids";
 import type { DiscoveryGame } from "@/types/game-location";
 import { approvedLocationPilotSlates } from "@/data/game-location-pilot";
 import { distanceMiles, type GeographicPoint } from "./geo-distance";
@@ -8,8 +9,14 @@ export type DiscoveryFilter = "all" | "live" | "upcoming" | "final" | "district"
 export function realGame(game: Pick<DiscoveryGame, "gameType">) {
   return game.gameType !== "bye" && game.gameType !== "scrimmage";
 }
+export function locationPilotSlate(games: readonly DiscoveryGame[], week: number) {
+  return games.filter(g =>
+    g.season === PILOT_SEASON && g.week === week && realGame(g) &&
+    !muenster2026BackfillIds.has(g.gameId)
+  );
+}
 export function pilotGate(games: readonly DiscoveryGame[], week: number) {
-  const slate = games.filter(g => g.season === PILOT_SEASON && g.week === week && realGame(g));
+  const slate = locationPilotSlate(games, week);
   const unresolved = slate.filter(g => g.location.locationQuality !== "verified").length;
   const ids = slate.map(g => g.gameId).sort();
   const approvedSlate = approvedLocationPilotSlates[week];
@@ -33,7 +40,7 @@ export function currentScheduleWeek(games: readonly Pick<DiscoveryGame, "gameTyp
 
 export function nearbyGames(games: readonly DiscoveryGame[], center: GeographicPoint, radius: number,
   week: number, query = "", filter: DiscoveryFilter = "all") {
-  const slate = games.filter(g => g.season === PILOT_SEASON && g.week === week && realGame(g));
+  const slate = locationPilotSlate(games, week);
   const located = slate.flatMap(game => game.location.locationQuality === "verified"
     ? [{ ...game, distance: distanceMiles(center, game.location) }] : []);
   const inRadius = located.filter(g => g.distance <= radius);
