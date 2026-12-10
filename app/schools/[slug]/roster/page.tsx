@@ -92,6 +92,7 @@ export default async function SchoolRosterPage({ params }: Props) {
     .order("last_name", { ascending: true });
 
   const managedPlayers = managedRoster ?? [];
+  const partialRoster = slug === "muenster" && SEASON === 2026 && managedPlayers.length === 0;
   const roster: DisplayRosterPlayer[] = managedPlayers.length > 0
     ? managedPlayers.map((player) => {
         const name = `${player.first_name} ${player.last_name}`.trim();
@@ -142,9 +143,16 @@ export default async function SchoolRosterPage({ params }: Props) {
               <p className="text-[8px] font-black uppercase tracking-[0.18em] text-white/45 sm:text-xs sm:tracking-[0.28em]">{SEASON} Football</p>
               <h1 className="mt-1 break-words text-2xl font-black leading-tight sm:mt-2 sm:text-5xl lg:text-6xl">Roster</h1>
             </div>
-            {roster.length > 0 && <div className="shrink-0 text-right"><p className="text-2xl font-black leading-none text-white sm:text-4xl">{roster.length}</p><p className="mt-0.5 text-[7px] font-black uppercase tracking-[0.1em] text-white/30 sm:mt-1 sm:text-[10px]">Players</p></div>}
+            {roster.length > 0 && <div className="shrink-0 text-right"><p className="text-2xl font-black leading-none text-white sm:text-4xl">{roster.length}</p><p className="mt-0.5 text-[7px] font-black uppercase tracking-[0.1em] text-white/30 sm:mt-1 sm:text-[10px]">{partialRoster ? "Players verified" : "Players"}</p></div>}
           </div>
-          <p className="mt-3 hidden max-w-3xl text-sm leading-6 text-white/50 sm:block sm:text-base sm:leading-7">Verified roster information for the {SEASON} season. Players with statistics on file link directly to their VarsityVue player page.</p>
+          {partialRoster ? (
+            <p className="mt-3 max-w-3xl text-sm leading-6 text-white/70">
+              Partial roster. Have the official 2026 varsity or playoff roster?{" "}
+              <Link href="/submit" className="underline underline-offset-2">Send it to VarsityVue.</Link>
+            </p>
+          ) : (
+            <p className="mt-3 hidden max-w-3xl text-sm leading-6 text-white/50 sm:block sm:text-base sm:leading-7">Verified roster information for the {SEASON} season. Players with statistics on file link directly to their VarsityVue player page.</p>
+          )}
         </div>
       </section>
 
