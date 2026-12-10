@@ -1,5 +1,7 @@
 import type { Game } from "@/types/platform";
 
+const muensterResultSource = "Muenster ISD schedule; MaxPreps and The Beard's Roundup finals";
+
 export const followedDistrictResultsPhase2: Game[] = [
   // 3A Division II District 5
   { id: "breckenridge-at-comanche-2026-week-1", season: 2026, week: 1, gameType: "regular", status: "final", homeSchoolSlug: "comanche", awaySchoolSlug: "breckenridge", homeTeam: "Comanche", awayTeam: "Breckenridge", kickoff: "2026-08-28T19:30:00-05:00", districtGame: false, homeScore: 28, awayScore: 6, score: { home: 28, away: 6, period: "Final" }, coverageStatus: "none", sourceStatus: "verified", sourceLabel: "MaxPreps" },
@@ -30,4 +32,78 @@ export const followedDistrictResultsPhase2: Game[] = [
   { id: "pflugerville-connally-at-lampasas-2026-week-2", season: 2026, week: 2, gameType: "regular", status: "final", homeSchoolSlug: "lampasas", awaySchoolSlug: "pflugerville-connally", homeTeam: "Lampasas", awayTeam: "Pflugerville Connally", kickoff: "2026-09-04T19:00:00-05:00", districtGame: false, homeScore: 32, awayScore: 33, score: { home: 32, away: 33, period: "Final (OT)" }, coverageStatus: "none", sourceStatus: "verified", sourceLabel: "MaxPreps / Dave Campbell's Texas Football" },
   { id: "lockhart-at-marble-falls-2026-week-1", season: 2026, week: 1, gameType: "regular", status: "final", homeSchoolSlug: "marble-falls", awaySchoolSlug: "lockhart", homeTeam: "Marble Falls", awayTeam: "Lockhart", kickoff: "2026-08-28T19:00:00-05:00", districtGame: false, homeScore: 29, awayScore: 45, score: { home: 29, away: 45, period: "Final" }, coverageStatus: "none", sourceStatus: "verified", sourceLabel: "MaxPreps / Dave Campbell's Texas Football" },
   { id: "little-river-academy-at-marble-falls-2026-week-2", season: 2026, week: 2, gameType: "regular", status: "final", homeSchoolSlug: "marble-falls", awaySchoolSlug: "little-river-academy", homeTeam: "Marble Falls", awayTeam: "Little River Academy", kickoff: "2026-09-04T19:00:00-05:00", districtGame: false, homeScore: 39, awayScore: 36, score: { home: 39, away: 36, period: "Final" }, coverageStatus: "none", sourceStatus: "verified", sourceLabel: "MaxPreps / Dave Campbell's Texas Football" },
+
+  // Muenster regular-season results missing from the shared schedule.
+  {
+    id: "muenster-at-lindsay-2026-week-1", season: 2026, week: 1,
+    gameType: "regular", status: "final", districtGame: false,
+    homeSchoolSlug: "lindsay", homeTeam: "Lindsay", homeScore: 0,
+    awaySchoolSlug: "muenster", awayTeam: "Muenster", awayScore: 55,
+    kickoff: "2026-08-28T19:00:00-05:00", score: { home: 0, away: 55, period: "Final" },
+    coverageStatus: "none", sourceStatus: "verified", sourceLabel: muensterResultSource,
+  },
+  {
+    id: "muenster-at-windthorst-2026-week-3", season: 2026, week: 3,
+    gameType: "regular", status: "final", districtGame: false,
+    homeSchoolSlug: "windthorst", homeTeam: "Windthorst", homeScore: 28,
+    awaySchoolSlug: "muenster", awayTeam: "Muenster", awayScore: 33,
+    kickoff: "2026-09-11T19:00:00-05:00", score: { home: 28, away: 33, period: "Final" },
+    coverageStatus: "none", sourceStatus: "verified", sourceLabel: muensterResultSource,
+  },
+  {
+    id: "collinsville-at-muenster-2026-week-4", season: 2026, week: 4,
+    gameType: "regular", status: "final", districtGame: false,
+    homeSchoolSlug: "muenster", homeTeam: "Muenster", homeScore: 47,
+    awaySchoolSlug: "collinsville", awayTeam: "Collinsville", awayScore: 50,
+    kickoff: "2026-09-18T19:00:00-05:00", score: { home: 47, away: 50, period: "Final" },
+    coverageStatus: "none", sourceStatus: "verified", sourceLabel: muensterResultSource,
+  },
+  {
+    id: "fort-worth-christian-at-muenster-2026-week-5", season: 2026, week: 5,
+    gameType: "regular", status: "final", districtGame: false,
+    homeSchoolSlug: "muenster", homeTeam: "Muenster", homeScore: 38,
+    awaySchoolSlug: "fort-worth-christian", awayTeam: "Fort Worth Christian", awayScore: 21,
+    kickoff: "2026-09-25T19:00:00-05:00", score: { home: 38, away: 21, period: "Final" },
+    coverageStatus: "none", sourceStatus: "verified", sourceLabel: muensterResultSource,
+  },
+  {
+    id: "muenster-at-tioga-2026-week-7", season: 2026, week: 7,
+    gameType: "district", status: "final", districtGame: true,
+    homeSchoolSlug: "tioga", homeTeam: "Tioga", homeScore: 48,
+    awaySchoolSlug: "muenster", awayTeam: "Muenster", awayScore: 53,
+    kickoff: "2026-10-09T19:00:00-05:00", score: { home: 48, away: 53, period: "Final" },
+    coverageStatus: "none", sourceStatus: "verified", sourceLabel: muensterResultSource,
+  },
+  {
+    id: "muenster-at-alvord-2026-week-8", season: 2026, week: 8,
+    gameType: "district", status: "final", districtGame: true,
+    homeSchoolSlug: "alvord", homeTeam: "Alvord", homeScore: 7,
+    awaySchoolSlug: "muenster", awayTeam: "Muenster", awayScore: 56,
+    kickoff: "2026-10-16T19:00:00-05:00", score: { home: 7, away: 56, period: "Final" },
+    coverageStatus: "none", sourceStatus: "verified", sourceLabel: muensterResultSource,
+  },
+  {
+    id: "nocona-at-muenster-2026-week-9", season: 2026, week: 9,
+    gameType: "district", status: "final", districtGame: true,
+    homeSchoolSlug: "muenster", homeTeam: "Muenster", homeScore: 56,
+    awaySchoolSlug: "nocona", awayTeam: "Nocona", awayScore: 31,
+    kickoff: "2026-10-23T19:00:00-05:00", score: { home: 56, away: 31, period: "Final" },
+    coverageStatus: "none", sourceStatus: "verified", sourceLabel: muensterResultSource,
+  },
+  {
+    id: "muenster-at-chico-2026-week-10", season: 2026, week: 10,
+    gameType: "district", status: "final", districtGame: true,
+    homeSchoolSlug: "chico", homeTeam: "Chico", homeScore: 14,
+    awaySchoolSlug: "muenster", awayTeam: "Muenster", awayScore: 66,
+    kickoff: "2026-10-30T19:00:00-05:00", score: { home: 14, away: 66, period: "Final" },
+    coverageStatus: "none", sourceStatus: "verified", sourceLabel: muensterResultSource,
+  },
+  {
+    id: "olney-at-muenster-2026-week-11", season: 2026, week: 11,
+    gameType: "district", status: "final", districtGame: true,
+    homeSchoolSlug: "muenster", homeTeam: "Muenster", homeScore: 76,
+    awaySchoolSlug: "olney", awayTeam: "Olney", awayScore: 0,
+    kickoff: "2026-11-06T19:00:00-06:00", score: { home: 76, away: 0, period: "Final" },
+    coverageStatus: "none", sourceStatus: "verified", sourceLabel: muensterResultSource,
+  },
 ];

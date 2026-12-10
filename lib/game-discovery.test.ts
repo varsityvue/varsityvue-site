@@ -1,3 +1,4 @@
+import { muenster2026BackfillIds } from "@/data/historical-game-ids";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
@@ -13,8 +14,9 @@ import { currentScheduleWeek, nearbyGames, pilotGate, realGame } from "./game-di
 import type { Game } from "@/types/platform";
 import type { DiscoveryGame } from "@/types/game-location";
 
-const games = getGames();
-const dto = games.map(g => toDiscoveryGame(g, resolveGameLocation(g, venues, schoolFootballVenues, gameVenueOverrides)));
+const allGames = getGames();
+const games = allGames.filter(g => !muenster2026BackfillIds.has(g.id));
+const dto = allGames.map(g => toDiscoveryGame(g, resolveGameLocation(g, venues, schoolFootballVenues, gameVenueOverrides)));
 const original = games.find(g => g.id === "albany-at-stamford-2026-week-7")!;
 const location = resolveGameLocation(original, venues, schoolFootballVenues, {});
 const fixture = (id: string, status: Game["status"] = "upcoming", lon = 0): DiscoveryGame => ({ ...toDiscoveryGame(original, location), gameId: id, status, kickoff: "2026-10-09T19:00:00-05:00", location: { locationQuality: "verified", locationSource: "home_venue", venueName: "Test field", city: "Test", latitude: 0, longitude: lon } });

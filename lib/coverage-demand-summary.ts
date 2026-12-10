@@ -4,7 +4,7 @@ import {getGamePresentation} from "./game-presentation";
 import type { DiscoveryGame } from "@/types/game-location";
 import type { CenterSource, GamesNearMeSearchSummary, ZeroResultReason } from "@/types/coverage-demand";
 import { coverageBucket, GRID_VERSION, validCoverageBucket } from "./coverage-grid";
-import { nearbyGames, NEARBY_RADII, pilotGate, realGame, type DiscoveryFilter } from "./game-discovery";
+import { nearbyGames, NEARBY_RADII, pilotGate, locationPilotSlate, type DiscoveryFilter } from "./game-discovery";
 import { distanceMiles, type GeographicPoint } from "./geo-distance";
 import { LOCATION_CATALOG_VERSION, SCHEDULE_CATALOG_VERSION } from "./coverage-catalog-versions";
 
@@ -53,7 +53,7 @@ export function buildSearchSummary(games: readonly DiscoveryGame[], center: Geog
   week: number, radius: number, query: string, filter: DiscoveryFilter): GamesNearMeSearchSummary | null {
   const bucket = coverageBucket(center), gate = pilotGate(games, week);
   if (!bucket || !gate.enabled) return null;
-  const slate = games.filter(g => g.season === 2026 && g.week === week && realGame(g));
+  const slate = locationPilotSlate(games, week);
   const inRadius = slate.filter(g => g.location.locationQuality === "verified" && distanceMiles(center, g.location) <= radius);
   const result = nearbyGames(games, center, radius, week, query, filter).games.filter(g => filter !== "live" || (g.livePresentation === "score_available" || g.livePresentation === "pending"));
   const withoutQuery = nearbyGames(games, center, radius, week, "", filter).games;

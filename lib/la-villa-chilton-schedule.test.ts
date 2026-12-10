@@ -1,3 +1,4 @@
+import { muenster2026BackfillIds } from "@/data/historical-game-ids";
 import type { Game } from "../types/platform";
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -10,7 +11,7 @@ import { getAreaRoundReadiness } from "./area-round-readiness";
 import { buildBracketLayout } from "./playoff-bracket-layout";
 // Use the release-time clock for the historical preservation baseline.
 const baselineTime = new Date("2026-11-16T08:30:43-06:00");
-const games = getGames(baselineTime);
+const games = getGames(baselineTime).filter(g => !muenster2026BackfillIds.has(g.id));
 const historicalGames = games.map(g => g.id === orientationBefore.id ? orientationBefore as Game : g);
 const game = games.find(g => g.id === before.id)!;
 const hash = (value: unknown) => createHash("sha256").update(JSON.stringify(value)).digest("hex");
