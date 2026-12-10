@@ -26,7 +26,12 @@
         "url": "https://www.nfhsnetwork.com/events/panhandle-high-school-panhandle-tx/gamf87753be49"
       }
     ],
-    "ticketLinks": [],
+    "ticketLinks": [
+      {
+        "label": "Muenster ISD tickets and parking",
+        "url": "https://www.muensterisd.net/post-details/~board/12026-27-greatthingsatmisd/post/hornet-football-state-semifinal-playoff-parking-info-and-ticket-link"
+      }
+    ],
     "primarySource": "https://www.uiltexas.org/football/playoff-brackets/2AD1",
     "secondarySource": "https://www.presspass.news/2026/12/06/2026-uil-texas-high-school-football-state-semifinal-playoff-pairings/",
     "detailSource": "https://www.muensterisd.net/district-information/district-calendars"
@@ -92,10 +97,6 @@
       {
         "provider": "NFHS Network (UIL semifinal; subscription)",
         "url": "https://www.nfhsnetwork.com/events/uil/game457035168"
-      },
-      {
-        "provider": "NFHS Network (Subscription)",
-        "url": "https://www.nfhsnetwork.com/events/gruver-high-school-gruver-tx/gam2d57980c64"
       }
     ],
     "ticketLinks": [],
@@ -161,7 +162,12 @@
     "city": "Abilene",
     "state": "TX",
     "neutralSite": true,
-    "broadcastLinks": [],
+    "broadcastLinks": [
+      {
+        "provider": "Dave Campbell's Texas Football (Free on YouTube)",
+        "url": "https://www.youtube.com/live/1yJMWT7kLkc"
+      }
+    ],
     "ticketLinks": [],
     "primarySource": "https://www.uiltexas.org/football/playoff-brackets/3AD1",
     "secondarySource": "https://www.presspass.news/2026/12/06/2026-uil-texas-high-school-football-state-semifinal-playoff-pairings/",
