@@ -1,3 +1,4 @@
+import { runFinalVerification } from "@/lib/final-verification-worker";
 import { drainPickemEmailReminders, drainProductEmails, enqueuePickemEmailReminders } from "@/lib/product-email-worker";
 import { syncMissingScoreIntelligence } from "@/lib/missing-score-intelligence";
 
@@ -13,9 +14,10 @@ export async function GET(request: Request) {
     enqueuePickemEmailReminders(),
     syncMissingScoreIntelligence(),
   ]);
-  const [outcomes, pickemOutcomes] = await Promise.all([
+  const [outcomes, pickemOutcomes, finalVerification] = await Promise.all([
     drainProductEmails(5),
     drainPickemEmailReminders(3),
+    runFinalVerification().catch(() => ({ status: "worker_failed" })),
   ]);
-  return Response.json({ outcomes, pickemEnqueue, pickemOutcomes, scoreIntelligence });
+  return Response.json({ outcomes, pickemEnqueue, pickemOutcomes, scoreIntelligence, finalVerification });
 }
