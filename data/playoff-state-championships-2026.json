@@ -1,0 +1,95 @@
+[
+  {
+    "gameId": "2026-state-championship-2a-d2",
+    "season": 2026,
+    "division": "2A-D2",
+    "regions": [
+      "II",
+      "IV"
+    ],
+    "bracketOrderSchoolSlugs": [
+      "windthorst",
+      "bremond"
+    ],
+    "awaySchoolSlug": null,
+    "homeSchoolSlug": null,
+    "homeAwayConfirmed": false,
+    "date": "2026-12-16",
+    "kickoff": "2026-12-16T19:00:00-06:00",
+    "venue": "AT&T Stadium",
+    "city": "Arlington",
+    "state": "TX",
+    "neutralSite": true,
+    "broadcastLinks": [],
+    "ticketLinks": [
+      {
+        "label": "UIL championship tickets",
+        "url": "https://www.uiltexas.org/press-releases/detail/tickets-on-sale-for-uil-football-state-championships-at-att-stadium2"
+      }
+    ],
+    "primarySource": "https://www.uiltexas.org/football/state",
+    "secondarySource": "https://www.houstonchronicle.com/sports/high-school/football/article/uil-football-texas-playoff-scores-thursday-22571360.php"
+  },
+  {
+    "gameId": "2026-state-championship-2a-d1",
+    "season": 2026,
+    "division": "2A-D1",
+    "regions": [
+      "II",
+      "IV"
+    ],
+    "bracketOrderSchoolSlugs": [
+      "muenster",
+      "shiner"
+    ],
+    "awaySchoolSlug": null,
+    "homeSchoolSlug": null,
+    "homeAwayConfirmed": false,
+    "date": "2026-12-17",
+    "kickoff": "2026-12-17T15:00:00-06:00",
+    "venue": "AT&T Stadium",
+    "city": "Arlington",
+    "state": "TX",
+    "neutralSite": true,
+    "broadcastLinks": [],
+    "ticketLinks": [
+      {
+        "label": "UIL championship tickets",
+        "url": "https://www.uiltexas.org/press-releases/detail/tickets-on-sale-for-uil-football-state-championships-at-att-stadium2"
+      }
+    ],
+    "primarySource": "https://www.uiltexas.org/football/state",
+    "secondarySource": "https://www.houstonchronicle.com/sports/high-school/football/article/uil-football-texas-playoff-scores-thursday-22571360.php"
+  },
+  {
+    "gameId": "2026-state-championship-3a-d1",
+    "season": 2026,
+    "division": "3A-D1",
+    "regions": [
+      "II",
+      "III"
+    ],
+    "bracketOrderSchoolSlugs": [
+      "gunter",
+      "columbus"
+    ],
+    "awaySchoolSlug": null,
+    "homeSchoolSlug": null,
+    "homeAwayConfirmed": false,
+    "date": "2026-12-17",
+    "kickoff": "2026-12-17T19:00:00-06:00",
+    "venue": "AT&T Stadium",
+    "city": "Arlington",
+    "state": "TX",
+    "neutralSite": true,
+    "broadcastLinks": [],
+    "ticketLinks": [
+      {
+        "label": "UIL championship tickets",
+        "url": "https://www.uiltexas.org/press-releases/detail/tickets-on-sale-for-uil-football-state-championships-at-att-stadium2"
+      }
+    ],
+    "primarySource": "https://www.uiltexas.org/football/state",
+    "secondarySource": "https://www.houstonchronicle.com/sports/high-school/football/article/uil-football-texas-playoff-scores-thursday-22571360.php"
+  }
+]

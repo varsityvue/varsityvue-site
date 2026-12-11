@@ -1,3 +1,4 @@
+import championshipSchedule from "../data/playoff-state-championships-2026.json";
 import { muenster2026BackfillIds } from "@/data/historical-game-ids";
 import type { Game } from "../types/platform";
 import test from "node:test";
@@ -35,7 +36,7 @@ test("all other records, 192 verified finals and 96 Area identities are unchange
   const first = games.filter(g => g.playoff?.round === "Bi-District");
   assert.equal(first.length, 192);
   assert.equal(hash(first), baseline.firstRoundHash);
-  assert.equal(hash(historicalGames.filter(g => g.id !== game.id && g.playoff?.round !== "Regional Semifinal" && g.playoff?.round !== "Regional Final" && g.playoff?.round !== "State Semifinal")), baseline.unrelatedGamesHash);
+  assert.equal(hash(historicalGames.filter(g => g.id !== game.id && g.playoff?.round !== "Regional Semifinal" && g.playoff?.round !== "Regional Final" && g.playoff?.round !== "State Semifinal" && !championshipSchedule.some(row => row.gameId === g.id))), baseline.unrelatedGamesHash);
   const area = games.filter(g => g.playoff?.round === "Area");
   assert.equal(area.length, 96);
   assert.equal(hash(historicalGames.filter(g => g.playoff?.round === "Area").map(({id,season,week,gameType,playoff,homeSchoolSlug,awaySchoolSlug,isNeutralSite,designatedSidesConfirmed,status,homeScore,awayScore,publicScoreVerified})=>({id,season,week,gameType,playoff,homeSchoolSlug,awaySchoolSlug,isNeutralSite,designatedSidesConfirmed,status,homeScore,awayScore,publicScoreVerified}))),baseline.areaIdentityHash);
