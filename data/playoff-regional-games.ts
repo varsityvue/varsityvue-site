@@ -5,7 +5,10 @@ import semifinals from "./playoff-regional-semifinals-2026.json";
 
 import stateSemifinals from "./playoff-state-semifinals-2026.json";
 
+import stateChampionships from "./playoff-state-championships-2026.json";
+
 const schedules = [
+  ...stateChampionships.map(row => ({ ...row, round: "State Championship" as const })),
   ...semifinals.map(row => ({ ...row, round: "Regional Semifinal" as const })),
   ...stateSemifinals.map(row => ({ ...row, round: "State Semifinal" as const })),
   ...finals.map(row => ({ ...row, round: "Regional Final" as const })),
@@ -29,7 +32,7 @@ export const regionalPlayoffGames: Game[] = schedules.map(row => {
   return {
     id: row.gameId,
     season: row.season,
-    week: row.round === "State Semifinal" ? 16 : row.round === "Regional Final" ? 15 : 14,
+    week: row.round === "State Championship" ? 17 : row.round === "State Semifinal" ? 16 : row.round === "Regional Final" ? 15 : 14,
     gameType: "playoff",
     playoff: { round: row.round, division, region: "region" in row ? row.region : undefined },
     homeTeam: name(homeSchoolSlug),
