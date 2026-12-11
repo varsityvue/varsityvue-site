@@ -123,3 +123,26 @@ test("Springtown–Lindale UIL semifinal event preserves existing video and radi
   for (const link of expected) assert.deepEqual(g.mediaLinks?.filter(item => item.url === link.url), [link]);
   assert.equal(games.filter(game => game.mediaLinks?.some(link => link.url === "https://www.nfhsnetwork.com/events/uil/gam2f3c571e36")).length, 1);
 });
+
+test("Thursday's three championship matchups use the UIL time slots and resolve on both team hubs", () => {
+  const slots = [
+    ["2a-d2", "windthorst", "bremond", "2026-12-16T19:00:00-06:00"],
+    ["2a-d1", "muenster", "shiner", "2026-12-17T15:00:00-06:00"],
+    ["3a-d1", "gunter", "columbus", "2026-12-17T19:00:00-06:00"],
+  ] as const;
+  for (const [division, first, second, kickoff] of slots) {
+    const id = "2026-state-championship-" + division;
+    const game = games.find(candidate => candidate.id === id);
+    assert.ok(game);
+    assert.equal(game.playoff?.round, "State Championship");
+    assert.equal(game.week, 17);
+    assert.equal(game.kickoff, kickoff);
+    assert.equal(game.venue, "AT&T Stadium, Arlington, TX");
+    assert.equal(game.isNeutralSite, true);
+    assert.equal(game.designatedSidesConfirmed, false);
+    assert.deepEqual([game.awaySchoolSlug, game.homeSchoolSlug], [first, second]);
+    for (const team of [first, second]) {
+      assert.equal(getGamesForSchool(team, now).filter(candidate => candidate.id === id).length, 1);
+    }
+  }
+});
