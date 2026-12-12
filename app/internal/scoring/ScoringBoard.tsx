@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
+import { useFormStatus } from "react-dom";
 import { gameOpponentPrefix } from "@/lib/game-site-presentation";
 import type { PendingScoreReport } from "@/lib/scoring-operations";
 import { submitOperationalScore } from "./actions";
@@ -30,6 +31,17 @@ function Mark({ logo, name }: { logo: string | null; name: string }) {
     : <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/10 text-[10px] font-black">{name.slice(0, 2).toUpperCase()}</span>;
 }
 
+function LiveSaveButtons({ onReviewFinal }: { onReviewFinal: () => void }) {
+  const { pending } = useFormStatus();
+  return <div className="grid gap-2 sm:grid-cols-2">
+    <button type="submit" name="intent" value="live" disabled={pending} className="rounded-xl bg-[var(--vv-primary)] px-4 py-3.5 text-sm font-black disabled:cursor-wait disabled:opacity-60">
+      {pending ? "Saving…" : "Save live update"}
+    </button>
+    <button type="button" disabled={pending} onClick={onReviewFinal} className="rounded-xl border border-amber-300/40 px-4 py-3.5 text-sm font-black text-amber-100 disabled:opacity-60">Review FINAL…</button>
+    <span role="status" className="sr-only">{pending ? "Saving your live score update." : ""}</span>
+  </div>;
+}
+
 function LiveEditor({ game, week, receipt, stale, error, now, onChoose }: { game: OperationalGame; week: number; receipt: boolean; stale: boolean; error: boolean; now: string; onChoose: () => void }) {
   const [away, setAway] = useState(String(game.awayScore ?? 0));
   const [home, setHome] = useState(String(game.homeScore ?? 0));
@@ -45,10 +57,10 @@ function LiveEditor({ game, week, receipt, stale, error, now, onChoose }: { game
     <div className="mt-3 flex flex-wrap gap-2 text-xs"><Link href={`/games/${encodeURIComponent(game.id)}`} className="rounded-lg border border-white/20 px-3 py-2.5">View Game Center</Link><Link href="/games?intent=scores" className="rounded-lg border border-white/20 px-3 py-2.5">View public Scores</Link></div>
     {stale && <p role="alert" className="mt-4 rounded-xl border border-amber-300/30 bg-amber-300/10 p-3 text-sm text-amber-100">Game changed — review the current score below before submitting again.</p>}
     {error && <p role="alert" className="mt-4 rounded-xl border border-red-300/30 bg-red-300/10 p-3 text-sm text-red-100">Score was not saved. Check the current game state and try again.</p>}
-    {receipt && game.verified && <div role="status" className="mt-4 rounded-xl border border-emerald-300/25 bg-emerald-300/10 p-3 text-sm text-emerald-50">
-      <p className="font-black">Persisted canonical state</p>
+    {game.verified && <div id="saved-score" role="status" tabIndex={-1} className="mt-4 scroll-mt-24 rounded-xl border border-emerald-300/25 bg-emerald-300/10 p-3 text-sm text-emerald-50">
+      <p className="font-black">{receipt && !stale && !error ? "Thanks for the update! Your score was saved." : "Latest saved score"}</p>
       <p>{game.awayName} {game.awayScore ?? "—"} · {game.homeName} {game.homeScore ?? "—"} · {game.status.toUpperCase()}{game.period ? ` · ${game.period}` : ""}{game.clock ? ` · ${game.clock}` : ""}</p>
-      <p className="text-xs text-emerald-50/70">Updated {centralTime(game.updatedAt)}. This confirms the score record, not email delivery.</p>
+      <p className="text-xs text-emerald-50/70">Updated {centralTime(game.updatedAt)}.</p>
     </div>}
     {game.status === "final" ? <div className="mt-5 rounded-xl border border-amber-300/20 p-4">
       <p className="text-sm text-white/70">Verified FINAL scores use the audited correction workflow.</p>
@@ -75,7 +87,7 @@ function LiveEditor({ game, week, receipt, stale, error, now, onChoose }: { game
         <p className="mt-1 text-xs text-amber-100/75">This records the first verified FINAL. Later changes require an audited correction.</p>
         <button type="submit" name="intent" value="final" className="mt-4 w-full rounded-xl bg-amber-300 px-4 py-3.5 text-sm font-black text-black">Confirm and publish FINAL</button>
         <button type="button" onClick={() => setFinalReview(false)} className="mt-2 w-full rounded-xl border border-white/20 px-4 py-3 text-sm font-bold">Back to live editor</button>
-      </div> : <div className="grid gap-2 sm:grid-cols-2"><button type="submit" name="intent" value="live" className="rounded-xl bg-[var(--vv-primary)] px-4 py-3.5 text-sm font-black">Save live update</button><button type="button" onClick={() => setFinalReview(true)} className="rounded-xl border border-amber-300/40 px-4 py-3.5 text-sm font-black text-amber-100">Review FINAL…</button></div>}
+      </div> : <LiveSaveButtons onReviewFinal={() => setFinalReview(true)} />}
     </form>}
     {game.reports.length > 0 && <div className="mt-5 border-t border-white/10 pt-4 text-sm">
       <div className="flex items-center justify-between gap-2"><h3 className="font-black">Pending reports ({game.reports.length})</h3><Link href={`/internal/score-review#report-${game.id}`} className="text-xs font-bold text-amber-100">Review reports →</Link></div>

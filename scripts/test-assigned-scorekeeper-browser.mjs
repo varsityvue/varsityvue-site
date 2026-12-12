@@ -57,6 +57,8 @@ try {
  assert.equal(await trusted().getByRole('button').isDisabled(),true);
  await trusted().locator('[name=confirm_score_decrease]').check();await trusted().getByRole('button').click();
  await page.waitForURL(/submitted=approved/);
+ assert.equal(new URL(page.url()).hash,'#score-receipt');
+ await page.getByRole('status').getByText('Thanks for the update! Your score is live in the Game Center.',{exact:true}).waitFor();
  assert.equal(sql(`select status||'|'||away_score||'|'||home_score from public.game_state where game_id='${game}'`),'live|20|14');
  await page.goto(`http://127.0.0.1:3000/games/${game}`);await page.getByText('Score reported by @browser_scorekeeper',{exact:true}).filter({visible:true}).first().waitFor();
  assert.equal((await page.content()).includes('assigned_scorekeeper_authority_v1'),false);
@@ -106,6 +108,8 @@ try {
  await page.goto(`http://127.0.0.1:3000/report-score?game=${game}`);
  const pending=page.locator('form').filter({has:page.locator('[name=game_status]')});
  await pending.locator('[name=game_status]').selectOption('final');await pending.locator('[name=away_score]').fill('28');await pending.locator('[name=home_score]').fill('14');await pending.getByRole('button',{name:/Submit/}).click();await page.waitForURL(/submitted=pending/);
+ assert.equal(new URL(page.url()).hash,'#score-receipt');
+ await page.getByRole('status').getByText('Thanks for the update! We received your score report. It’s awaiting review.',{exact:true}).waitFor();
  assert.equal(sql(`select count(*) from public.score_submissions where game_id='${game}' and game_status='final' and status='pending'`),'1');
  assert.equal(sql(`select status from public.game_state where game_id='${game}'`),'live');
  sql(`select set_config('request.jwt.claim.sub','${admin}',false);set role authenticated;select public.submit_trusted_score_update('${game}',14,28,'final',null,null,null,(select updated_at from public.public_game_state where game_id='${game}'),(select score_revision from public.public_game_state where game_id='${game}'),false)`);
