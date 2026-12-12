@@ -237,6 +237,7 @@ function TeamBlock({ label, team, school, districtName, score }: {
 }
 function BroadcastIcon({ type }: { type: MediaLink["type"] }) { if (type === "radio") return <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-current" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 13v-2a8 8 0 0 1 16 0v2" /><path d="M4 13h3v7H5a1 1 0 0 1-1-1v-6Z" /><path d="M20 13h-3v7h2a1 1 0 0 0 1-1v-6Z" /></svg>; return <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 fill-current"><path d="M8 5.5v13l10-6.5-10-6.5Z" /></svg>; }
 const broadcastLabels: Record<string, string> = {
+  "NFHS Network (Stephenville broadcast; subscription)": "Watch Stephenville broadcast · NFHS Network (Subscription)",
   "Dave Campbell’s Texas Football (Free)": "Watch Live · Free on YouTube",
   "VYPE": "Watch on VYPE",
   "KOXE Goldthwaite audio": "Listen Live · KOXE",
