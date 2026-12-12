@@ -343,6 +343,10 @@
     "neutralSite": true,
     "broadcastLinks": [
       {
+        "provider": "NFHS Network (Stephenville broadcast; subscription)",
+        "url": "https://www.nfhsnetwork.com/events/uil/gamdaa6209979"
+      },
+      {
         "provider": "NFHS Network (Subscription)",
         "url": "https://www.nfhsnetwork.com/events/uil/gamf9432c2713"
       }
