@@ -3,6 +3,14 @@
 // Names are qualified by division and region. Never infer identity from a substring.
 export type PlayoffSchoolIdentity = { division: string; region: string; bracketName: string; schoolSlug: string | null };
 export const playoffSchoolIdentities: readonly PlayoffSchoolIdentity[] = [
+  {"division": "5A Division II", "region": "Region II", "bracketName": "Mansfield Timberview", "schoolSlug": "mansfield-timberview"},
+  {"division": "5A Division II", "region": "Region III", "bracketName": "Fort Bend Crawford", "schoolSlug": "fort-bend-crawford"},
+  {"division": "6A Division II", "region": "Region II", "bracketName": "North Crowley", "schoolSlug": "north-crowley"},
+  {"division": "6A Division II", "region": "Region III", "bracketName": "Sheldon King", "schoolSlug": "sheldon-king"},
+  {"division": "5A Division I", "region": "Region II", "bracketName": "Frisco Lone Star", "schoolSlug": "frisco-lone-star"},
+  {"division": "5A Division I", "region": "Region IV", "bracketName": "Comal Smithson Valley", "schoolSlug": "smithson-valley"},
+  {"division": "6A Division I", "region": "Region I", "bracketName": "Allen", "schoolSlug": "allen"},
+  {"division": "6A Division I", "region": "Region III", "bracketName": "Katy", "schoolSlug": "katy"},
   {"division": "1A Division II", "region": "Region I", "bracketName": "Matador Motley County", "schoolSlug": "matador-motley-county"},
   {"division": "1A Division II", "region": "Region III", "bracketName": "Strawn", "schoolSlug": "strawn"},
   {"division": "1A Division I", "region": "Region I", "bracketName": "Jayton", "schoolSlug": "jayton"},

@@ -4,6 +4,94 @@ import type { District } from "@/types/platform";
 // UIL alignment plus publisher-listed branding; release review remains required.
 export const playoffDistrictAdditions: District[] = [
   {
+    "id": "5a-d2-district-7",
+    "slug": "5a-d2-district-7",
+    "name": "5A Division II District 7",
+    "classification": {
+      "conference": "5A",
+      "division": "D2"
+    },
+    "uilRegion": 2,
+    "status": "planned"
+  },
+  {
+    "id": "5a-d2-district-11",
+    "slug": "5a-d2-district-11",
+    "name": "5A Division II District 11",
+    "classification": {
+      "conference": "5A",
+      "division": "D2"
+    },
+    "uilRegion": 3,
+    "status": "planned"
+  },
+  {
+    "id": "6a-district-11",
+    "slug": "6a-district-11",
+    "name": "6A District 11",
+    "classification": {
+      "conference": "6A",
+      "division": null
+    },
+    "uilRegion": 2,
+    "status": "planned"
+  },
+  {
+    "id": "6a-district-17",
+    "slug": "6a-district-17",
+    "name": "6A District 17",
+    "classification": {
+      "conference": "6A",
+      "division": null
+    },
+    "uilRegion": 3,
+    "status": "planned"
+  },
+  {
+    "id": "5a-d1-district-5",
+    "slug": "5a-d1-district-5",
+    "name": "5A Division I District 5",
+    "classification": {
+      "conference": "5A",
+      "division": "D1"
+    },
+    "uilRegion": 2,
+    "status": "planned"
+  },
+  {
+    "id": "5a-d1-district-13",
+    "slug": "5a-d1-district-13",
+    "name": "5A Division I District 13",
+    "classification": {
+      "conference": "5A",
+      "division": "D1"
+    },
+    "uilRegion": 4,
+    "status": "planned"
+  },
+  {
+    "id": "6a-district-6",
+    "slug": "6a-district-6",
+    "name": "6A District 6",
+    "classification": {
+      "conference": "6A",
+      "division": null
+    },
+    "uilRegion": 1,
+    "status": "planned"
+  },
+  {
+    "id": "6a-district-22",
+    "slug": "6a-district-22",
+    "name": "6A District 22",
+    "classification": {
+      "conference": "6A",
+      "division": null
+    },
+    "uilRegion": 3,
+    "status": "planned"
+  },
+  {
     "id": "1a-d2-district-2",
     "slug": "1a-d2-district-2",
     "name": "1A Division II District 2",

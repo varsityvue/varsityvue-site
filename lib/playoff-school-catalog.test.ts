@@ -30,10 +30,10 @@ test("catalog integration preserves every existing school and all game schedules
 });
 
 test("planned schools have unique complete identities and valid district references", () => {
-  assert.equal(playoffSchoolAdditions.length, 346);
-  assert.equal(getSchools().length, 416);
-  assert.equal(playoffDistrictAdditions.length, 89);
-  assert.equal(districts.length, 100);
+  assert.equal(playoffSchoolAdditions.length, 354);
+  assert.equal(getSchools().length, 424);
+  assert.equal(playoffDistrictAdditions.length, 97);
+  assert.equal(districts.length, 108);
   for (const school of playoffSchoolAdditions) {
     assert.equal(getSchools().filter((item) => item.id === school.id || item.slug === school.slug).length, 1);
     assert.equal(getSchoolBySlug(school.slug)?.id, school.id);
@@ -56,7 +56,7 @@ test("qualified bracket resolution covers all 384 identities", () => {
     assert.ok(school, `${slot.division}|${slot.region}|${name}`); matched += 1;
   }
   assert.equal(matched, 384);
-  assert.equal(new Set(playoffSchoolIdentities.filter((item) => item.schoolSlug && !item.division.startsWith("1A ")).map((item) => item.schoolSlug)).size, 384);
+  assert.equal(new Set(playoffSchoolIdentities.filter((item) => item.schoolSlug && /^[234]A /.test(item.division)).map((item) => item.schoolSlug)).size, 384);
 });
 
 test("Austin, Bowie, Liberty and existing-name variants cannot cross identity boundaries", () => {

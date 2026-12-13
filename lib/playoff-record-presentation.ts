@@ -3,8 +3,16 @@ import type { Standing } from "@/lib/standings";
 import type { Game } from "@/types/platform";
 import { verifiedWinner } from "@/lib/playoff-bracket-advancement";
 
-// UIL football/state lists these records entering the 2026 six-man finals.
+// UIL football/state lists these records entering the 2026 finals.
 const enteringFinal: Partial<Record<string, { wins: number; losses: number }>> = {
+  "mansfield-timberview": { wins: 15, losses: 0 },
+  "fort-bend-crawford": { wins: 14, losses: 1 },
+  "north-crowley": { wins: 15, losses: 0 },
+  "sheldon-king": { wins: 14, losses: 1 },
+  "frisco-lone-star": { wins: 15, losses: 0 },
+  "smithson-valley": { wins: 14, losses: 0 },
+  "allen": { wins: 15, losses: 0 },
+  "katy": { wins: 15, losses: 0 },
   "matador-motley-county": { wins: 13, losses: 1 },
   "strawn": { wins: 12, losses: 2 },
   "jayton": { wins: 13, losses: 1 },

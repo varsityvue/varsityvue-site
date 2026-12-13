@@ -5,6 +5,198 @@ import type { School } from "@/types/platform";
 // Houston Sterling uses neutral presentation colors pending approved branding; no logo added.
 export const playoffSchoolAdditions: School[] = [
   {
+    "id": "mansfield-timberview",
+    "slug": "mansfield-timberview",
+    "name": "Mansfield Timberview",
+    "fullName": "Mansfield Timberview Wolves",
+    "mascot": "Wolves",
+    "abbreviation": "THS",
+    "classification": {
+      "conference": "5A",
+      "division": "D2"
+    },
+    "districtId": "5a-d2-district-7",
+    "uilRegion": 2,
+    "colors": {
+      "primary": "#682F31",
+      "secondary": "#A4A9AF",
+      "accent": "#A4A9AF"
+    },
+    "sports": [
+      "football"
+    ],
+    "status": "planned",
+    "stateTitles": 0
+  },
+  {
+    "id": "fort-bend-crawford",
+    "slug": "fort-bend-crawford",
+    "name": "Fort Bend Crawford",
+    "fullName": "Fort Bend Crawford Chargers",
+    "mascot": "Chargers",
+    "abbreviation": "CHS",
+    "classification": {
+      "conference": "5A",
+      "division": "D2"
+    },
+    "districtId": "5a-d2-district-11",
+    "uilRegion": 3,
+    "colors": {
+      "primary": "#267A88",
+      "secondary": "#AAAAAA",
+      "accent": "#AAAAAA"
+    },
+    "sports": [
+      "football"
+    ],
+    "status": "planned",
+    "stateTitles": 0
+  },
+  {
+    "id": "north-crowley",
+    "slug": "north-crowley",
+    "name": "North Crowley",
+    "fullName": "North Crowley Panthers",
+    "mascot": "Panthers",
+    "abbreviation": "NC",
+    "classification": {
+      "conference": "6A",
+      "division": null
+    },
+    "districtId": "6a-district-11",
+    "uilRegion": 2,
+    "colors": {
+      "primary": "#292991",
+      "secondary": "#FFFFFF",
+      "accent": "#FFFFFF"
+    },
+    "sports": [
+      "football"
+    ],
+    "status": "planned",
+    "stateTitles": 2
+  },
+  {
+    "id": "sheldon-king",
+    "slug": "sheldon-king",
+    "name": "Sheldon King",
+    "fullName": "Sheldon King Panthers",
+    "mascot": "Panthers",
+    "abbreviation": "K",
+    "classification": {
+      "conference": "6A",
+      "division": null
+    },
+    "districtId": "6a-district-17",
+    "uilRegion": 3,
+    "colors": {
+      "primary": "#0055A6",
+      "secondary": "#FFFFFF",
+      "accent": "#FFFFFF"
+    },
+    "sports": [
+      "football"
+    ],
+    "status": "planned",
+    "stateTitles": 0
+  },
+  {
+    "id": "frisco-lone-star",
+    "slug": "frisco-lone-star",
+    "name": "Frisco Lone Star",
+    "fullName": "Frisco Lone Star Rangers",
+    "mascot": "Rangers",
+    "abbreviation": "LS",
+    "classification": {
+      "conference": "5A",
+      "division": "D1"
+    },
+    "districtId": "5a-d1-district-5",
+    "uilRegion": 2,
+    "colors": {
+      "primary": "#00163C",
+      "secondary": "#87969A",
+      "accent": "#87969A"
+    },
+    "sports": [
+      "football"
+    ],
+    "status": "planned",
+    "stateTitles": 0
+  },
+  {
+    "id": "smithson-valley",
+    "slug": "smithson-valley",
+    "name": "Comal Smithson Valley",
+    "fullName": "Comal Smithson Valley Rangers",
+    "mascot": "Rangers",
+    "abbreviation": "SV",
+    "classification": {
+      "conference": "5A",
+      "division": "D1"
+    },
+    "districtId": "5a-d1-district-13",
+    "uilRegion": 4,
+    "colors": {
+      "primary": "#19182D",
+      "secondary": "#FFFFFF",
+      "accent": "#FFFFFF"
+    },
+    "sports": [
+      "football"
+    ],
+    "status": "planned",
+    "stateTitles": 2
+  },
+  {
+    "id": "allen",
+    "slug": "allen",
+    "name": "Allen",
+    "fullName": "Allen Eagles",
+    "mascot": "Eagles",
+    "abbreviation": "AHS",
+    "classification": {
+      "conference": "6A",
+      "division": null
+    },
+    "districtId": "6a-district-6",
+    "uilRegion": 1,
+    "colors": {
+      "primary": "#001058",
+      "secondary": "#C12A37",
+      "accent": "#C12A37"
+    },
+    "sports": [
+      "football"
+    ],
+    "status": "planned",
+    "stateTitles": 5
+  },
+  {
+    "id": "katy",
+    "slug": "katy",
+    "name": "Katy",
+    "fullName": "Katy Tigers",
+    "mascot": "Tigers",
+    "abbreviation": "KHS",
+    "classification": {
+      "conference": "6A",
+      "division": null
+    },
+    "districtId": "6a-district-22",
+    "uilRegion": 3,
+    "colors": {
+      "primary": "#DF0A2D",
+      "secondary": "#FFFFFF",
+      "accent": "#FFFFFF"
+    },
+    "sports": [
+      "football"
+    ],
+    "status": "planned",
+    "stateTitles": 9
+  },
+  {
     "id": "matador-motley-county",
     "slug": "matador-motley-county",
     "name": "Matador Motley County",
