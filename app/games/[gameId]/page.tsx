@@ -1,3 +1,4 @@
+import FinalistTitleHistory from "@/components/FinalistTitleHistory";
 import StephenvilleSemifinalRecap, { hasStephenvilleSemifinalRecap } from "@/components/StephenvilleSemifinalRecap";
 import ScoreFreshnessBoundary from "@/components/ScoreFreshnessBoundary";
 import { completePostseasonStanding } from "@/lib/playoff-record-presentation";
@@ -70,6 +71,7 @@ export default async function GamePage({ params, searchParams }: GamePageProps) 
   const [dynamicSnapshot, { data: followClaims, error: claimsError }] = await Promise.all([getDynamicGamesSnapshot(), readPublicClaims()]);
   const dynamicGames = dynamicSnapshot.games;
   const game = dynamicGames.find((candidate) => candidate.id === gameId); if (!game) notFound();
+  const showTitleHistory = game.season === 2026 && game.playoff?.round === "State Championship";
   const regional = game.playoff?.round === "Regional Semifinal" || game.playoff?.round === "Regional Final" ? game.playoff : undefined;
   const regionIndex = ["I", "II", "III", "IV"].indexOf(regional?.region ?? "");
   const divisionId = normalizePlayoffDivision(regional?.division)?.replace("D", "-D");
@@ -122,8 +124,8 @@ export default async function GamePage({ params, searchParams }: GamePageProps) 
         <div className="border-b border-white/10 bg-black/35 p-3 sm:p-5"><div className="flex flex-wrap gap-1.5 sm:gap-2"><Badge label="Game Center" /><Badge label={getGameStatusLabel(game)} /><Badge label={getGameTypeLabel(game.gameType, game.week, game.playoff?.round)} />{stats && <Badge label="Verified Stats · Coverage Varies" />}{missingStatsState && <Badge label={getStatAvailabilityLabel(missingStatsState.status)} className="border-amber-300/20 bg-amber-300/10 text-amber-100/75" />}{preview && <Badge label={preview.eyebrow} className="hidden sm:inline-flex" />}{game.districtGame && <Badge label="District Game" className="hidden sm:inline-flex" />}</div></div>
         <div className="p-3 sm:p-6 md:p-8">
           <div aria-label="Matchup scoreboard" role="group" className="grid min-w-0 gap-2 md:grid-cols-2 md:gap-4">
-            <TeamBlock label={teamCaption(false)} team={awayTeamName} school={awaySchool} districtName={awayDistrict?.name} score={hasScore ? game.awayScore : undefined} />
-            <TeamBlock label={teamCaption(true)} team={homeTeamName} school={homeSchool} districtName={homeDistrict?.name} score={hasScore ? game.homeScore : undefined} />
+            <TeamBlock label={teamCaption(false)} team={awayTeamName} school={awaySchool} districtName={awayDistrict?.name} score={hasScore ? game.awayScore : undefined} titleHistory={showTitleHistory && <FinalistTitleHistory slug={game.awaySchoolSlug} final={game.status === "final"} />} />
+            <TeamBlock label={teamCaption(true)} team={homeTeamName} school={homeSchool} districtName={homeDistrict?.name} score={hasScore ? game.homeScore : undefined} titleHistory={showTitleHistory && <FinalistTitleHistory slug={game.homeSchoolSlug} final={game.status === "final"} />} />
           </div>
           {gameStateLabel !== getGameStatusLabel(game) && <p className="mt-2 text-sm font-bold text-white">{gameStateLabel}</p>}
           <ScoreAttribution game={game} detail />
@@ -212,7 +214,8 @@ function formatFumbles(line?: TeamStatLine) { return line?.fumbles !== undefined
 function formatPenalties(line?: TeamStatLine) { return line?.penalties !== undefined && line.penaltyYards !== undefined ? `${line.penalties}-${line.penaltyYards}` : undefined; }
 function formatPunts(line?: TeamStatLine) { if (line?.punts === undefined) return undefined; return line.puntAverage !== undefined ? `${line.punts} · ${line.puntAverage} avg` : `${line.punts}`; }
 function StatTable({ title, completeness, headers, rows }: { title: string; completeness: ReturnType<typeof getGameCategoryCompleteness>; headers: string[]; rows: ReactNode[][] }) { const emptyMessage = completeness.status === "unavailable" ? "This category is unavailable from the retained source." : completeness.status === "partial" ? "Verified category data is on file, but player attribution is partial and no player lines are available here." : completeness.status === "complete" ? "The retained source establishes that no player lines belong in this category." : "No verified player lines are on file; completeness has not been established."; return <div className="overflow-hidden rounded-xl border border-white/10 bg-black/30 sm:rounded-2xl"><div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-3 py-2.5 text-sm font-black sm:px-4 sm:py-3 sm:text-base"><span>{title}</span><StatCompletenessBadge completeness={completeness} hasValues={rows.length > 0} compact /></div>{rows.length > 0 ? <div className="overflow-x-auto"><table className="w-full text-xs sm:text-sm"><thead className="text-[8px] uppercase tracking-[0.1em] text-white/35 sm:text-[10px] sm:tracking-[0.12em]"><tr>{headers.map((header) => <th key={header} className="px-2.5 py-2 text-left sm:px-3">{header}</th>)}</tr></thead><tbody>{rows.map((row, index) => <tr key={index} className="border-t border-white/5">{row.map((value, cellIndex) => <td key={cellIndex} className="px-2.5 py-2 text-white/75 sm:px-3">{value}</td>)}</tr>)}</tbody></table></div> : <p className="px-3 py-3 text-[10px] leading-4 text-white/40 sm:px-4 sm:text-xs sm:leading-5">{emptyMessage}</p>}</div>; }
-function TeamBlock({ label, team, school, districtName, score }: {
+function TeamBlock({ label, team, school, districtName, score, titleHistory }: {
+  titleHistory?: ReactNode;
   label?: string;
   team: string;
   school?: NonNullable<ReturnType<typeof getSchoolBySlug>>;
@@ -236,6 +239,7 @@ function TeamBlock({ label, team, school, districtName, score }: {
         {label && <p className="text-[0.6875rem] font-semibold leading-tight text-white/75">{label}</p>}
         <h2 className="mt-1 text-xl font-black leading-tight tracking-tight text-white group-hover:underline sm:text-3xl">{team}</h2>
         {mascot && <p className="text-sm font-semibold text-white/85">{mascot}</p>}
+        {titleHistory}
         {school && <p className="mt-1 hidden text-xs text-white/75 lg:block">{[formatClassification(school.classification), districtName].filter(Boolean).join(" · ")}</p>}
       </div>
       {score !== undefined && <p className="shrink-0 rounded-md bg-[#111]/90 px-2 py-1 text-3xl font-black leading-none tabular-nums text-white sm:text-5xl"><span className="sr-only">{team} score </span><span data-team-score>{score}</span></p>}
