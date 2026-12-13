@@ -134,6 +134,12 @@ export default async function GamePage({ params, searchParams }: GamePageProps) 
           </div>
           <p className="mt-3 hidden text-sm font-bold text-white/75 lg:block">{formatGameDate(kickoffValue)}</p>
           <GameCenterActions links={game.id === "2026-area-2a-d2-ii-3" ? [...(game.mediaLinks ?? []), { label: "KOXE Goldthwaite audio", url: "https://www.koxe.com/live-streaming-video-goldthwaite/", type: "radio" as const }, { label: "NFHS Network Goldthwaite video", url: "https://www.nfhsnetwork.com/events/uil/gamff9a80a1c6", type: "stream" as const }] : game.gameType === "playoff" && [game.homeTeam, game.awayTeam].some((name) => name?.toLowerCase() === "mason") && [game.homeTeam, game.awayTeam].some((name) => name?.toLowerCase() === "tioga") ? [...(game.mediaLinks ?? []), { label: "NFHS Network Mason Tioga video", url: "https://www.nfhsnetwork.com/events/uil/gam514c012e66", type: "stream" as const }] : game.id === "2026-area-2a-d1-ii-1" ? [...(game.mediaLinks ?? []), { label: "NFHS Network Cisco Johnson City video", url: "https://www.nfhsnetwork.com/events/cisco-high-school-cisco-tx/gam2495ee81d0", type: "stream" as const }] : game.mediaLinks} gameId={game.id} gameStatus={game.status} showReportScore={showReportScore} />
+          {game.season === 2026 && game.playoff?.round === "State Championship" && ["upcoming", "live"].includes(game.status) && (
+            <a className="mt-2 inline-flex min-h-11 items-center text-sm font-bold text-white underline underline-offset-4"
+               href="https://www.uiltexas.org/football/state/football-state-championships-broadcast-information">
+              Where to watch for free · UIL TV and streaming guide
+            </a>
+          )}
           {related && otherPresentation && <section className="mt-3 rounded-xl border border-white/15 bg-white/[0.04] p-3">
             <h2 className="text-sm font-bold">State semifinal opponent</h2>
             <p className="mt-1 text-sm text-white/75">{verifiedWinner(game) ?? "The winner of this game"} faces {otherWinner ?? "the winner of the other regional final"}.</p>
