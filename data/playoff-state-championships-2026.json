@@ -1,5 +1,67 @@
 [
   {
+    "gameId": "2026-state-championship-1a-d2",
+    "season": 2026,
+    "division": "1A-D2",
+    "regions": [
+      "I",
+      "III"
+    ],
+    "bracketOrderSchoolSlugs": [
+      "matador-motley-county",
+      "strawn"
+    ],
+    "awaySchoolSlug": null,
+    "homeSchoolSlug": null,
+    "homeAwayConfirmed": false,
+    "date": "2026-12-16",
+    "kickoff": "2026-12-16T11:00:00-06:00",
+    "venue": "AT&T Stadium",
+    "city": "Arlington",
+    "state": "TX",
+    "neutralSite": true,
+    "broadcastLinks": [],
+    "ticketLinks": [
+      {
+        "label": "UIL championship tickets",
+        "url": "https://www.uiltexas.org/press-releases/detail/tickets-on-sale-for-uil-football-state-championships-at-att-stadium2"
+      }
+    ],
+    "primarySource": "https://www.uiltexas.org/football/state",
+    "secondarySource": "https://www.uiltexas.org/football/state-team-mp/matador-motley-county-2026-2027-football"
+  },
+  {
+    "gameId": "2026-state-championship-1a-d1",
+    "season": 2026,
+    "division": "1A-D1",
+    "regions": [
+      "I",
+      "III"
+    ],
+    "bracketOrderSchoolSlugs": [
+      "jayton",
+      "gordon"
+    ],
+    "awaySchoolSlug": null,
+    "homeSchoolSlug": null,
+    "homeAwayConfirmed": false,
+    "date": "2026-12-16",
+    "kickoff": "2026-12-16T14:00:00-06:00",
+    "venue": "AT&T Stadium",
+    "city": "Arlington",
+    "state": "TX",
+    "neutralSite": true,
+    "broadcastLinks": [],
+    "ticketLinks": [
+      {
+        "label": "UIL championship tickets",
+        "url": "https://www.uiltexas.org/press-releases/detail/tickets-on-sale-for-uil-football-state-championships-at-att-stadium2"
+      }
+    ],
+    "primarySource": "https://www.uiltexas.org/football/state",
+    "secondarySource": "https://www.uiltexas.org/football/state-team-mp/jayton-2026-2027-football"
+  },
+  {
     "gameId": "2026-state-championship-2a-d2",
     "season": 2026,
     "division": "2A-D2",

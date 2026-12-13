@@ -5,7 +5,7 @@ export function ChampionshipWeekHeadline() {
   return (
     <header className="border-y border-white/15 bg-[linear-gradient(112deg,#8b1020_0%,#650c1b_55%,#300911_100%)] px-4 py-5 text-white sm:px-6 sm:py-7 lg:px-8">
       <div className="mx-auto max-w-[1440px]">
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#e2bdba]">Texas football · 2A–4A</p>
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#e2bdba]">Texas football · 1A–4A</p>
         <h1 className="mt-2 text-[clamp(2rem,7vw,4.75rem)] font-black uppercase leading-[0.98] tracking-tight">
           State Championships
         </h1>

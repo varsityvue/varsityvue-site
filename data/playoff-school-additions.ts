@@ -4,6 +4,102 @@ import type { School } from "@/types/platform";
 // UIL alignment plus publisher-listed branding; release review remains required.
 // Houston Sterling uses neutral presentation colors pending approved branding; no logo added.
 export const playoffSchoolAdditions: School[] = [
+  {
+    "id": "matador-motley-county",
+    "slug": "matador-motley-county",
+    "name": "Matador Motley County",
+    "fullName": "Matador Motley County Matadors",
+    "mascot": "Matadors",
+    "abbreviation": "MC",
+    "classification": {
+      "conference": "1A",
+      "division": "D2"
+    },
+    "districtId": "1a-d2-district-2",
+    "uilRegion": 1,
+    "colors": {
+      "primary": "#C70016",
+      "secondary": "#141414",
+      "accent": "#141414"
+    },
+    "sports": [
+      "football"
+    ],
+    "status": "planned",
+    "stateTitles": 1
+  },
+  {
+    "id": "strawn",
+    "slug": "strawn",
+    "name": "Strawn",
+    "fullName": "Strawn Greyhounds",
+    "mascot": "Greyhounds",
+    "abbreviation": "S",
+    "classification": {
+      "conference": "1A",
+      "division": "D2"
+    },
+    "districtId": "1a-d2-district-11",
+    "uilRegion": 3,
+    "colors": {
+      "primary": "#151515",
+      "secondary": "#CF0000",
+      "accent": "#CF0000"
+    },
+    "sports": [
+      "football"
+    ],
+    "status": "planned",
+    "stateTitles": 5
+  },
+  {
+    "id": "jayton",
+    "slug": "jayton",
+    "name": "Jayton",
+    "fullName": "Jayton Jaybirds",
+    "mascot": "Jaybirds",
+    "abbreviation": "J",
+    "classification": {
+      "conference": "1A",
+      "division": "D1"
+    },
+    "districtId": "1a-d1-district-4",
+    "uilRegion": 1,
+    "colors": {
+      "primary": "#171717",
+      "secondary": "#D4BE74",
+      "accent": "#D4BE74"
+    },
+    "sports": [
+      "football"
+    ],
+    "status": "planned",
+    "stateTitles": 4
+  },
+  {
+    "id": "gordon",
+    "slug": "gordon",
+    "name": "Gordon",
+    "fullName": "Gordon Longhorns",
+    "mascot": "Longhorns",
+    "abbreviation": "G",
+    "classification": {
+      "conference": "1A",
+      "division": "D1"
+    },
+    "districtId": "1a-d1-district-10",
+    "uilRegion": 3,
+    "colors": {
+      "primary": "#171717",
+      "secondary": "#998845",
+      "accent": "#998845"
+    },
+    "sports": [
+      "football"
+    ],
+    "status": "planned",
+    "stateTitles": 5
+  },
   // Identity: official campus and UIL field. Colors below are neutral UI fallbacks.
 {
   "id": "houston-sterling",

@@ -4,6 +4,10 @@ import { Trophy } from "lucide-react";
 // https://www.uiltexas.org/football/all-time-appearances
 // https://www.uiltexas.org/historical-archives/athletics/archives/football/champions.html
 const titleSeasons: Partial<Record<string, readonly number[]>> = {
+  "matador-motley-county": [2007],
+  "strawn": [2003, 2008, 2017, 2018, 2021],
+  "jayton": [1984, 1985, 2024, 2025],
+  "gordon": [1996, 1999, 2023, 2024, 2025],
   windthorst: [1996, 2003, 2020],
   bremond: [1981, 2014, 2015, 2016],
   muenster: [2017, 2024, 2025],
