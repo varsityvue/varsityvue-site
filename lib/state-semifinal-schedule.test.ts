@@ -125,11 +125,14 @@ test("Springtown–Lindale UIL semifinal event preserves existing video and radi
   assert.equal(games.filter(game => game.mediaLinks?.some(link => link.url === "https://www.nfhsnetwork.com/events/uil/gam2f3c571e36")).length, 1);
 });
 
-test("Thursday's three championship matchups use the UIL time slots and resolve on both team hubs", () => {
+test("All six championship matchups use the UIL time slots and resolve on both team hubs", () => {
   const slots = [
     ["2a-d2", "windthorst", "bremond", "2026-12-16T19:00:00-06:00"],
     ["2a-d1", "muenster", "shiner", "2026-12-17T15:00:00-06:00"],
     ["3a-d1", "gunter", "columbus", "2026-12-17T19:00:00-06:00"],
+    ["3a-d2", "canadian", "jefferson", "2026-12-17T11:00:00-06:00"],
+    ["4a-d2", "brock", "robinson", "2026-12-18T15:00:00-06:00"],
+    ["4a-d1", "lindale", "stephenville", "2026-12-19T15:00:00-06:00"],
   ] as const;
   for (const [division, first, second, kickoff] of slots) {
     const id = "2026-state-championship-" + division;
