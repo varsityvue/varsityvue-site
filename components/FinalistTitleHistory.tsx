@@ -1,4 +1,4 @@
-import { FlagTriangleRight, Trophy } from "lucide-react";
+import { Trophy } from "lucide-react";
 
 // UIL football championships across all classifications, entering the 2026 finals.
 // https://www.uiltexas.org/football/all-time-appearances
@@ -35,10 +35,7 @@ export default function FinalistTitleHistory({ slug, final }: { slug?: string; f
     const previousSeason = previousFinalistSeason[slug];
     return (
       <div className="mt-1.5 text-xs">
-        <p className="flex items-center gap-1 font-semibold text-white/85">
-          <FlagTriangleRight aria-hidden="true" size={13} className="shrink-0 fill-amber-300 text-amber-300" />
-          <span>{final ? "Entered final with 0 UIL titles" : "Chasing UIL Title No. 1"}</span>
-        </p>
+        <p className="font-semibold text-white/85">{final ? "Entered final with 0 UIL titles" : "Chasing UIL Title No. 1"}</p>
         {previousSeason && <p className="text-[0.6875rem] leading-snug text-white/70">State finalist in {shortSeason(previousSeason)}</p>}
       </div>
     );
