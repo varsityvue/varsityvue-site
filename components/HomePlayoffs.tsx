@@ -5,7 +5,7 @@ import { formatPlayoffKickoff } from "@/lib/playoffs";
 import { verifiedWinner } from "@/lib/playoff-bracket-advancement";
 import { getSchoolLogoPath, getSchoolLogoImageStyle } from "@/data/school-logos";
 
-export function HomePlayoffs({ state, scoresAvailable }: { state: HomeFootballSeason; scoresAvailable: boolean }) {
+export function HomePlayoffs({ state, scoresAvailable, heading }: { state: HomeFootballSeason; scoresAvailable: boolean; heading?: string }) {
   const cards = state.games.map(({ game, presentation }) => {
     const teams = [
       { name: game.awayTeam, slug: game.awaySchoolSlug, score: game.awayScore ?? game.score?.away },
@@ -26,7 +26,7 @@ export function HomePlayoffs({ state, scoresAvailable }: { state: HomeFootballSe
   });
   return <section aria-labelledby="home-playoff-round" className="rounded-2xl border border-white/15 border-t-[3px] border-t-[var(--vv-primary)] bg-[#090909] p-3.5 sm:p-5">
     <div className="flex flex-wrap items-center justify-between gap-x-3">
-      <h2 id="home-playoff-round" className="text-2xl font-black tracking-tight sm:text-3xl">{state.season} {state.title}</h2>
+      <h2 id="home-playoff-round" className="text-2xl font-black tracking-tight sm:text-3xl">{heading ?? `${state.season} ${state.title}`}</h2>
       <Link href="/playoffs" className="inline-flex min-h-11 items-center text-sm font-bold underline underline-offset-4">Playoff Central →</Link>
     </div>
     {state.description && <p className="mb-2 text-sm text-white/75">{state.description}</p>}

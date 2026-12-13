@@ -1,3 +1,4 @@
+import { ChampionshipWeekHeadline } from "@/components/ChampionshipWeekHeadline";
 import ScoreFreshnessBoundary from "@/components/ScoreFreshnessBoundary";
 import { Archive, Activity, ListOrdered, ChartNoAxesCombined } from "lucide-react";
 import { HomePlayoffs } from "@/components/HomePlayoffs";
@@ -110,6 +111,7 @@ export default async function Home() {
     getActiveHomepageFeature(),
   ]);
   const policy = homeFootballSeason(dynamicGames, feature, new Date(), scoreLoadStatus !== "failed");
+  const championshipWeek = policy.season === 2026 && policy.phase === "playoffs" && policy.games[0]?.game.playoff?.round === "State Championship";
   const postseason = ["playoffs", "gap", "complete"].includes(policy.phase);
   const followedTeams = followState.schoolSlugs.size
     ? orderFollowedSchoolsForHome(schools, dynamicGames.filter((game) => game.gameType !== "bye" && game.gameType !== "scrimmage"), followState.schoolSlugs, followState.loadedAt)
@@ -186,7 +188,9 @@ export default async function Home() {
   return (
     <main className="min-h-screen bg-[var(--vv-bg)] text-white">
       <ScoreFreshnessBoundary games={dynamicGames} />
-      <h1 className="sr-only">Texas High School Football Scores, Schedules, Standings and Local Coverage</h1>
+      {championshipWeek ? <ChampionshipWeekHeadline /> : (
+        <h1 className="sr-only">Texas High School Football Scores, Schedules, Standings and Local Coverage</h1>
+      )}
 
       <section className="px-4 pt-4 sm:px-6 lg:px-8"><div className="mx-auto max-w-[1440px]"><SchoolSearch schools={schools} compact /></div></section>
       {followState.unavailable && <p role="status" className="px-4 py-2 text-center text-xs text-white/60">Your followed teams are temporarily unavailable.</p>}
@@ -196,7 +200,7 @@ export default async function Home() {
       <ScoreStrip />
       <section className="border-b border-white/10 bg-[linear-gradient(120deg,#050505_0%,#090909_52%,#000_100%)] px-4 py-4 sm:px-6 sm:py-5 lg:px-8">
         <div className="mx-auto max-w-[1440px]">
-          {postseason ? <HomePlayoffs state={policy} scoresAvailable={scoreLoadStatus !== "failed"} /> : <div className="relative overflow-hidden rounded-[1.6rem] border border-white/10 bg-[#080808] shadow-2xl sm:rounded-[2rem]">
+          {postseason ? <HomePlayoffs state={policy} heading={championshipWeek ? "Championship Game Centers" : undefined} scoresAvailable={scoreLoadStatus !== "failed"} /> : <div className="relative overflow-hidden rounded-[1.6rem] border border-white/10 bg-[#080808] shadow-2xl sm:rounded-[2rem]">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(139,16,32,0.18),transparent_34%),linear-gradient(115deg,rgba(0,0,0,0.98),rgba(0,0,0,0.82)_55%,rgba(0,0,0,0.96))]" />
             <div className="relative z-10 p-3.5 sm:p-7 lg:p-9">
               <div className={activeFeature.feature_type === "playoff_preview" ? "hidden" : "flex justify-center"}>
