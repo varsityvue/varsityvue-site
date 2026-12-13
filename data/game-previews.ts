@@ -16,6 +16,30 @@ export type GamePreview = {
 
 export const gamePreviews: GamePreview[] = [
   {
+    gameId: "2026-state-championship-2a-d2",
+    pregameOnly: true,
+    eyebrow: "State championship preview",
+    title: "Can Bremond force Brock Belcher into passing downs?",
+    excerpt: "Windthorst used 16 plays to go 79 yards on its opening drive against Gruver. Quarterback Brock Belcher ran the last five himself, then carried in the two-point conversion for an 8–0 lead.",
+    paragraphs: [
+      "Belcher finished with three rushing touchdowns and nearly 200 yards on the ground in the Trojans’ 34–18 semifinal win. Watch what he gains on first down in Arlington. If Bremond can leave Windthorst facing third and long, keep an eye on No. 6 in the secondary.",
+      "That’s Jeramiah Morgan. He returned a second-quarter interception for a touchdown in Bremond’s 35–10 win over Collinsville, sending the Tigers to their first state final since 2016.",
+      "Windthorst (14–1) and Bremond (15–0) play for the Class 2A Division II title Wednesday, Dec. 16, at 7 p.m. at AT&T Stadium in Arlington.",
+    ],
+  },
+  {
+    gameId: "2026-state-championship-4a-d1",
+    pregameOnly: true,
+    eyebrow: "State championship preview",
+    title: "Can Lindale put Trot Jordan in an early hole?",
+    excerpt: "Lindale led Springtown 21–0 after one quarter. Stephenville spotted Davenport 14 points and still won by three touchdowns. The first few possessions in Arlington should tell us plenty about these two 15–0 teams.",
+    paragraphs: [
+      "Watch Lindale linebacker Lincoln Laing. In the Eagles’ 49–13 semifinal win, he scooped up a fumble and took it inside the 5. Hank Thurman scored on the next play. A second fumble and a botched punt gave Thurman two more chances, and he finished both drives in the end zone.",
+      "Stephenville quarterback Trot Jordan ran for six touchdowns and threw for another in the Yellow Jackets’ 52–31 comeback against Davenport. Can Lindale make him play from behind again?",
+      "The Class 4A Division I championship kicks off Saturday, Dec. 19, at 3 p.m. at AT&T Stadium in Arlington.",
+    ],
+  },
+  {
     gameId: "2026-state-championship-2a-d1",
     pregameOnly: true,
     eyebrow: "State championship preview",
