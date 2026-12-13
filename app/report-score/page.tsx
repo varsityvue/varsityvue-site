@@ -215,12 +215,12 @@ export default async function ReportScorePage({ searchParams }: PageProps) {
           </p>
         </section>
 
-        {params.submitted ? (
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-400/20 bg-emerald-400/10 p-4 text-sm text-emerald-50">
+        {(params.submitted === "approved" || params.submitted === "pending") ? (
+          <div id="score-receipt" role="status" tabIndex={-1} className="mt-5 scroll-mt-24 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-400/20 bg-emerald-400/10 p-4 text-sm text-emerald-50">
             <p>
               {params.submitted === "approved"
-                ? "Score updated. The trusted result is now published."
-                : "Score report received. It is now in the VarsityVue review queue."}
+                ? "Thanks for the update! Your score is live in the Game Center."
+                : "Thanks for the update! We received your score report. It’s awaiting review."}
             </p>
             {selectedGameHref ? (
               <Link href={selectedGameHref} className="shrink-0 rounded-full border border-emerald-200/20 bg-black/20 px-3.5 py-2 text-[10px] font-black uppercase tracking-[0.12em] text-emerald-50 transition hover:bg-black/35">

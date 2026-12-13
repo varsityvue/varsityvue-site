@@ -55,5 +55,5 @@ export async function submitOperationalScore(form: FormData) {
   for (const path of ["/playoffs", `/schools/${game.awaySchoolSlug}/schedule`, `/schools/${game.homeSchoolSlug}/schedule`, "/", "/scores", "/scoreboard", "/games", `/games/${gameId}`, "/internal/scoring", "/internal/score-review", "/pickem", `/schools/${game.awaySchoolSlug}`, `/schools/${game.homeSchoolSlug}`]) {
     revalidatePath(path);
   }
-  redirect(`${base}&saved=1`);
+  redirect(`${base}&saved=1#saved-score`);
 }

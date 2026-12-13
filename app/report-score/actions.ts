@@ -155,8 +155,11 @@ export async function submitScore(formData: FormData) {
   }
 
   const submission = Array.isArray(data) ? data[0] : data;
-  const outcome = submission?.submission_status === "approved" ? "approved" : "pending";
-  redirect(`/report-score?submitted=${outcome}&game=${encodeURIComponent(gameId)}`);
+  const outcome = submission?.submission_status;
+  if (outcome !== "approved" && outcome !== "pending") {
+    reportRedirect(gameId, "We couldn’t confirm receipt. Check your recent reports before submitting again.");
+  }
+  redirect(`/report-score?submitted=${outcome}&game=${encodeURIComponent(gameId)}#score-receipt`);
 }
 
 // Page-origin tokens are forwarded unchanged. The RPC is the authority boundary.
@@ -173,5 +176,5 @@ export async function submitAssignedLiveScore(formData: FormData) {
   revalidatePath(`/games/${gameId}`);
   revalidatePath("/schools", "layout");
   revalidatePath("/report-score");
-  redirect(`/report-score?submitted=approved&game=${encodeURIComponent(gameId)}`);
+  redirect(`/report-score?submitted=approved&game=${encodeURIComponent(gameId)}#score-receipt`);
 }
