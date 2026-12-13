@@ -27,8 +27,8 @@ export default function FinalistTitleHistory({ slug, final }: { slug?: string; f
   const yearList = years.length === 1 ? years[0] : `${years.slice(0, -1).join(", ")} & ${years.at(-1)}`;
   return (
     <div className="mt-1.5 text-xs">
-      <p className="flex flex-wrap items-center gap-x-1 font-semibold text-white/85">
-        <span aria-hidden="true" className="inline-flex gap-px text-amber-300">
+      <p className="flex flex-wrap items-center gap-x-1 max-[360px]:gap-x-0.5 font-semibold text-white/85">
+        <span aria-hidden="true" className="inline-flex gap-px max-[360px]:gap-0 text-amber-300">
           {years.map(year => <Trophy key={year} size={12} strokeWidth={2} />)}
         </span>
         <span><span aria-hidden="true">– </span>{years.length} UIL {years.length === 1 ? "Title" : "Titles"}{final ? " entering this final" : ""}</span>
