@@ -3,6 +3,10 @@
 // Names are qualified by division and region. Never infer identity from a substring.
 export type PlayoffSchoolIdentity = { division: string; region: string; bracketName: string; schoolSlug: string | null };
 export const playoffSchoolIdentities: readonly PlayoffSchoolIdentity[] = [
+  {"division": "1A Division II", "region": "Region I", "bracketName": "Matador Motley County", "schoolSlug": "matador-motley-county"},
+  {"division": "1A Division II", "region": "Region III", "bracketName": "Strawn", "schoolSlug": "strawn"},
+  {"division": "1A Division I", "region": "Region I", "bracketName": "Jayton", "schoolSlug": "jayton"},
+  {"division": "1A Division I", "region": "Region III", "bracketName": "Gordon", "schoolSlug": "gordon"},
   {"division": "2A Division I", "region": "Region I", "bracketName": "Panhandle", "schoolSlug": "panhandle"},
   {"division": "2A Division I", "region": "Region I", "bracketName": "Floydada", "schoolSlug": "floydada"},
   {"division": "2A Division I", "region": "Region I", "bracketName": "Forsan", "schoolSlug": "forsan"},

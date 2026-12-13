@@ -125,8 +125,10 @@ test("Springtown–Lindale UIL semifinal event preserves existing video and radi
   assert.equal(games.filter(game => game.mediaLinks?.some(link => link.url === "https://www.nfhsnetwork.com/events/uil/gam2f3c571e36")).length, 1);
 });
 
-test("All six championship matchups use the UIL time slots and resolve on both team hubs", () => {
+test("All eight championship matchups use the UIL time slots and resolve on both team hubs", () => {
   const slots = [
+    ["1a-d2", "matador-motley-county", "strawn", "2026-12-16T11:00:00-06:00"],
+    ["1a-d1", "jayton", "gordon", "2026-12-16T14:00:00-06:00"],
     ["2a-d2", "windthorst", "bremond", "2026-12-16T19:00:00-06:00"],
     ["2a-d1", "muenster", "shiner", "2026-12-17T15:00:00-06:00"],
     ["3a-d1", "gunter", "columbus", "2026-12-17T19:00:00-06:00"],

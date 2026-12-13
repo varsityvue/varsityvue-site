@@ -4,6 +4,50 @@ import type { District } from "@/types/platform";
 // UIL alignment plus publisher-listed branding; release review remains required.
 export const playoffDistrictAdditions: District[] = [
   {
+    "id": "1a-d2-district-2",
+    "slug": "1a-d2-district-2",
+    "name": "1A Division II District 2",
+    "classification": {
+      "conference": "1A",
+      "division": "D2"
+    },
+    "uilRegion": 1,
+    "status": "planned"
+  },
+  {
+    "id": "1a-d2-district-11",
+    "slug": "1a-d2-district-11",
+    "name": "1A Division II District 11",
+    "classification": {
+      "conference": "1A",
+      "division": "D2"
+    },
+    "uilRegion": 3,
+    "status": "planned"
+  },
+  {
+    "id": "1a-d1-district-4",
+    "slug": "1a-d1-district-4",
+    "name": "1A Division I District 4",
+    "classification": {
+      "conference": "1A",
+      "division": "D1"
+    },
+    "uilRegion": 1,
+    "status": "planned"
+  },
+  {
+    "id": "1a-d1-district-10",
+    "slug": "1a-d1-district-10",
+    "name": "1A Division I District 10",
+    "classification": {
+      "conference": "1A",
+      "division": "D1"
+    },
+    "uilRegion": 3,
+    "status": "planned"
+  },
+  {
     "id": "2a-d1-district-1",
     "slug": "2a-d1-district-1",
     "name": "2A Division I District 1",

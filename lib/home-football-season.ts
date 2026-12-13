@@ -3,7 +3,7 @@ import { getGamePresentation } from "@/lib/game-presentation";
 import type { HomepageFeature } from "@/lib/homepage-feature";
 import { normalizePlayoffDivision } from "@/lib/playoff-division";
 import { verifiedWinner } from "@/lib/playoff-bracket-advancement";
-import { statewideDivisions } from "@/data/statewide-playoff-brackets";
+import championshipSchedule from "@/data/playoff-state-championships-2026.json";
 import type { Game } from "@/types/platform";
 
 const rounds = ["Bi-District", "Area", "Regional Semifinal", "Regional Final", "State Semifinal", "State Championship"] as const;
@@ -54,7 +54,7 @@ export function homeFootballSeason(games: Game[], feature: HomepageFeature | nul
   const entries = playoffs.map(game => ({ game, presentation: getGamePresentation(game, now) }));
   const ordered = entries.sort((a, b) => (a.game.kickoff || "9999").localeCompare(b.game.kickoff || "9999"));
   const finals = ordered.filter(e => e.game.playoff?.round === "State Championship");
-  const divisions = season === 2026 ? statewideDivisions.map(d => normalizePlayoffDivision(d.id)) :
+  const divisions = season === 2026 ? championshipSchedule.map(game => normalizePlayoffDivision(game.division)) :
     [...new Set(playoffs.map(g => normalizePlayoffDivision(g.playoff?.division)))];
   if (scoresAvailable && divisions.length && divisions.every(d => {
     const matches = finals.filter(e => normalizePlayoffDivision(e.game.playoff?.division) === d);

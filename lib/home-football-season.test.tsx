@@ -62,7 +62,7 @@ test("verified live gets first placement and an overdue unverified score never e
   const staleGame = stale.games.find(entry => entry.game.id === live.id)!;
   assert.equal(staleGame.presentation.showScore, true);
   assert.match(renderToStaticMarkup(<HomePlayoffs state={stale} scoresAvailable />), /Awaiting score update/);
-  const finals = statewideDivisions.map((d, i): Game => final({ ...semifinals[i], id: "champ-" + i, kickoff: "2026-12-18T18:00:00-06:00", playoff: { round: "State Championship", division: d.label } }));
+  const finals = [...statewideDivisions, { label: "1A Six-Man Division I" }, { label: "1A Six-Man Division II" }].map((d, i): Game => final({ ...semifinals[i], id: "champ-" + i, kickoff: "2026-12-18T18:00:00-06:00", playoff: { round: "State Championship", division: d.label } }));
   const end = new Date("2026-12-20T12:00:00Z");
   const complete = homeFootballSeason(finals, null, end);
   assert.equal(complete.phase, "complete");

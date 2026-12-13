@@ -12,6 +12,10 @@ export const schoolLogoBySlug: Record<string, SchoolLogo> = {
   "stratford": { path: "/logos/schools/stratford.png" },
   "west-sabine": { path: "/logos/schools/west-sabine.png" },
   // Owner-supplied playoff school logos.
+  "matador-motley-county": { path: "/logos/schools/matador-motley-county.png", glow: "subtle" },
+  "strawn": { path: "/logos/schools/strawn.png", glow: "subtle" },
+  "jayton": { path: "/logos/schools/jayton.png", glow: "subtle" },
+  "gordon": { path: "/logos/schools/gordon.png", glow: "subtle" },
   "canadian": { path: "/logos/schools/canadian.png" },
   "bells": { path: "/logos/schools/bells.png" },
   "maypearl": { path: "/logos/schools/maypearl.png" },

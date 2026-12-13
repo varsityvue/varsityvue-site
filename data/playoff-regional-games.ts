@@ -34,7 +34,7 @@ export const regionalPlayoffGames: Game[] = schedules.map(row => {
     season: row.season,
     week: row.round === "State Championship" ? 17 : row.round === "State Semifinal" ? 16 : row.round === "Regional Final" ? 15 : 14,
     gameType: "playoff",
-    playoff: { round: row.round, division, region: "region" in row ? row.region : undefined },
+    playoff: { round: row.round, division: conference === "1A" ? division.replace("1A", "1A Six-Man") : division, region: "region" in row ? row.region : undefined },
     homeTeam: name(homeSchoolSlug),
     awayTeam: name(awaySchoolSlug),
     homeSchoolSlug,
