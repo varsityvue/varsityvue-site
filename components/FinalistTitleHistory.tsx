@@ -24,15 +24,16 @@ export default function FinalistTitleHistory({ slug, final }: { slug?: string; f
   if (!years.length) {
     return <p className="mt-1.5 text-xs font-semibold text-white/80">{final ? "Entered final with 0 UIL titles" : "Seeking first UIL title"}</p>;
   }
+  const yearList = years.length === 1 ? years[0] : `${years.slice(0, -1).join(", ")} & ${years.at(-1)}`;
   return (
     <div className="mt-1.5 text-xs">
-      <div aria-hidden="true" className="flex flex-wrap gap-0.5 text-amber-300">
-        {years.map(year => <Trophy key={year} size={13} strokeWidth={2} />)}
-      </div>
-      <p className="mt-1 font-semibold text-white/85">
-        {years.length} UIL {years.length === 1 ? "title" : "titles"}{final ? " entering this final" : ""}
+      <p className="flex flex-wrap items-center gap-x-1 font-semibold text-white/85">
+        <span aria-hidden="true" className="inline-flex gap-px text-amber-300">
+          {years.map(year => <Trophy key={year} size={12} strokeWidth={2} />)}
+        </span>
+        <span><span aria-hidden="true">– </span>{years.length} UIL {years.length === 1 ? "Title" : "Titles"}{final ? " entering this final" : ""}</span>
       </p>
-      <p className="text-[0.6875rem] leading-snug text-white/70">{years.join(", ")}</p>
+      <p className="text-[0.6875rem] leading-snug text-white/70">{yearList}</p>
     </div>
   );
 }
