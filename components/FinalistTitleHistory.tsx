@@ -4,6 +4,14 @@ import { Trophy } from "lucide-react";
 // https://www.uiltexas.org/football/all-time-appearances
 // https://www.uiltexas.org/historical-archives/athletics/archives/football/champions.html
 const titleSeasons: Partial<Record<string, readonly number[]>> = {
+  "mansfield-timberview": [],
+  "fort-bend-crawford": [],
+  "north-crowley": [2003, 2024],
+  "sheldon-king": [],
+  "frisco-lone-star": [],
+  "smithson-valley": [2024, 2025],
+  "allen": [2008, 2012, 2013, 2014, 2017],
+  "katy": [1959, 1997, 2000, 2003, 2007, 2008, 2012, 2015, 2020],
   "matador-motley-county": [2007],
   "strawn": [2003, 2008, 2017, 2018, 2021],
   "jayton": [1984, 1985, 2024, 2025],
@@ -23,6 +31,8 @@ const titleSeasons: Partial<Record<string, readonly number[]>> = {
 };
 
 const previousFinalistSeason: Partial<Record<string, number>> = {
+  "frisco-lone-star": 2025,
+  "sheldon-king": 2025,
   lindale: 2020,
   robinson: 2006,
 };

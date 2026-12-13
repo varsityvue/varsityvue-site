@@ -246,5 +246,129 @@
     ],
     "primarySource": "https://www.uiltexas.org/football/state",
     "secondarySource": "https://www.houstonchronicle.com/sports/high-school/football/article/uil-texas-high-school-football-state-championships-22571354.php"
+  },
+  {
+    "gameId": "2026-state-championship-5a-d2",
+    "season": 2026,
+    "division": "5A-D2",
+    "regions": [
+      "II",
+      "III"
+    ],
+    "bracketOrderSchoolSlugs": [
+      "mansfield-timberview",
+      "fort-bend-crawford"
+    ],
+    "awaySchoolSlug": null,
+    "homeSchoolSlug": null,
+    "homeAwayConfirmed": false,
+    "date": "2026-12-18",
+    "kickoff": "2026-12-18T11:00:00-06:00",
+    "venue": "AT&T Stadium",
+    "city": "Arlington",
+    "state": "TX",
+    "neutralSite": true,
+    "broadcastLinks": [],
+    "ticketLinks": [
+      {
+        "label": "UIL championship tickets",
+        "url": "https://www.uiltexas.org/press-releases/detail/tickets-on-sale-for-uil-football-state-championships-at-att-stadium2"
+      }
+    ],
+    "primarySource": "https://www.uiltexas.org/football/state",
+    "secondarySource": "https://www.uiltexas.org/football/state-team-mp/mansfield-timberview-2026-2027-football"
+  },
+  {
+    "gameId": "2026-state-championship-6a-d2",
+    "season": 2026,
+    "division": "6A-D2",
+    "regions": [
+      "II",
+      "III"
+    ],
+    "bracketOrderSchoolSlugs": [
+      "north-crowley",
+      "sheldon-king"
+    ],
+    "awaySchoolSlug": null,
+    "homeSchoolSlug": null,
+    "homeAwayConfirmed": false,
+    "date": "2026-12-18",
+    "kickoff": "2026-12-18T19:00:00-06:00",
+    "venue": "AT&T Stadium",
+    "city": "Arlington",
+    "state": "TX",
+    "neutralSite": true,
+    "broadcastLinks": [],
+    "ticketLinks": [
+      {
+        "label": "UIL championship tickets",
+        "url": "https://www.uiltexas.org/press-releases/detail/tickets-on-sale-for-uil-football-state-championships-at-att-stadium2"
+      }
+    ],
+    "primarySource": "https://www.uiltexas.org/football/state",
+    "secondarySource": "https://www.uiltexas.org/football/state-team-mp/north-crowley-2026-2027-football"
+  },
+  {
+    "gameId": "2026-state-championship-5a-d1",
+    "season": 2026,
+    "division": "5A-D1",
+    "regions": [
+      "II",
+      "IV"
+    ],
+    "bracketOrderSchoolSlugs": [
+      "frisco-lone-star",
+      "smithson-valley"
+    ],
+    "awaySchoolSlug": null,
+    "homeSchoolSlug": null,
+    "homeAwayConfirmed": false,
+    "date": "2026-12-19",
+    "kickoff": "2026-12-19T11:00:00-06:00",
+    "venue": "AT&T Stadium",
+    "city": "Arlington",
+    "state": "TX",
+    "neutralSite": true,
+    "broadcastLinks": [],
+    "ticketLinks": [
+      {
+        "label": "UIL championship tickets",
+        "url": "https://www.uiltexas.org/press-releases/detail/tickets-on-sale-for-uil-football-state-championships-at-att-stadium2"
+      }
+    ],
+    "primarySource": "https://www.uiltexas.org/football/state",
+    "secondarySource": "https://www.uiltexas.org/football/state-team-mp/frisco-lone-star-2026-2027-football"
+  },
+  {
+    "gameId": "2026-state-championship-6a-d1",
+    "season": 2026,
+    "division": "6A-D1",
+    "regions": [
+      "I",
+      "III"
+    ],
+    "bracketOrderSchoolSlugs": [
+      "allen",
+      "katy"
+    ],
+    "awaySchoolSlug": null,
+    "homeSchoolSlug": null,
+    "homeAwayConfirmed": false,
+    "date": "2026-12-19",
+    "kickoff": "2026-12-19T19:00:00-06:00",
+    "venue": "AT&T Stadium",
+    "city": "Arlington",
+    "state": "TX",
+    "neutralSite": true,
+    "broadcastLinks": [],
+    "ticketLinks": [
+      {
+        "label": "UIL championship tickets",
+        "url": "https://www.uiltexas.org/press-releases/detail/tickets-on-sale-for-uil-football-state-championships-at-att-stadium2"
+      }
+    ],
+    "primarySource": "https://www.uiltexas.org/football/state",
+    "secondarySource": "https://www.uiltexas.org/football/state-team-mp/allen-2026-2027-football"
   }
 ]
