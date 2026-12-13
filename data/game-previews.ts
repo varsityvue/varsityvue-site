@@ -16,6 +16,18 @@ export type GamePreview = {
 
 export const gamePreviews: GamePreview[] = [
   {
+    gameId: "2026-state-championship-2a-d1",
+    pregameOnly: true,
+    eyebrow: "State championship preview",
+    title: "Can Shiner take away Muenster’s deep ball?",
+    excerpt: "On Muenster’s first few drives, watch how much room Shiner gives Jeremiah Franklin. He caught just two passes against Panhandle. Both went for touchdowns.",
+    paragraphs: [
+      "Sophomore quarterback Asher Hillis found Franklin for 52 yards late in the first quarter and for 53 more just before halftime. Hillis finished 14 of 20 for 227 yards in the Hornets’ 49–7 semifinal win.",
+      "Shiner linebacker Triston Vesely has scored on defense in each of his last two games. He stripped Thorndale’s quarterback and ran the fumble back for a first-quarter touchdown. A week later, his interception return broke a 7–7 tie in Shiner’s 35–13 win over San Augustine.",
+      "Muenster beat Shiner 36–29 in 2024 and 28–0 in 2025 for the Division II title. This time the Hornets (14–1) and Comanches (15–0) play for the 2A Division I championship. Kickoff is Thursday, Dec. 17, at 3 p.m. at AT&T Stadium in Arlington.",
+    ],
+  },
+  {
     gameId: "2026-regional-semifinal-2a-d1-ii-1",
     pregameOnly: true,
     eyebrow: "Pregame Matchup Center",
