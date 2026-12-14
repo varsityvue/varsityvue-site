@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
-import sharp from "sharp";
+import { gameShareLogo } from "@/lib/game-share-logo";
 import { getSchoolLogoPath } from "@/data/school-logos";
 import { getDynamicGames } from "@/lib/dynamic-games";
 import { getSchoolBySlug } from "@/lib/schools";
@@ -29,8 +29,7 @@ function kickoffLabel(game: Game) {
 async function teamPanel(slug: string | undefined, name: string, game: Game, prior: Game[]) {
   const school = slug && getSchoolBySlug(slug);
   const logo = slug && getSchoolLogoPath(slug);
-  const image = logo ? await sharp(path.join(process.cwd(), "public", logo))
-    .resize(270, 196, { fit: "inside" }).png().toBuffer() : undefined;
+  const image = logo ? await gameShareLogo(path.join(process.cwd(), "public", logo), slug) : undefined;
   const standing = school && game.playoff && ["Regional Semifinal", "Regional Final", "State Semifinal", "State Championship"].includes(game.playoff.round)
     ? completePostseasonStanding(getStandingForSchoolFromGames(school.slug, prior), prior, school.slug, game.season) : undefined;
   return {
