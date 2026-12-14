@@ -1,0 +1,4264 @@
+{
+ "method": "Retrospective manually normalized evidence. No commercial endpoint permission is asserted. Unproven and syndicated rows can veto; only separately attributed original reports vote. The expected scores are held separately.",
+ "sources": {
+  "dl-schedule": {
+   "url": "https://www.maxpreps.com/tx/de-leon/de-leon-bearcats/football/schedule/",
+   "lineage": [
+    "maxpreps"
+   ],
+   "basis": "Completed schedule. Individual origin unresolved."
+  },
+  "cisco-schedule": {
+   "url": "https://www.maxpreps.com/tx/cisco/cisco-loboes/football/schedule/",
+   "lineage": [
+    "maxpreps"
+   ],
+   "basis": "Completed schedule. Same network as De Leon schedule."
+  },
+  "mp-friday": {
+   "url": "https://www.maxpreps.com/tx/football/scores/?date=12%2F4%2F2026",
+   "lineage": [
+    "maxpreps"
+   ],
+   "basis": "Explicit finals. Underlying reporter unknown unless verified on the game page."
+  },
+  "chron": {
+   "url": "https://www.houstonchronicle.com/sports/high-school/football/article/uil-football-texas-playoff-scores-friday-22564213.php",
+   "lineage": [
+    "wire-unknown"
+   ],
+   "basis": "Friday results roundup. Do not assign original reporting for statewide rows."
+  },
+  "ap": {
+   "url": "https://www.mrt.com/sports/highschool/article/texas-statewide-high-school-football-playoff-22566154.php",
+   "lineage": [
+    "ap",
+    "scorestream"
+   ],
+   "basis": "AP wire acknowledges ScoreStream supplies some scores. Syndicated."
+  },
+  "bcp-albany": {
+   "url": "https://bigcountrypreps.com/2026/09/12/game-story-unbeaten-de-leon-passes-major-test-beating-no-6-albany-42-7/amp/",
+   "lineage": [
+    "big-country-preps"
+   ],
+   "basis": "Mike Lee, on-site at Bearcat Field."
+  },
+  "mp-albany": {
+   "url": "https://www.maxpreps.com/tx/football/game/albany-vs-de-leon/9-11-2026/?c=30b85874-3416-49b4-b7a2-a62313e6924e",
+   "lineage": [
+    "maxpreps"
+   ],
+   "basis": "B. Sides credited with the final and identified separately as Bearcats scorekeeper in Scoretracker."
+  },
+  "bcp-mason": {
+   "url": "https://bigcountrypreps.com/2026/11/28/game-story-punchers-punch-their-ticket-to-regional-final-with-win-over-de-leon/",
+   "lineage": [
+    "big-country-preps"
+   ],
+   "basis": "Evan Ren at Gordon Wood Stadium with postgame coach interview."
+  },
+  "bcp-jackets": {
+   "url": "https://bigcountrypreps.com/2026/12/05/game-report-no-1-stephenville-tops-stafford-43-14-for-30th-consecutive-win/",
+   "lineage": [
+    "big-country-preps"
+   ],
+   "basis": "Mike Lee reporting from Round Rock with his own game statistics."
+  },
+  "mp-jackets": {
+   "url": "https://www.maxpreps.com/tx/football/game/stafford-vs-stephenville/12-4-2026/?c=8d2a545f-3e4f-48e5-a282-ed1888241d6b",
+   "lineage": [
+    "maxpreps"
+   ],
+   "basis": "Final credited to D. McCray, independently listed as Stephenville scorekeeper."
+  },
+  "bcp-hornets": {
+   "url": "https://bigcountrypreps.com/2026/12/05/game-story-muenster-rallies-for-win-over-mason-in-instant-classic/",
+   "lineage": [
+    "big-country-preps",
+    "brandon-mcauliffe"
+   ],
+   "basis": "Brandon McAuliffe, Stephenville dateline and individually reported winning play in the public game story."
+  },
+  "mp-cisco": {
+   "url": "https://www.maxpreps.com/tx/football/game/cisco-vs-de-leon/11-6-2026/?c=baa73deb-2128-4986-b2d6-a503565d639e",
+   "lineage": [
+    "maxpreps"
+   ],
+   "basis": "Named score reporter on the original box score. Same underlying report as the alternate game tab."
+  },
+  "mp-cisco-tab": {
+   "url": "https://www.maxpreps.com/tx/football/game/cisco-vs-de-leon/11-6-2026/?c=baa73deb-2128-4986-b2d6-a503565d639e&tab=Matchup",
+   "lineage": [
+    "maxpreps"
+   ],
+   "basis": "Exact game UUID and same reporter as the original matchup."
+  },
+  "chron-nov12": {
+   "url": "https://www.houstonchronicle.com/sports/high-school/football/article/texas-playoff-football-scores-22528270.php",
+   "lineage": [
+    "hearst",
+    "wire-unknown"
+   ],
+   "basis": "Published statewide results for November 12, 2026. Match only exact school names and date. Original reporter and upstream are unverified."
+  },
+  "chron-nov13": {
+   "url": "https://www.houstonchronicle.com/sports/high-school/football/article/texas-playoff-football-scores-22530147.php",
+   "lineage": [
+    "hearst",
+    "wire-unknown"
+   ],
+   "basis": "Published statewide results for November 13, 2026. Match only exact school names and date. Original reporter and upstream are unverified."
+  },
+  "chron-nov19": {
+   "url": "https://www.houstonchronicle.com/sports/high-school/football/article/uil-football-texas-playoff-scores-thursday-22540994.php/",
+   "lineage": [
+    "hearst",
+    "wire-unknown"
+   ],
+   "basis": "Published statewide results for November 19, 2026. Match only exact school names and date. Original reporter and upstream are unverified."
+  },
+  "chron-nov20": {
+   "url": "https://www.houstonchronicle.com/sports/high-school/football/article/uil-football-texas-playoff-scores-frid-22542424.php",
+   "lineage": [
+    "hearst",
+    "wire-unknown"
+   ],
+   "basis": "Published statewide results for November 20, 2026. Match only exact school names and date. Original reporter and upstream are unverified."
+  },
+  "chron-nov27": {
+   "url": "https://www.houstonchronicle.com/sports/high-school/football/article/uil-football-texas-playoff-scores-friday-22552778.php",
+   "lineage": [
+    "hearst",
+    "wire-unknown"
+   ],
+   "basis": "Published statewide results for November 27, 2026. Match only exact school names and date. Original reporter and upstream are unverified."
+  },
+  "sal-hornets": {
+   "url": "https://sanangelolive.com/news/sports/2026-12-04/mason-drops-high-scoring-heartbreaker-muenster",
+   "lineage": [
+    "san-angelo-live",
+    "hyde-interactive",
+    "paul-harris"
+   ],
+   "basis": "Paul Harris, Stephenville dateline. Original account of the last possession plus quarter-by-quarter scoring and individual plays. Different byline and publisher from Brandon McAuliffe."
+  }
+ },
+ "fixtures": [
+  {
+   "id": "2026-area-2a-d1-i-4",
+   "date": "2026-11-19",
+   "away": "spearman",
+   "home": "new-deal",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-2a-d1-ii-1",
+   "date": "2026-11-20",
+   "away": "johnson-city-lbj",
+   "home": "cisco",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-2a-d1-ii-4",
+   "date": "2026-11-19",
+   "away": "axtell",
+   "home": "de-leon",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-2a-d1-iii-2",
+   "date": "2026-11-19",
+   "away": "beckville",
+   "home": "price-carlisle",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-2a-d1-iii-4",
+   "date": "2026-11-20",
+   "away": "tom-bean",
+   "home": "san-augustine",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-2a-d1-iv-1",
+   "date": "2026-11-19",
+   "away": "weimar",
+   "home": "thorndale",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-2a-d1-iv-2",
+   "date": "2026-11-19",
+   "away": "ganado",
+   "home": "jewett-leon",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-2a-d1-iv-3",
+   "date": "2026-11-19",
+   "away": "lovelady",
+   "home": "shiner",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-2a-d2-iii-2",
+   "date": "2026-11-19",
+   "away": "grapeland",
+   "home": "clarksville",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-2a-d2-iv-1",
+   "date": "2026-11-19",
+   "away": "three-rivers",
+   "home": "bremond",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-3a-d1-i-3",
+   "date": "2026-11-19",
+   "away": "sweetwater",
+   "home": "wall",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-3a-d1-i-4",
+   "date": "2026-11-19",
+   "away": "bushland",
+   "home": "paradise",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-3a-d1-ii-1",
+   "date": "2026-11-19",
+   "away": "texarkana-liberty-eylau",
+   "home": "gunter",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-3a-d1-ii-2",
+   "date": "2026-11-19",
+   "away": "tatum",
+   "home": "whitney",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-3a-d1-ii-3",
+   "date": "2026-11-19",
+   "away": "pilot-point",
+   "home": "malakoff",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-3a-d1-iii-2",
+   "date": "2026-11-20",
+   "away": "cameron-yoe",
+   "home": "orangefield",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-3a-d1-iii-3",
+   "date": "2026-11-19",
+   "away": "palestine-westwood",
+   "home": "columbus",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-3a-d2-i-1",
+   "date": "2026-11-19",
+   "away": "merkel",
+   "home": "canadian",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-3a-d2-i-2",
+   "date": "2026-11-19",
+   "away": "holliday",
+   "home": "idalou",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-3a-d2-iii-1",
+   "date": "2026-11-20",
+   "away": "buffalo",
+   "home": "arp",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-3a-d2-iii-2",
+   "date": "2026-11-19",
+   "away": "hardin",
+   "home": "jefferson",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-3a-d2-iv-4",
+   "date": "2026-11-21",
+   "away": "boling",
+   "home": "george-west",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-4a-d1-i-1",
+   "date": "2026-11-21",
+   "away": "decatur",
+   "home": "el-paso-andress",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-4a-d1-i-2",
+   "date": "2026-11-19",
+   "away": "lake-dallas",
+   "home": "canyon-randall",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-4a-d1-i-3",
+   "date": "2026-11-19",
+   "away": "canyon-west-plains",
+   "home": "springtown",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-4a-d1-i-4",
+   "date": "2026-11-19",
+   "away": "canyon",
+   "home": "aubrey",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-4a-d1-ii-2",
+   "date": "2026-11-20",
+   "away": "paris",
+   "home": "dallas-lincoln",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-4a-d1-iii-3",
+   "date": "2026-11-21",
+   "away": "huffman-hargrave",
+   "home": "bay-city",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-4a-d1-iv-4",
+   "date": "2026-11-20",
+   "away": "la-vernia",
+   "home": "corpus-christi-tuloso-midway",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-4a-d2-i-1",
+   "date": "2026-11-19",
+   "away": "graham",
+   "home": "pecos",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-4a-d2-i-2",
+   "date": "2026-11-19",
+   "away": "mineral-wells",
+   "home": "seminole",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-4a-d2-i-3",
+   "date": "2026-11-19",
+   "away": "monahans",
+   "home": "lubbock-cooper-liberty",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-4a-d2-ii-1",
+   "date": "2026-11-19",
+   "away": "carthage",
+   "home": "glen-rose",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-4a-d2-ii-3",
+   "date": "2026-11-20",
+   "away": "krum",
+   "home": "sunnyvale",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-4a-d2-iii-1",
+   "date": "2026-11-20",
+   "away": "la-marque",
+   "home": "canton",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-4a-d2-iii-2",
+   "date": "2026-11-20",
+   "away": "hitchcock",
+   "home": "west-orange-stark",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-4a-d2-iii-3",
+   "date": "2026-11-20",
+   "away": "madisonville",
+   "home": "houston-yates",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-4a-d2-iii-4",
+   "date": "2026-11-20",
+   "away": "hamshire-fannett",
+   "home": "bellville",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-4a-d2-iv-1",
+   "date": "2026-11-20",
+   "away": "geronimo-navarro",
+   "home": "waco-la-vega",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-4a-d2-iv-2",
+   "date": "2026-11-19",
+   "away": "kingsville-king",
+   "home": "wimberley",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-4a-d2-iv-3",
+   "date": "2026-11-20",
+   "away": "brownwood",
+   "home": "cuero",
+   "season": 2026
+  },
+  {
+   "id": "2026-area-4a-d2-iv-4",
+   "date": "2026-11-20",
+   "away": "robinson",
+   "home": "rockport-fulton",
+   "season": 2026
+  },
+  {
+   "id": "2026-bi-district-2a-d1-ii-2",
+   "date": "2026-11-13",
+   "away": "johnson-city-lbj",
+   "home": "bosqueville",
+   "season": 2026
+  },
+  {
+   "id": "2026-bi-district-2a-d1-ii-4",
+   "date": "2026-11-13",
+   "away": "valley-mills",
+   "home": "san-saba",
+   "season": 2026
+  },
+  {
+   "id": "2026-bi-district-2a-d1-iii-2",
+   "date": "2026-11-13",
+   "away": "waskom",
+   "home": "shelbyville",
+   "season": 2026
+  },
+  {
+   "id": "2026-bi-district-2a-d1-iv-1",
+   "date": "2026-11-12",
+   "away": "groveton",
+   "home": "thorndale",
+   "season": 2026
+  },
+  {
+   "id": "2026-bi-district-2a-d2-i-3",
+   "date": "2026-11-12",
+   "away": "ropes",
+   "home": "vega",
+   "season": 2026
+  },
+  {
+   "id": "2026-bi-district-2a-d2-ii-6",
+   "date": "2026-11-13",
+   "away": "clarendon",
+   "home": "haskell",
+   "season": 2026
+  },
+  {
+   "id": "2026-bi-district-2a-d2-iv-8",
+   "date": "2026-11-14",
+   "away": "brackettville-brackett",
+   "home": "chilton",
+   "season": 2026
+  },
+  {
+   "id": "2026-bi-district-3a-d1-i-1",
+   "date": "2026-11-12",
+   "away": "odessa-compass-academy",
+   "home": "shallowater",
+   "season": 2026
+  },
+  {
+   "id": "2026-bi-district-3a-d1-i-2",
+   "date": "2026-11-13",
+   "away": "early",
+   "home": "peaster",
+   "season": 2026
+  },
+  {
+   "id": "2026-bi-district-3a-d1-i-4",
+   "date": "2026-11-13",
+   "away": "vernon",
+   "home": "ingram-moore",
+   "season": 2026
+  },
+  {
+   "id": "2026-bi-district-3a-d1-i-7",
+   "date": "2026-11-13",
+   "away": "llano",
+   "home": "paradise",
+   "season": 2026
+  },
+  {
+   "id": "2026-bi-district-3a-d1-iv-3",
+   "date": "2026-11-13",
+   "away": "universal-city-randolph",
+   "home": "devine",
+   "season": 2026
+  },
+  {
+   "id": "2026-bi-district-3a-d1-iv-6",
+   "date": "2026-11-13",
+   "away": "hallettsville",
+   "home": "jourdanton",
+   "season": 2026
+  },
+  {
+   "id": "2026-bi-district-3a-d2-i-1",
+   "date": "2026-11-12",
+   "away": "muleshoe",
+   "home": "canadian",
+   "season": 2026
+  },
+  {
+   "id": "2026-bi-district-3a-d2-i-6",
+   "date": "2026-11-13",
+   "away": "friona",
+   "home": "slaton",
+   "season": 2026
+  },
+  {
+   "id": "2026-bi-district-3a-d2-ii-5",
+   "date": "2026-11-13",
+   "away": "bells",
+   "home": "lone-oak",
+   "season": 2026
+  },
+  {
+   "id": "2026-bi-district-3a-d2-ii-6",
+   "date": "2026-11-13",
+   "away": "dallas-madison",
+   "home": "hamilton",
+   "season": 2026
+  },
+  {
+   "id": "2026-bi-district-3a-d2-ii-8",
+   "date": "2026-11-13",
+   "away": "scurry-rosser",
+   "home": "tolar",
+   "season": 2026
+  },
+  {
+   "id": "2026-bi-district-4a-d1-i-6",
+   "date": "2026-11-12",
+   "away": "el-paso-ysleta",
+   "home": "canyon-west-plains",
+   "season": 2026
+  },
+  {
+   "id": "2026-bi-district-4a-d1-i-8",
+   "date": "2026-11-12",
+   "away": "canyon",
+   "home": "el-paso-riverside",
+   "season": 2026
+  },
+  {
+   "id": "2026-bi-district-4a-d1-iii-2",
+   "date": "2026-11-13",
+   "away": "el-campo",
+   "home": "jarrell",
+   "season": 2026
+  },
+  {
+   "id": "2026-bi-district-4a-d1-iii-4",
+   "date": "2026-11-13",
+   "away": "china-spring",
+   "home": "sealy",
+   "season": 2026
+  },
+  {
+   "id": "2026-bi-district-4a-d1-iii-5",
+   "date": "2026-11-13",
+   "away": "lampasas",
+   "home": "bay-city",
+   "season": 2026
+  },
+  {
+   "id": "2026-bi-district-4a-d2-i-1",
+   "date": "2026-11-13",
+   "away": "pecos",
+   "home": "el-paso-irvin",
+   "season": 2026
+  },
+  {
+   "id": "2026-bi-district-4a-d2-i-2",
+   "date": "2026-11-13",
+   "away": "lubbock-estacado",
+   "home": "graham",
+   "season": 2026
+  },
+  {
+   "id": "2026-bi-district-4a-d2-i-3",
+   "date": "2026-11-12",
+   "away": "el-paso-bowie",
+   "home": "seminole",
+   "season": 2026
+  },
+  {
+   "id": "2026-bi-district-4a-d2-i-4",
+   "date": "2026-11-13",
+   "away": "levelland",
+   "home": "mineral-wells",
+   "season": 2026
+  },
+  {
+   "id": "2026-bi-district-4a-d2-i-5",
+   "date": "2026-11-13",
+   "away": "burkburnett",
+   "home": "lubbock-cooper-liberty",
+   "season": 2026
+  },
+  {
+   "id": "2026-bi-district-4a-d2-i-6",
+   "date": "2026-11-12",
+   "away": "clint",
+   "home": "monahans",
+   "season": 2026
+  },
+  {
+   "id": "2026-bi-district-4a-d2-i-7",
+   "date": "2026-11-12",
+   "away": "perryton",
+   "home": "brock",
+   "season": 2026
+  },
+  {
+   "id": "2026-bi-district-4a-d2-i-8",
+   "date": "2026-11-13",
+   "away": "big-spring",
+   "home": "clint-mountain-view",
+   "season": 2026
+  },
+  {
+   "id": "2026-bi-district-4a-d2-ii-1",
+   "date": "2026-11-12",
+   "away": "ponder",
+   "home": "glen-rose",
+   "season": 2026
+  },
+  {
+   "id": "2026-bi-district-4a-d2-ii-2",
+   "date": "2026-11-12",
+   "away": "quinlan-ford",
+   "home": "carthage",
+   "season": 2026
+  },
+  {
+   "id": "2026-bi-district-4a-d2-ii-3",
+   "date": "2026-11-12",
+   "away": "venus",
+   "home": "van-alstyne",
+   "season": 2026
+  },
+  {
+   "id": "2026-bi-district-4a-d2-ii-4",
+   "date": "2026-11-12",
+   "away": "texarkana-pleasant-grove",
+   "home": "farmersville",
+   "season": 2026
+  },
+  {
+   "id": "2026-bi-district-4a-d2-ii-5",
+   "date": "2026-11-13",
+   "away": "pittsburg",
+   "home": "sunnyvale",
+   "season": 2026
+  },
+  {
+   "id": "2026-bi-district-4a-d2-ii-6",
+   "date": "2026-11-13",
+   "away": "kemp",
+   "home": "krum",
+   "season": 2026
+  },
+  {
+   "id": "2026-bi-district-4a-d2-ii-7",
+   "date": "2026-11-13",
+   "away": "paris-north-lamar",
+   "home": "gilmer",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-final-2a-d1-i-1",
+   "date": "2026-12-04",
+   "away": "panhandle",
+   "home": "spearman",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-final-2a-d1-ii-1",
+   "date": "2026-12-04",
+   "away": "mason",
+   "home": "muenster",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-final-2a-d1-iii-1",
+   "date": "2026-12-04",
+   "away": "price-carlisle",
+   "home": "san-augustine",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-final-2a-d1-iv-1",
+   "date": "2026-12-03",
+   "away": "thorndale",
+   "home": "shiner",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-final-2a-d2-i-1",
+   "date": "2026-12-03",
+   "away": "gruver",
+   "home": "wink",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-final-2a-d2-ii-1",
+   "date": "2026-12-04",
+   "away": "windthorst",
+   "home": "santo",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-final-2a-d2-iii-1",
+   "date": "2026-12-03",
+   "away": "collinsville",
+   "home": "lindsay",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-final-2a-d2-iv-1",
+   "date": "2026-12-04",
+   "away": "bremond",
+   "home": "la-villa",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-final-3a-d1-i-1",
+   "date": "2026-12-04",
+   "away": "peaster",
+   "home": "wall",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-final-3a-d1-ii-1",
+   "date": "2026-12-04",
+   "away": "gunter",
+   "home": "atlanta",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-final-3a-d1-iii-1",
+   "date": "2026-12-04",
+   "away": "lorena",
+   "home": "columbus",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-final-3a-d1-iv-1",
+   "date": "2026-12-04",
+   "away": "yoakum",
+   "home": "hallettsville",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-final-3a-d2-i-1",
+   "date": "2026-12-04",
+   "away": "canadian",
+   "home": "jacksboro",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-final-3a-d2-ii-1",
+   "date": "2026-12-04",
+   "away": "maypearl",
+   "home": "bells",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-final-3a-d2-iii-1",
+   "date": "2026-12-04",
+   "away": "jefferson",
+   "home": "newton",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-final-3a-d2-iv-1",
+   "date": "2026-12-04",
+   "away": "east-bernard",
+   "home": "poth",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-final-4a-d1-i-1",
+   "date": "2026-12-04",
+   "away": "decatur",
+   "home": "springtown",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-final-4a-d1-ii-1",
+   "date": "2026-12-04",
+   "away": "longview-pine-tree",
+   "home": "lindale",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-final-4a-d1-iii-1",
+   "date": "2026-12-04",
+   "away": "stafford",
+   "home": "stephenville",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-final-4a-d1-iv-1",
+   "date": "2026-12-05",
+   "away": "comal-davenport",
+   "home": "corpus-christi-calallen",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-final-4a-d2-i-1",
+   "date": "2026-12-04",
+   "away": "graham",
+   "home": "brock",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-final-4a-d2-ii-1",
+   "date": "2026-12-04",
+   "away": "carthage",
+   "home": "gilmer",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-final-4a-d2-iii-1",
+   "date": "2026-12-04",
+   "away": "madisonville",
+   "home": "west-orange-stark",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-final-4a-d2-iv-1",
+   "date": "2026-12-04",
+   "away": "wimberley",
+   "home": "robinson",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-semifinal-2a-d1-ii-1",
+   "date": "2026-11-27",
+   "away": "muenster",
+   "home": "cisco",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-semifinal-2a-d1-ii-2",
+   "date": "2026-11-27",
+   "away": "mason",
+   "home": "de-leon",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-semifinal-2a-d1-iii-1",
+   "date": "2026-11-27",
+   "away": "cooper",
+   "home": "price-carlisle",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-semifinal-2a-d2-i-2",
+   "date": "2026-11-27",
+   "away": "roscoe",
+   "home": "wink",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-semifinal-2a-d2-ii-1",
+   "date": "2026-11-27",
+   "away": "wellington",
+   "home": "windthorst",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-semifinal-2a-d2-ii-2",
+   "date": "2026-11-27",
+   "away": "goldthwaite",
+   "home": "santo",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-semifinal-2a-d2-iii-2",
+   "date": "2026-11-27",
+   "away": "overton",
+   "home": "lindsay",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-semifinal-2a-d2-iv-1",
+   "date": "2026-11-27",
+   "away": "bremond",
+   "home": "junction",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-semifinal-2a-d2-iv-2",
+   "date": "2026-11-27",
+   "away": "falls-city",
+   "home": "la-villa",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-semifinal-3a-d1-i-2",
+   "date": "2026-11-27",
+   "away": "wall",
+   "home": "paradise",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-semifinal-3a-d1-ii-2",
+   "date": "2026-11-27",
+   "away": "malakoff",
+   "home": "atlanta",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-semifinal-3a-d1-iii-1",
+   "date": "2026-11-27",
+   "away": "lorena",
+   "home": "cameron-yoe",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-semifinal-3a-d1-iii-2",
+   "date": "2026-11-27",
+   "away": "columbus",
+   "home": "franklin",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-semifinal-3a-d1-iv-1",
+   "date": "2026-11-27",
+   "away": "yoakum",
+   "home": "devine",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-semifinal-3a-d1-iv-2",
+   "date": "2026-11-27",
+   "away": "hallettsville",
+   "home": "san-diego",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-semifinal-3a-d2-i-1",
+   "date": "2026-11-27",
+   "away": "canadian",
+   "home": "idalou",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-semifinal-3a-d2-ii-1",
+   "date": "2026-11-27",
+   "away": "millsap",
+   "home": "maypearl",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-semifinal-3a-d2-iii-2",
+   "date": "2026-11-27",
+   "away": "new-london-west-rusk",
+   "home": "newton",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-semifinal-3a-d2-iv-1",
+   "date": "2026-11-27",
+   "away": "blanco",
+   "home": "east-bernard",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-semifinal-3a-d2-iv-2",
+   "date": "2026-11-28",
+   "away": "poth",
+   "home": "boling",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-semifinal-4a-d1-i-1",
+   "date": "2026-11-27",
+   "away": "decatur",
+   "home": "canyon-randall",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-semifinal-4a-d1-i-2",
+   "date": "2026-11-27",
+   "away": "springtown",
+   "home": "canyon",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-semifinal-4a-d1-ii-1",
+   "date": "2026-11-27",
+   "away": "longview-pine-tree",
+   "home": "paris",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-semifinal-4a-d1-ii-2",
+   "date": "2026-11-27",
+   "away": "henderson",
+   "home": "lindale",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-semifinal-4a-d1-iii-1",
+   "date": "2026-11-27",
+   "away": "stafford",
+   "home": "el-campo",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-semifinal-4a-d1-iv-2",
+   "date": "2026-11-28",
+   "away": "corpus-christi-calallen",
+   "home": "la-vernia",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-semifinal-4a-d2-i-1",
+   "date": "2026-11-27",
+   "away": "graham",
+   "home": "seminole",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-semifinal-4a-d2-ii-1",
+   "date": "2026-11-27",
+   "away": "carthage",
+   "home": "van-alstyne",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-semifinal-4a-d2-ii-2",
+   "date": "2026-11-27",
+   "away": "sunnyvale",
+   "home": "gilmer",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-semifinal-4a-d2-iii-1",
+   "date": "2026-11-27",
+   "away": "la-marque",
+   "home": "west-orange-stark",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-semifinal-4a-d2-iii-2",
+   "date": "2026-11-27",
+   "away": "madisonville",
+   "home": "hamshire-fannett",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-semifinal-4a-d2-iv-1",
+   "date": "2026-11-27",
+   "away": "wimberley",
+   "home": "waco-la-vega",
+   "season": 2026
+  },
+  {
+   "id": "2026-regional-semifinal-4a-d2-iv-2",
+   "date": "2026-11-27",
+   "away": "brownwood",
+   "home": "robinson",
+   "season": 2026
+  },
+  {
+   "id": "abilene-tlca-at-cisco-2026-week-9",
+   "date": "2026-10-23",
+   "away": "abilene-texas-leadership",
+   "home": "cisco",
+   "season": 2026
+  },
+  {
+   "id": "abilene-tlca-at-de-leon-2026-week-10",
+   "date": "2026-10-30",
+   "away": "abilene-texas-leadership",
+   "home": "de-leon",
+   "season": 2026
+  },
+  {
+   "id": "albany-at-de-leon-2026-week-3",
+   "date": "2026-09-11",
+   "away": "albany",
+   "home": "de-leon",
+   "season": 2026
+  },
+  {
+   "id": "albany-at-winters-2026-week-9",
+   "date": "2026-10-23",
+   "away": "albany",
+   "home": "winters",
+   "season": 2026
+  },
+  {
+   "id": "anson-at-cisco-2026-week-7",
+   "date": "2026-10-09",
+   "away": "anson",
+   "home": "cisco",
+   "season": 2026
+  },
+  {
+   "id": "breckenridge-at-cisco-2026-week-3",
+   "date": "2026-09-11",
+   "away": "breckenridge",
+   "home": "cisco",
+   "season": 2026
+  },
+  {
+   "id": "breckenridge-at-holliday-2026-week-9",
+   "date": "2026-10-23",
+   "away": "breckenridge",
+   "home": "holliday",
+   "season": 2026
+  },
+  {
+   "id": "cisco-at-clyde-2026-week-1",
+   "date": "2026-08-28",
+   "away": "cisco",
+   "home": "clyde",
+   "season": 2026
+  },
+  {
+   "id": "cisco-at-hawley-2026-week-8",
+   "date": "2026-10-16",
+   "away": "cisco",
+   "home": "hawley",
+   "season": 2026
+  },
+  {
+   "id": "cisco-at-hico-2026-week-10",
+   "date": "2026-10-30",
+   "away": "cisco",
+   "home": "hico",
+   "season": 2026
+  },
+  {
+   "id": "cisco-at-stamford-2026-week-4",
+   "date": "2026-09-18",
+   "away": "cisco",
+   "home": "stamford",
+   "season": 2026
+  },
+  {
+   "id": "cisco-vs-nocona-2026-bi-district",
+   "date": "2026-11-12",
+   "away": "nocona",
+   "home": "cisco",
+   "season": 2026
+  },
+  {
+   "id": "city-view-at-breckenridge-2026-week-7",
+   "date": "2026-10-09",
+   "away": "city-view",
+   "home": "breckenridge",
+   "season": 2026
+  },
+  {
+   "id": "city-view-at-merkel-2026-week-9",
+   "date": "2026-10-23",
+   "away": "city-view",
+   "home": "merkel",
+   "season": 2026
+  },
+  {
+   "id": "comanche-at-cisco-2026-week-2",
+   "date": "2026-09-04",
+   "away": "comanche",
+   "home": "cisco",
+   "season": 2026
+  },
+  {
+   "id": "de-leon-at-anson-2026-week-9",
+   "date": "2026-10-23",
+   "away": "de-leon",
+   "home": "anson",
+   "season": 2026
+  },
+  {
+   "id": "de-leon-at-cisco-2026-week-11",
+   "date": "2026-11-06",
+   "away": "de-leon",
+   "home": "cisco",
+   "season": 2026
+  },
+  {
+   "id": "de-leon-at-goldthwaite-2026-week-4",
+   "date": "2026-09-18",
+   "away": "de-leon",
+   "home": "goldthwaite",
+   "season": 2026
+  },
+  {
+   "id": "de-leon-at-hawley-2026-week-7",
+   "date": "2026-10-09",
+   "away": "de-leon",
+   "home": "hawley",
+   "season": 2026
+  },
+  {
+   "id": "de-leon-at-stamford-2026-week-2",
+   "date": "2026-09-04",
+   "away": "de-leon",
+   "home": "stamford",
+   "season": 2026
+  },
+  {
+   "id": "de-leon-vs-alvord-2026-bi-district",
+   "date": "2026-11-13",
+   "away": "alvord",
+   "home": "de-leon",
+   "season": 2026
+  },
+  {
+   "id": "dublin-at-clifton-2026-week-9",
+   "date": "2026-10-23",
+   "away": "dublin",
+   "home": "clifton",
+   "season": 2026
+  },
+  {
+   "id": "early-at-de-leon-2026-week-5",
+   "date": "2026-09-25",
+   "away": "early",
+   "home": "de-leon",
+   "season": 2026
+  },
+  {
+   "id": "frost-at-meridian-2026-week-9",
+   "date": "2026-10-23",
+   "away": "frost",
+   "home": "meridian",
+   "season": 2026
+  },
+  {
+   "id": "hawley-at-abilene-tlca-2026-week-11",
+   "date": "2026-11-05",
+   "away": "hawley",
+   "home": "abilene-texas-leadership",
+   "season": 2026
+  },
+  {
+   "id": "henrietta-at-jacksboro-2026-week-9",
+   "date": "2026-10-23",
+   "away": "henrietta",
+   "home": "jacksboro",
+   "season": 2026
+  },
+  {
+   "id": "hico-at-anson-2026-week-11",
+   "date": "2026-11-06",
+   "away": "hico",
+   "home": "anson",
+   "season": 2026
+  },
+  {
+   "id": "hico-at-de-leon-2026-week-8",
+   "date": "2026-10-16",
+   "away": "hico",
+   "home": "de-leon",
+   "season": 2026
+  },
+  {
+   "id": "holliday-at-whitesboro-2026-week-5",
+   "date": "2026-09-25",
+   "away": "holliday",
+   "home": "whitesboro",
+   "season": 2026
+  },
+  {
+   "id": "hubbard-at-frost-2026-week-8",
+   "date": "2026-10-16",
+   "away": "hubbard",
+   "home": "frost",
+   "season": 2026
+  },
+  {
+   "id": "jacksboro-at-cisco-2026-week-5",
+   "date": "2026-09-25",
+   "away": "jacksboro",
+   "home": "cisco",
+   "season": 2026
+  },
+  {
+   "id": "lampasas-at-burnet-2026-week-9",
+   "date": "2026-10-23",
+   "away": "lampasas",
+   "home": "burnet",
+   "season": 2026
+  },
+  {
+   "id": "marble-falls-at-china-spring-2026-week-9",
+   "date": "2026-10-23",
+   "away": "marble-falls",
+   "home": "china-spring",
+   "season": 2026
+  },
+  {
+   "id": "merkel-at-henrietta-2026-week-8",
+   "date": "2026-10-16",
+   "away": "merkel",
+   "home": "henrietta",
+   "season": 2026
+  },
+  {
+   "id": "millsap-at-rio-vista-2026-week-8",
+   "date": "2026-10-16",
+   "away": "millsap",
+   "home": "rio-vista",
+   "season": 2026
+  },
+  {
+   "id": "san-saba-at-de-leon-2026-week-1",
+   "date": "2026-08-28",
+   "away": "san-saba",
+   "home": "de-leon",
+   "season": 2026
+  },
+  {
+   "id": "stephenville-vs-navasota-2026-bi-district",
+   "date": "2026-11-13",
+   "away": "navasota",
+   "home": "stephenville",
+   "season": 2026
+  },
+  {
+   "id": "tioga-vs-anson-2026-bi-district",
+   "date": "2026-11-13",
+   "away": "anson",
+   "home": "tioga",
+   "season": 2026
+  }
+ ],
+ "reports": [
+  {
+   "game": "san-saba-at-de-leon-2026-week-1",
+   "source": "dl-schedule",
+   "teams": [
+    [
+     "de-leon",
+     40
+    ],
+    [
+     "san-saba",
+     7
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "de-leon-at-stamford-2026-week-2",
+   "source": "dl-schedule",
+   "teams": [
+    [
+     "de-leon",
+     57
+    ],
+    [
+     "stamford",
+     7
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "albany-at-de-leon-2026-week-3",
+   "source": "dl-schedule",
+   "teams": [
+    [
+     "de-leon",
+     42
+    ],
+    [
+     "albany",
+     7
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "de-leon-at-goldthwaite-2026-week-4",
+   "source": "dl-schedule",
+   "teams": [
+    [
+     "de-leon",
+     13
+    ],
+    [
+     "goldthwaite",
+     24
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "early-at-de-leon-2026-week-5",
+   "source": "dl-schedule",
+   "teams": [
+    [
+     "de-leon",
+     51
+    ],
+    [
+     "early",
+     21
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "de-leon-at-hawley-2026-week-7",
+   "source": "dl-schedule",
+   "teams": [
+    [
+     "de-leon",
+     35
+    ],
+    [
+     "hawley",
+     13
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "hico-at-de-leon-2026-week-8",
+   "source": "dl-schedule",
+   "teams": [
+    [
+     "de-leon",
+     49
+    ],
+    [
+     "hico",
+     7
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "de-leon-at-anson-2026-week-9",
+   "source": "dl-schedule",
+   "teams": [
+    [
+     "de-leon",
+     45
+    ],
+    [
+     "anson",
+     21
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "abilene-tlca-at-de-leon-2026-week-10",
+   "source": "dl-schedule",
+   "teams": [
+    [
+     "de-leon",
+     68
+    ],
+    [
+     "abilene-texas-leadership",
+     0
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "de-leon-at-cisco-2026-week-11",
+   "source": "dl-schedule",
+   "teams": [
+    [
+     "de-leon",
+     20
+    ],
+    [
+     "cisco",
+     37
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "de-leon-vs-alvord-2026-bi-district",
+   "source": "dl-schedule",
+   "teams": [
+    [
+     "de-leon",
+     40
+    ],
+    [
+     "alvord",
+     24
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-area-2a-d1-ii-4",
+   "source": "dl-schedule",
+   "teams": [
+    [
+     "de-leon",
+     28
+    ],
+    [
+     "axtell",
+     16
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-semifinal-2a-d1-ii-2",
+   "source": "dl-schedule",
+   "teams": [
+    [
+     "de-leon",
+     6
+    ],
+    [
+     "mason",
+     28
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "cisco-at-clyde-2026-week-1",
+   "source": "cisco-schedule",
+   "teams": [
+    [
+     "cisco",
+     24
+    ],
+    [
+     "clyde",
+     27
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "comanche-at-cisco-2026-week-2",
+   "source": "cisco-schedule",
+   "teams": [
+    [
+     "cisco",
+     38
+    ],
+    [
+     "comanche",
+     6
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "breckenridge-at-cisco-2026-week-3",
+   "source": "cisco-schedule",
+   "teams": [
+    [
+     "cisco",
+     42
+    ],
+    [
+     "breckenridge",
+     6
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "cisco-at-stamford-2026-week-4",
+   "source": "cisco-schedule",
+   "teams": [
+    [
+     "cisco",
+     7
+    ],
+    [
+     "stamford",
+     27
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "jacksboro-at-cisco-2026-week-5",
+   "source": "cisco-schedule",
+   "teams": [
+    [
+     "cisco",
+     49
+    ],
+    [
+     "jacksboro",
+     42
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "anson-at-cisco-2026-week-7",
+   "source": "cisco-schedule",
+   "teams": [
+    [
+     "cisco",
+     58
+    ],
+    [
+     "anson",
+     6
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "cisco-at-hawley-2026-week-8",
+   "source": "cisco-schedule",
+   "teams": [
+    [
+     "cisco",
+     31
+    ],
+    [
+     "hawley",
+     35
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "abilene-tlca-at-cisco-2026-week-9",
+   "source": "cisco-schedule",
+   "teams": [
+    [
+     "cisco",
+     78
+    ],
+    [
+     "abilene-texas-leadership",
+     0
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "cisco-at-hico-2026-week-10",
+   "source": "cisco-schedule",
+   "teams": [
+    [
+     "cisco",
+     21
+    ],
+    [
+     "hico",
+     14
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "de-leon-at-cisco-2026-week-11",
+   "source": "cisco-schedule",
+   "teams": [
+    [
+     "cisco",
+     37
+    ],
+    [
+     "de-leon",
+     20
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "cisco-vs-nocona-2026-bi-district",
+   "source": "cisco-schedule",
+   "teams": [
+    [
+     "cisco",
+     76
+    ],
+    [
+     "nocona",
+     6
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-area-2a-d1-ii-1",
+   "source": "cisco-schedule",
+   "teams": [
+    [
+     "cisco",
+     35
+    ],
+    [
+     "johnson-city-lbj",
+     34
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-semifinal-2a-d1-ii-1",
+   "source": "cisco-schedule",
+   "teams": [
+    [
+     "cisco",
+     35
+    ],
+    [
+     "muenster",
+     45
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-2a-d1-ii-1",
+   "source": "mp-friday",
+   "teams": [
+    [
+     "muenster",
+     55
+    ],
+    [
+     "mason",
+     48
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-2a-d1-ii-1",
+   "source": "chron",
+   "teams": [
+    [
+     "muenster",
+     55
+    ],
+    [
+     "mason",
+     48
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-2a-d2-ii-1",
+   "source": "mp-friday",
+   "teams": [
+    [
+     "windthorst",
+     56
+    ],
+    [
+     "santo",
+     27
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-2a-d2-ii-1",
+   "source": "chron",
+   "teams": [
+    [
+     "windthorst",
+     56
+    ],
+    [
+     "santo",
+     27
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-2a-d1-i-1",
+   "source": "mp-friday",
+   "teams": [
+    [
+     "panhandle",
+     56
+    ],
+    [
+     "spearman",
+     7
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-2a-d1-i-1",
+   "source": "chron",
+   "teams": [
+    [
+     "panhandle",
+     56
+    ],
+    [
+     "spearman",
+     7
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-2a-d1-iii-1",
+   "source": "mp-friday",
+   "teams": [
+    [
+     "san-augustine",
+     40
+    ],
+    [
+     "price-carlisle",
+     35
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-2a-d1-iii-1",
+   "source": "chron",
+   "teams": [
+    [
+     "san-augustine",
+     40
+    ],
+    [
+     "price-carlisle",
+     35
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-2a-d2-iv-1",
+   "source": "mp-friday",
+   "teams": [
+    [
+     "bremond",
+     40
+    ],
+    [
+     "la-villa",
+     0
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-2a-d2-iv-1",
+   "source": "chron",
+   "teams": [
+    [
+     "bremond",
+     40
+    ],
+    [
+     "la-villa",
+     0
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-3a-d1-i-1",
+   "source": "mp-friday",
+   "teams": [
+    [
+     "wall",
+     31
+    ],
+    [
+     "peaster",
+     10
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-3a-d1-i-1",
+   "source": "chron",
+   "teams": [
+    [
+     "wall",
+     31
+    ],
+    [
+     "peaster",
+     10
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-3a-d1-ii-1",
+   "source": "mp-friday",
+   "teams": [
+    [
+     "gunter",
+     34
+    ],
+    [
+     "atlanta",
+     17
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-3a-d1-ii-1",
+   "source": "chron",
+   "teams": [
+    [
+     "gunter",
+     34
+    ],
+    [
+     "atlanta",
+     17
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-3a-d1-iii-1",
+   "source": "mp-friday",
+   "teams": [
+    [
+     "columbus",
+     49
+    ],
+    [
+     "lorena",
+     21
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-3a-d1-iii-1",
+   "source": "chron",
+   "teams": [
+    [
+     "columbus",
+     49
+    ],
+    [
+     "loraine",
+     21
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-3a-d1-iv-1",
+   "source": "mp-friday",
+   "teams": [
+    [
+     "yoakum",
+     51
+    ],
+    [
+     "hallettsville",
+     21
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-3a-d1-iv-1",
+   "source": "chron",
+   "teams": [
+    [
+     "yoakum",
+     51
+    ],
+    [
+     "hallettsville",
+     21
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-3a-d2-i-1",
+   "source": "mp-friday",
+   "teams": [
+    [
+     "canadian",
+     35
+    ],
+    [
+     "jacksboro",
+     34
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-3a-d2-i-1",
+   "source": "chron",
+   "teams": [
+    [
+     "canadian",
+     35
+    ],
+    [
+     "jacksboro",
+     34
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-3a-d2-ii-1",
+   "source": "mp-friday",
+   "teams": [
+    [
+     "bells",
+     65
+    ],
+    [
+     "maypearl",
+     42
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-3a-d2-ii-1",
+   "source": "chron",
+   "teams": [
+    [
+     "bells",
+     65
+    ],
+    [
+     "maypearl",
+     42
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-3a-d2-iii-1",
+   "source": "mp-friday",
+   "teams": [
+    [
+     "jefferson",
+     33
+    ],
+    [
+     "newton",
+     28
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-3a-d2-iii-1",
+   "source": "chron",
+   "teams": [
+    [
+     "jefferson",
+     33
+    ],
+    [
+     "newton",
+     28
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-3a-d2-iv-1",
+   "source": "mp-friday",
+   "teams": [
+    [
+     "east-bernard",
+     7
+    ],
+    [
+     "poth",
+     3
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-3a-d2-iv-1",
+   "source": "chron",
+   "teams": [
+    [
+     "east-bernard",
+     7
+    ],
+    [
+     "poth",
+     3
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-4a-d1-i-1",
+   "source": "mp-friday",
+   "teams": [
+    [
+     "springtown",
+     56
+    ],
+    [
+     "decatur",
+     42
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-4a-d1-i-1",
+   "source": "chron",
+   "teams": [
+    [
+     "springtown",
+     56
+    ],
+    [
+     "decatur",
+     42
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-4a-d1-ii-1",
+   "source": "mp-friday",
+   "teams": [
+    [
+     "lindale",
+     35
+    ],
+    [
+     "longview-pine-tree",
+     7
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-4a-d1-ii-1",
+   "source": "chron",
+   "teams": [
+    [
+     "lindale",
+     35
+    ],
+    [
+     "longview-pine-tree",
+     7
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-4a-d1-iii-1",
+   "source": "mp-friday",
+   "teams": [
+    [
+     "stephenville",
+     43
+    ],
+    [
+     "stafford",
+     14
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-4a-d1-iii-1",
+   "source": "chron",
+   "teams": [
+    [
+     "stephenville",
+     43
+    ],
+    [
+     "stafford",
+     14
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-4a-d2-i-1",
+   "source": "mp-friday",
+   "teams": [
+    [
+     "brock",
+     34
+    ],
+    [
+     "graham",
+     27
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-4a-d2-i-1",
+   "source": "chron",
+   "teams": [
+    [
+     "brock",
+     34
+    ],
+    [
+     "graham",
+     27
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-4a-d2-ii-1",
+   "source": "mp-friday",
+   "teams": [
+    [
+     "carthage",
+     42
+    ],
+    [
+     "gilmer",
+     35
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-4a-d2-ii-1",
+   "source": "chron",
+   "teams": [
+    [
+     "carthage",
+     42
+    ],
+    [
+     "gilmer",
+     35
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-4a-d2-iii-1",
+   "source": "mp-friday",
+   "teams": [
+    [
+     "west-orange-stark",
+     63
+    ],
+    [
+     "madisonville",
+     0
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-4a-d2-iii-1",
+   "source": "chron",
+   "teams": [
+    [
+     "west-orange-stark",
+     8
+    ],
+    [
+     "madisonville",
+     0
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-4a-d2-iv-1",
+   "source": "mp-friday",
+   "teams": [
+    [
+     "robinson",
+     46
+    ],
+    [
+     "wimberley",
+     29
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-4a-d2-iv-1",
+   "source": "chron",
+   "teams": [
+    [
+     "robinson",
+     46
+    ],
+    [
+     "wimberley",
+     29
+    ]
+   ],
+   "kind": "unproven"
+  },
+  {
+   "game": "2026-regional-final-4a-d2-iii-1",
+   "source": "ap",
+   "teams": [
+    [
+     "west-orange-stark",
+     8
+    ],
+    [
+     "madisonville",
+     0
+    ]
+   ],
+   "kind": "syndicated"
+  },
+  {
+   "game": "albany-at-de-leon-2026-week-3",
+   "source": "bcp-albany",
+   "teams": [
+    [
+     "de-leon",
+     42
+    ],
+    [
+     "albany",
+     7
+    ]
+   ],
+   "kind": "firsthand"
+  },
+  {
+   "game": "albany-at-de-leon-2026-week-3",
+   "source": "mp-albany",
+   "teams": [
+    [
+     "de-leon",
+     42
+    ],
+    [
+     "albany",
+     7
+    ]
+   ],
+   "kind": "firsthand"
+  },
+  {
+   "game": "2026-regional-semifinal-2a-d1-ii-2",
+   "source": "bcp-mason",
+   "teams": [
+    [
+     "de-leon",
+     6
+    ],
+    [
+     "mason",
+     28
+    ]
+   ],
+   "kind": "firsthand"
+  },
+  {
+   "game": "2026-regional-final-4a-d1-iii-1",
+   "source": "bcp-jackets",
+   "teams": [
+    [
+     "stephenville",
+     43
+    ],
+    [
+     "stafford",
+     14
+    ]
+   ],
+   "kind": "firsthand"
+  },
+  {
+   "game": "2026-regional-final-4a-d1-iii-1",
+   "source": "mp-jackets",
+   "teams": [
+    [
+     "stephenville",
+     43
+    ],
+    [
+     "stafford",
+     14
+    ]
+   ],
+   "kind": "firsthand"
+  },
+  {
+   "game": "2026-regional-final-2a-d1-ii-1",
+   "source": "bcp-hornets",
+   "teams": [
+    [
+     "muenster",
+     55
+    ],
+    [
+     "mason",
+     48
+    ]
+   ],
+   "kind": "firsthand"
+  },
+  {
+   "game": "de-leon-at-cisco-2026-week-11",
+   "source": "mp-cisco",
+   "teams": [
+    [
+     "cisco",
+     37
+    ],
+    [
+     "de-leon",
+     20
+    ]
+   ],
+   "kind": "firsthand"
+  },
+  {
+   "game": "de-leon-at-cisco-2026-week-11",
+   "source": "mp-cisco-tab",
+   "teams": [
+    [
+     "cisco",
+     37
+    ],
+    [
+     "de-leon",
+     20
+    ]
+   ],
+   "kind": "firsthand"
+  },
+  {
+   "game": "2026-bi-district-2a-d1-iv-1",
+   "source": "chron-nov12",
+   "kind": "unproven",
+   "teams": [
+    [
+     "thorndale",
+     42
+    ],
+    [
+     "groveton",
+     15
+    ]
+   ],
+   "originalNames": [
+    "Thorndale",
+    "Groveton"
+   ]
+  },
+  {
+   "game": "2026-bi-district-3a-d2-i-1",
+   "source": "chron-nov12",
+   "kind": "unproven",
+   "teams": [
+    [
+     "canadian",
+     63
+    ],
+    [
+     "muleshoe",
+     7
+    ]
+   ],
+   "originalNames": [
+    "Canadian",
+    "Muleshoe"
+   ]
+  },
+  {
+   "game": "2026-bi-district-4a-d2-i-6",
+   "source": "chron-nov12",
+   "kind": "unproven",
+   "teams": [
+    [
+     "monahans",
+     45
+    ],
+    [
+     "clint",
+     0
+    ]
+   ],
+   "originalNames": [
+    "Monahans",
+    "Clint"
+   ]
+  },
+  {
+   "game": "2026-bi-district-4a-d2-i-7",
+   "source": "chron-nov12",
+   "kind": "unproven",
+   "teams": [
+    [
+     "brock",
+     63
+    ],
+    [
+     "perryton",
+     0
+    ]
+   ],
+   "originalNames": [
+    "Brock",
+    "Perryton"
+   ]
+  },
+  {
+   "game": "2026-bi-district-4a-d2-ii-1",
+   "source": "chron-nov12",
+   "kind": "unproven",
+   "teams": [
+    [
+     "glen-rose",
+     21
+    ],
+    [
+     "ponder",
+     14
+    ]
+   ],
+   "originalNames": [
+    "Glen Rose",
+    "Ponder"
+   ]
+  },
+  {
+   "game": "2026-bi-district-4a-d2-ii-2",
+   "source": "chron-nov12",
+   "kind": "unproven",
+   "teams": [
+    [
+     "carthage",
+     56
+    ],
+    [
+     "quinlan-ford",
+     15
+    ]
+   ],
+   "originalNames": [
+    "Carthage",
+    "Quinlan Ford"
+   ]
+  },
+  {
+   "game": "2026-bi-district-4a-d2-ii-3",
+   "source": "chron-nov12",
+   "kind": "unproven",
+   "teams": [
+    [
+     "van-alstyne",
+     71
+    ],
+    [
+     "venus",
+     0
+    ]
+   ],
+   "originalNames": [
+    "Van Alstyne",
+    "Venus"
+   ]
+  },
+  {
+   "game": "2026-bi-district-4a-d2-ii-4",
+   "source": "chron-nov12",
+   "kind": "unproven",
+   "teams": [
+    [
+     "texarkana-pleasant-grove",
+     31
+    ],
+    [
+     "farmersville",
+     13
+    ]
+   ],
+   "originalNames": [
+    "Texarkana Pleasant Grove",
+    "Farmersville"
+   ]
+  },
+  {
+   "game": "cisco-vs-nocona-2026-bi-district",
+   "source": "chron-nov12",
+   "kind": "unproven",
+   "teams": [
+    [
+     "cisco",
+     76
+    ],
+    [
+     "nocona",
+     6
+    ]
+   ],
+   "originalNames": [
+    "Cisco",
+    "Nocona"
+   ]
+  },
+  {
+   "game": "2026-bi-district-2a-d1-ii-4",
+   "source": "chron-nov13",
+   "kind": "unproven",
+   "teams": [
+    [
+     "san-saba",
+     25
+    ],
+    [
+     "valley-mills",
+     7
+    ]
+   ],
+   "originalNames": [
+    "San Saba",
+    "Valley Mills"
+   ]
+  },
+  {
+   "game": "2026-bi-district-2a-d1-iii-2",
+   "source": "chron-nov13",
+   "kind": "unproven",
+   "teams": [
+    [
+     "shelbyville",
+     61
+    ],
+    [
+     "waskom",
+     13
+    ]
+   ],
+   "originalNames": [
+    "Shelbyville",
+    "Waskom"
+   ]
+  },
+  {
+   "game": "2026-bi-district-2a-d2-ii-6",
+   "source": "chron-nov13",
+   "kind": "unproven",
+   "teams": [
+    [
+     "haskell",
+     56
+    ],
+    [
+     "clarendon",
+     12
+    ]
+   ],
+   "originalNames": [
+    "Haskell",
+    "Clarendon"
+   ]
+  },
+  {
+   "game": "2026-bi-district-3a-d1-i-2",
+   "source": "chron-nov13",
+   "kind": "unproven",
+   "teams": [
+    [
+     "peaster",
+     55
+    ],
+    [
+     "early",
+     14
+    ]
+   ],
+   "originalNames": [
+    "Peaster",
+    "Early"
+   ]
+  },
+  {
+   "game": "2026-bi-district-3a-d1-i-4",
+   "source": "chron-nov13",
+   "kind": "unproven",
+   "teams": [
+    [
+     "vernon",
+     37
+    ],
+    [
+     "ingram-moore",
+     16
+    ]
+   ],
+   "originalNames": [
+    "Vernon",
+    "Ingram Moore"
+   ]
+  },
+  {
+   "game": "2026-bi-district-3a-d1-i-7",
+   "source": "chron-nov13",
+   "kind": "unproven",
+   "teams": [
+    [
+     "paradise",
+     52
+    ],
+    [
+     "llano",
+     15
+    ]
+   ],
+   "originalNames": [
+    "Paradise",
+    "Llano"
+   ]
+  },
+  {
+   "game": "2026-bi-district-3a-d1-iv-3",
+   "source": "chron-nov13",
+   "kind": "unproven",
+   "teams": [
+    [
+     "devine",
+     69
+    ],
+    [
+     "universal-city-randolph",
+     21
+    ]
+   ],
+   "originalNames": [
+    "Devine",
+    "Universal City Randolph"
+   ]
+  },
+  {
+   "game": "2026-bi-district-3a-d1-iv-6",
+   "source": "chron-nov13",
+   "kind": "unproven",
+   "teams": [
+    [
+     "hallettsville",
+     35
+    ],
+    [
+     "jourdanton",
+     26
+    ]
+   ],
+   "originalNames": [
+    "Hallettsville",
+    "Jourdanton"
+   ]
+  },
+  {
+   "game": "2026-bi-district-3a-d2-i-6",
+   "source": "chron-nov13",
+   "kind": "unproven",
+   "teams": [
+    [
+     "slaton",
+     49
+    ],
+    [
+     "friona",
+     41
+    ]
+   ],
+   "originalNames": [
+    "Slaton",
+    "Friona"
+   ]
+  },
+  {
+   "game": "2026-bi-district-3a-d2-ii-5",
+   "source": "chron-nov13",
+   "kind": "unproven",
+   "teams": [
+    [
+     "bells",
+     56
+    ],
+    [
+     "lone-oak",
+     21
+    ]
+   ],
+   "originalNames": [
+    "Bells",
+    "Lone Oak"
+   ]
+  },
+  {
+   "game": "2026-bi-district-3a-d2-ii-6",
+   "source": "chron-nov13",
+   "kind": "unproven",
+   "teams": [
+    [
+     "dallas-madison",
+     44
+    ],
+    [
+     "hamilton",
+     28
+    ]
+   ],
+   "originalNames": [
+    "Dallas Madison",
+    "Hamilton"
+   ]
+  },
+  {
+   "game": "2026-bi-district-3a-d2-ii-8",
+   "source": "chron-nov13",
+   "kind": "unproven",
+   "teams": [
+    [
+     "tolar",
+     40
+    ],
+    [
+     "scurry-rosser",
+     7
+    ]
+   ],
+   "originalNames": [
+    "Tolar",
+    "Scurry-Rosser"
+   ]
+  },
+  {
+   "game": "2026-bi-district-4a-d1-iii-2",
+   "source": "chron-nov13",
+   "kind": "unproven",
+   "teams": [
+    [
+     "el-campo",
+     24
+    ],
+    [
+     "jarrell",
+     7
+    ]
+   ],
+   "originalNames": [
+    "El Campo",
+    "Jarrell"
+   ]
+  },
+  {
+   "game": "2026-bi-district-4a-d1-iii-4",
+   "source": "chron-nov13",
+   "kind": "unproven",
+   "teams": [
+    [
+     "china-spring",
+     21
+    ],
+    [
+     "sealy",
+     7
+    ]
+   ],
+   "originalNames": [
+    "China Spring",
+    "Sealy"
+   ]
+  },
+  {
+   "game": "2026-bi-district-4a-d1-iii-5",
+   "source": "chron-nov13",
+   "kind": "unproven",
+   "teams": [
+    [
+     "bay-city",
+     47
+    ],
+    [
+     "lampasas",
+     28
+    ]
+   ],
+   "originalNames": [
+    "Bay City",
+    "Lampasas"
+   ]
+  },
+  {
+   "game": "2026-bi-district-4a-d2-i-2",
+   "source": "chron-nov13",
+   "kind": "unproven",
+   "teams": [
+    [
+     "graham",
+     49
+    ],
+    [
+     "lubbock-estacado",
+     22
+    ]
+   ],
+   "originalNames": [
+    "Graham",
+    "Lubbock Estacado"
+   ]
+  },
+  {
+   "game": "2026-bi-district-4a-d2-i-4",
+   "source": "chron-nov13",
+   "kind": "unproven",
+   "teams": [
+    [
+     "mineral-wells",
+     71
+    ],
+    [
+     "levelland",
+     50
+    ]
+   ],
+   "originalNames": [
+    "Mineral Wells",
+    "Levelland"
+   ]
+  },
+  {
+   "game": "2026-bi-district-4a-d2-i-8",
+   "source": "chron-nov13",
+   "kind": "unproven",
+   "teams": [
+    [
+     "big-spring",
+     28
+    ],
+    [
+     "clint-mountain-view",
+     20
+    ]
+   ],
+   "originalNames": [
+    "Big Spring",
+    "Clint Mountain View"
+   ]
+  },
+  {
+   "game": "2026-bi-district-4a-d2-ii-5",
+   "source": "chron-nov13",
+   "kind": "unproven",
+   "teams": [
+    [
+     "sunnyvale",
+     69
+    ],
+    [
+     "pittsburg",
+     38
+    ]
+   ],
+   "originalNames": [
+    "Sunnyvale",
+    "Pittsburg"
+   ]
+  },
+  {
+   "game": "2026-bi-district-4a-d2-ii-6",
+   "source": "chron-nov13",
+   "kind": "unproven",
+   "teams": [
+    [
+     "krum",
+     72
+    ],
+    [
+     "kemp",
+     14
+    ]
+   ],
+   "originalNames": [
+    "Krum",
+    "Kemp"
+   ]
+  },
+  {
+   "game": "2026-bi-district-4a-d2-ii-7",
+   "source": "chron-nov13",
+   "kind": "unproven",
+   "teams": [
+    [
+     "gilmer",
+     76
+    ],
+    [
+     "paris-north-lamar",
+     6
+    ]
+   ],
+   "originalNames": [
+    "Gilmer",
+    "Paris North Lamar"
+   ]
+  },
+  {
+   "game": "de-leon-vs-alvord-2026-bi-district",
+   "source": "chron-nov13",
+   "kind": "unproven",
+   "teams": [
+    [
+     "de-leon",
+     40
+    ],
+    [
+     "alvord",
+     24
+    ]
+   ],
+   "originalNames": [
+    "De Leon",
+    "Alvord"
+   ]
+  },
+  {
+   "game": "stephenville-vs-navasota-2026-bi-district",
+   "source": "chron-nov13",
+   "kind": "unproven",
+   "teams": [
+    [
+     "stephenville",
+     51
+    ],
+    [
+     "navasota",
+     14
+    ]
+   ],
+   "originalNames": [
+    "Stephenville",
+    "Navasota"
+   ]
+  },
+  {
+   "game": "tioga-vs-anson-2026-bi-district",
+   "source": "chron-nov13",
+   "kind": "unproven",
+   "teams": [
+    [
+     "tioga",
+     61
+    ],
+    [
+     "anson",
+     18
+    ]
+   ],
+   "originalNames": [
+    "Tioga",
+    "Anson"
+   ]
+  },
+  {
+   "game": "2026-area-2a-d1-i-4",
+   "source": "chron-nov19",
+   "kind": "unproven",
+   "teams": [
+    [
+     "spearman",
+     27
+    ],
+    [
+     "new-deal",
+     3
+    ]
+   ],
+   "originalNames": [
+    "Spearman",
+    "New Deal"
+   ]
+  },
+  {
+   "game": "2026-area-2a-d1-ii-4",
+   "source": "chron-nov19",
+   "kind": "unproven",
+   "teams": [
+    [
+     "de-leon",
+     28
+    ],
+    [
+     "axtell",
+     16
+    ]
+   ],
+   "originalNames": [
+    "DeLeon",
+    "Axtell"
+   ]
+  },
+  {
+   "game": "2026-area-2a-d1-iii-2",
+   "source": "chron-nov19",
+   "kind": "unproven",
+   "teams": [
+    [
+     "price-carlisle",
+     35
+    ],
+    [
+     "beckville",
+     12
+    ]
+   ],
+   "originalNames": [
+    "Price Carlisle",
+    "Beckville"
+   ]
+  },
+  {
+   "game": "2026-area-2a-d1-iv-1",
+   "source": "chron-nov19",
+   "kind": "unproven",
+   "teams": [
+    [
+     "thorndale",
+     49
+    ],
+    [
+     "weimar",
+     7
+    ]
+   ],
+   "originalNames": [
+    "Thorndale",
+    "Weimar"
+   ]
+  },
+  {
+   "game": "2026-area-2a-d1-iv-2",
+   "source": "chron-nov19",
+   "kind": "unproven",
+   "teams": [
+    [
+     "ganado",
+     54
+    ],
+    [
+     "jewett-leon",
+     26
+    ]
+   ],
+   "originalNames": [
+    "Ganado",
+    "Jewett Leon"
+   ]
+  },
+  {
+   "game": "2026-area-2a-d1-iv-3",
+   "source": "chron-nov19",
+   "kind": "unproven",
+   "teams": [
+    [
+     "shiner",
+     41
+    ],
+    [
+     "lovelady",
+     12
+    ]
+   ],
+   "originalNames": [
+    "Shiner",
+    "Lovelady"
+   ]
+  },
+  {
+   "game": "2026-area-2a-d2-iii-2",
+   "source": "chron-nov19",
+   "kind": "unproven",
+   "teams": [
+    [
+     "clarksville",
+     56
+    ],
+    [
+     "grapeland",
+     0
+    ]
+   ],
+   "originalNames": [
+    "Clarksville",
+    "Grapeland"
+   ]
+  },
+  {
+   "game": "2026-area-2a-d2-iv-1",
+   "source": "chron-nov19",
+   "kind": "unproven",
+   "teams": [
+    [
+     "bremond",
+     71
+    ],
+    [
+     "three-rivers",
+     21
+    ]
+   ],
+   "originalNames": [
+    "Bremond",
+    "Three Rivers"
+   ]
+  },
+  {
+   "game": "2026-area-3a-d1-i-3",
+   "source": "chron-nov19",
+   "kind": "unproven",
+   "teams": [
+    [
+     "wall",
+     45
+    ],
+    [
+     "sweetwater",
+     28
+    ]
+   ],
+   "originalNames": [
+    "Wall",
+    "Sweetwater"
+   ]
+  },
+  {
+   "game": "2026-area-3a-d1-i-4",
+   "source": "chron-nov19",
+   "kind": "unproven",
+   "teams": [
+    [
+     "paradise",
+     42
+    ],
+    [
+     "bushland",
+     27
+    ]
+   ],
+   "originalNames": [
+    "Paradise",
+    "Bushland"
+   ]
+  },
+  {
+   "game": "2026-area-3a-d1-ii-2",
+   "source": "chron-nov19",
+   "kind": "unproven",
+   "teams": [
+    [
+     "whitney",
+     40
+    ],
+    [
+     "tatum",
+     35
+    ]
+   ],
+   "originalNames": [
+    "Whitney",
+    "Tatum"
+   ]
+  },
+  {
+   "game": "2026-area-3a-d1-ii-3",
+   "source": "chron-nov19",
+   "kind": "unproven",
+   "teams": [
+    [
+     "malakoff",
+     42
+    ],
+    [
+     "pilot-point",
+     7
+    ]
+   ],
+   "originalNames": [
+    "Malakoff",
+    "Pilot Point"
+   ]
+  },
+  {
+   "game": "2026-area-3a-d1-iii-3",
+   "source": "chron-nov19",
+   "kind": "unproven",
+   "teams": [
+    [
+     "columbus",
+     49
+    ],
+    [
+     "palestine-westwood",
+     14
+    ]
+   ],
+   "originalNames": [
+    "Columbus",
+    "Palestine Westwood"
+   ]
+  },
+  {
+   "game": "2026-area-3a-d2-i-1",
+   "source": "chron-nov19",
+   "kind": "unproven",
+   "teams": [
+    [
+     "canadian",
+     62
+    ],
+    [
+     "merkel",
+     0
+    ]
+   ],
+   "originalNames": [
+    "Canadian",
+    "Merkel"
+   ]
+  },
+  {
+   "game": "2026-area-3a-d2-i-2",
+   "source": "chron-nov19",
+   "kind": "unproven",
+   "teams": [
+    [
+     "idalou",
+     42
+    ],
+    [
+     "holliday",
+     40
+    ]
+   ],
+   "originalNames": [
+    "Idalou",
+    "Holliday"
+   ]
+  },
+  {
+   "game": "2026-area-3a-d2-iii-2",
+   "source": "chron-nov19",
+   "kind": "unproven",
+   "teams": [
+    [
+     "jefferson",
+     48
+    ],
+    [
+     "hardin",
+     28
+    ]
+   ],
+   "originalNames": [
+    "Jefferson",
+    "Hardin"
+   ]
+  },
+  {
+   "game": "2026-area-4a-d1-i-2",
+   "source": "chron-nov19",
+   "kind": "unproven",
+   "teams": [
+    [
+     "canyon-randall",
+     30
+    ],
+    [
+     "lake-dallas",
+     27
+    ]
+   ],
+   "originalNames": [
+    "Canyon Randall",
+    "Lake Dallas"
+   ]
+  },
+  {
+   "game": "2026-area-4a-d1-i-4",
+   "source": "chron-nov19",
+   "kind": "unproven",
+   "teams": [
+    [
+     "canyon",
+     39
+    ],
+    [
+     "aubrey",
+     37
+    ]
+   ],
+   "originalNames": [
+    "Canyon",
+    "Aubrey"
+   ]
+  },
+  {
+   "game": "2026-area-4a-d2-i-1",
+   "source": "chron-nov19",
+   "kind": "unproven",
+   "teams": [
+    [
+     "graham",
+     63
+    ],
+    [
+     "pecos",
+     0
+    ]
+   ],
+   "originalNames": [
+    "Graham",
+    "Pecos"
+   ]
+  },
+  {
+   "game": "2026-area-4a-d2-i-2",
+   "source": "chron-nov19",
+   "kind": "unproven",
+   "teams": [
+    [
+     "seminole",
+     45
+    ],
+    [
+     "mineral-wells",
+     34
+    ]
+   ],
+   "originalNames": [
+    "Seminole",
+    "Mineral Wells"
+   ]
+  },
+  {
+   "game": "2026-area-4a-d2-ii-1",
+   "source": "chron-nov19",
+   "kind": "unproven",
+   "teams": [
+    [
+     "carthage",
+     35
+    ],
+    [
+     "glen-rose",
+     7
+    ]
+   ],
+   "originalNames": [
+    "Carthage",
+    "Glen Rose"
+   ]
+  },
+  {
+   "game": "2026-area-2a-d1-iii-4",
+   "source": "chron-nov20",
+   "kind": "unproven",
+   "teams": [
+    [
+     "san-augustine",
+     74
+    ],
+    [
+     "tom-bean",
+     47
+    ]
+   ],
+   "originalNames": [
+    "San Augustine",
+    "Tom Bean"
+   ]
+  },
+  {
+   "game": "2026-area-3a-d1-iii-2",
+   "source": "chron-nov20",
+   "kind": "unproven",
+   "teams": [
+    [
+     "cameron-yoe",
+     50
+    ],
+    [
+     "orangefield",
+     48
+    ]
+   ],
+   "originalNames": [
+    "Cameron Yoe",
+    "Orangefield"
+   ]
+  },
+  {
+   "game": "2026-area-3a-d2-iii-1",
+   "source": "chron-nov20",
+   "kind": "unproven",
+   "teams": [
+    [
+     "arp",
+     54
+    ],
+    [
+     "buffalo",
+     14
+    ]
+   ],
+   "originalNames": [
+    "Arp",
+    "Buffalo"
+   ]
+  },
+  {
+   "game": "2026-area-4a-d1-ii-2",
+   "source": "chron-nov20",
+   "kind": "unproven",
+   "teams": [
+    [
+     "paris",
+     41
+    ],
+    [
+     "dallas-lincoln",
+     26
+    ]
+   ],
+   "originalNames": [
+    "Paris",
+    "Dallas Lincoln"
+   ]
+  },
+  {
+   "game": "2026-area-4a-d2-iii-1",
+   "source": "chron-nov20",
+   "kind": "unproven",
+   "teams": [
+    [
+     "la-marque",
+     44
+    ],
+    [
+     "canton",
+     42
+    ]
+   ],
+   "originalNames": [
+    "La Marque",
+    "Canton"
+   ]
+  },
+  {
+   "game": "2026-area-4a-d2-iii-2",
+   "source": "chron-nov20",
+   "kind": "unproven",
+   "teams": [
+    [
+     "west-orange-stark",
+     20
+    ],
+    [
+     "hitchcock",
+     14
+    ]
+   ],
+   "originalNames": [
+    "West Orange-Stark",
+    "Hitchcock"
+   ]
+  },
+  {
+   "game": "2026-area-4a-d2-iii-4",
+   "source": "chron-nov20",
+   "kind": "unproven",
+   "teams": [
+    [
+     "hamshire-fannett",
+     43
+    ],
+    [
+     "bellville",
+     34
+    ]
+   ],
+   "originalNames": [
+    "Hamshire-Fannett",
+    "Bellville"
+   ]
+  },
+  {
+   "game": "2026-area-4a-d2-iv-3",
+   "source": "chron-nov20",
+   "kind": "unproven",
+   "teams": [
+    [
+     "brownwood",
+     49
+    ],
+    [
+     "cuero",
+     21
+    ]
+   ],
+   "originalNames": [
+    "Brownwood",
+    "Cuero"
+   ]
+  },
+  {
+   "game": "2026-area-4a-d2-iv-4",
+   "source": "chron-nov20",
+   "kind": "unproven",
+   "teams": [
+    [
+     "robinson",
+     31
+    ],
+    [
+     "rockport-fulton",
+     21
+    ]
+   ],
+   "originalNames": [
+    "Robinson",
+    "Rockport-Fulton"
+   ]
+  },
+  {
+   "game": "2026-regional-semifinal-2a-d1-ii-1",
+   "source": "chron-nov27",
+   "kind": "unproven",
+   "teams": [
+    [
+     "muenster",
+     45
+    ],
+    [
+     "cisco",
+     35
+    ]
+   ],
+   "originalNames": [
+    "Muenster",
+    "Cisco"
+   ]
+  },
+  {
+   "game": "2026-regional-semifinal-2a-d1-ii-2",
+   "source": "chron-nov27",
+   "kind": "unproven",
+   "teams": [
+    [
+     "mason",
+     21
+    ],
+    [
+     "de-leon",
+     0
+    ]
+   ],
+   "originalNames": [
+    "Mason",
+    "De Leon"
+   ]
+  },
+  {
+   "game": "2026-regional-semifinal-2a-d1-iii-1",
+   "source": "chron-nov27",
+   "kind": "unproven",
+   "teams": [
+    [
+     "price-carlisle",
+     31
+    ],
+    [
+     "cooper",
+     7
+    ]
+   ],
+   "originalNames": [
+    "Price Carlisle",
+    "Cooper"
+   ]
+  },
+  {
+   "game": "2026-regional-semifinal-2a-d2-i-2",
+   "source": "chron-nov27",
+   "kind": "unproven",
+   "teams": [
+    [
+     "wink",
+     63
+    ],
+    [
+     "roscoe",
+     7
+    ]
+   ],
+   "originalNames": [
+    "Wink",
+    "Roscoe"
+   ]
+  },
+  {
+   "game": "2026-regional-semifinal-2a-d2-ii-1",
+   "source": "chron-nov27",
+   "kind": "unproven",
+   "teams": [
+    [
+     "windthorst",
+     52
+    ],
+    [
+     "wellington",
+     22
+    ]
+   ],
+   "originalNames": [
+    "Windthorst",
+    "Wellington"
+   ]
+  },
+  {
+   "game": "2026-regional-semifinal-2a-d2-ii-2",
+   "source": "chron-nov27",
+   "kind": "unproven",
+   "teams": [
+    [
+     "santo",
+     12
+    ],
+    [
+     "goldthwaite",
+     7
+    ]
+   ],
+   "originalNames": [
+    "Santo",
+    "Goldthwaite"
+   ]
+  },
+  {
+   "game": "2026-regional-semifinal-2a-d2-iii-2",
+   "source": "chron-nov27",
+   "kind": "unproven",
+   "teams": [
+    [
+     "lindsay",
+     48
+    ],
+    [
+     "overton",
+     23
+    ]
+   ],
+   "originalNames": [
+    "Lindsay",
+    "Overton"
+   ]
+  },
+  {
+   "game": "2026-regional-semifinal-2a-d2-iv-1",
+   "source": "chron-nov27",
+   "kind": "unproven",
+   "teams": [
+    [
+     "bremond",
+     44
+    ],
+    [
+     "junction",
+     32
+    ]
+   ],
+   "originalNames": [
+    "Bremond",
+    "Junction"
+   ]
+  },
+  {
+   "game": "2026-regional-semifinal-2a-d2-iv-2",
+   "source": "chron-nov27",
+   "kind": "unproven",
+   "teams": [
+    [
+     "la-villa",
+     42
+    ],
+    [
+     "falls-city",
+     34
+    ]
+   ],
+   "originalNames": [
+    "La Villa",
+    "Falls City"
+   ]
+  },
+  {
+   "game": "2026-regional-semifinal-3a-d1-ii-2",
+   "source": "chron-nov27",
+   "kind": "unproven",
+   "teams": [
+    [
+     "atlanta",
+     21
+    ],
+    [
+     "malakoff",
+     14
+    ]
+   ],
+   "originalNames": [
+    "Atlanta",
+    "Malakoff"
+   ]
+  },
+  {
+   "game": "2026-regional-semifinal-3a-d1-iii-1",
+   "source": "chron-nov27",
+   "kind": "unproven",
+   "teams": [
+    [
+     "lorena",
+     62
+    ],
+    [
+     "cameron-yoe",
+     21
+    ]
+   ],
+   "originalNames": [
+    "Lorena",
+    "Cameron Yoe"
+   ]
+  },
+  {
+   "game": "2026-regional-semifinal-3a-d1-iii-2",
+   "source": "chron-nov27",
+   "kind": "unproven",
+   "teams": [
+    [
+     "columbus",
+     42
+    ],
+    [
+     "franklin",
+     21
+    ]
+   ],
+   "originalNames": [
+    "Columbus",
+    "Franklin"
+   ]
+  },
+  {
+   "game": "2026-regional-semifinal-3a-d1-iv-1",
+   "source": "chron-nov27",
+   "kind": "unproven",
+   "teams": [
+    [
+     "yoakum",
+     35
+    ],
+    [
+     "devine",
+     21
+    ]
+   ],
+   "originalNames": [
+    "Yoakum",
+    "Devine"
+   ]
+  },
+  {
+   "game": "2026-regional-semifinal-3a-d1-iv-2",
+   "source": "chron-nov27",
+   "kind": "unproven",
+   "teams": [
+    [
+     "hallettsville",
+     34
+    ],
+    [
+     "san-diego",
+     14
+    ]
+   ],
+   "originalNames": [
+    "Hallettsville",
+    "San Diego"
+   ]
+  },
+  {
+   "game": "2026-regional-semifinal-3a-d2-i-1",
+   "source": "chron-nov27",
+   "kind": "unproven",
+   "teams": [
+    [
+     "canadian",
+     45
+    ],
+    [
+     "idalou",
+     24
+    ]
+   ],
+   "originalNames": [
+    "Canadian",
+    "Idalou"
+   ]
+  },
+  {
+   "game": "2026-regional-semifinal-3a-d2-ii-1",
+   "source": "chron-nov27",
+   "kind": "unproven",
+   "teams": [
+    [
+     "maypearl",
+     59
+    ],
+    [
+     "millsap",
+     35
+    ]
+   ],
+   "originalNames": [
+    "Maypearl",
+    "Millsap"
+   ]
+  },
+  {
+   "game": "2026-regional-semifinal-3a-d2-iii-2",
+   "source": "chron-nov27",
+   "kind": "unproven",
+   "teams": [
+    [
+     "newton",
+     49
+    ],
+    [
+     "new-london-west-rusk",
+     47
+    ]
+   ],
+   "originalNames": [
+    "Newton",
+    "New London West Rusk"
+   ]
+  },
+  {
+   "game": "2026-regional-semifinal-3a-d2-iv-1",
+   "source": "chron-nov27",
+   "kind": "unproven",
+   "teams": [
+    [
+     "east-bernard",
+     45
+    ],
+    [
+     "blanco",
+     26
+    ]
+   ],
+   "originalNames": [
+    "East Bernard",
+    "Blanco"
+   ]
+  },
+  {
+   "game": "2026-regional-semifinal-4a-d1-i-1",
+   "source": "chron-nov27",
+   "kind": "unproven",
+   "teams": [
+    [
+     "decatur",
+     62
+    ],
+    [
+     "canyon-randall",
+     33
+    ]
+   ],
+   "originalNames": [
+    "Decatur",
+    "Canyon Randall"
+   ]
+  },
+  {
+   "game": "2026-regional-semifinal-4a-d1-i-2",
+   "source": "chron-nov27",
+   "kind": "unproven",
+   "teams": [
+    [
+     "springtown",
+     47
+    ],
+    [
+     "canyon",
+     14
+    ]
+   ],
+   "originalNames": [
+    "Springtown ",
+    "Canyon"
+   ]
+  },
+  {
+   "game": "2026-regional-semifinal-4a-d1-ii-1",
+   "source": "chron-nov27",
+   "kind": "unproven",
+   "teams": [
+    [
+     "longview-pine-tree",
+     52
+    ],
+    [
+     "paris",
+     21
+    ]
+   ],
+   "originalNames": [
+    "Longview Pine Tree",
+    "Paris"
+   ]
+  },
+  {
+   "game": "2026-regional-semifinal-4a-d1-ii-2",
+   "source": "chron-nov27",
+   "kind": "unproven",
+   "teams": [
+    [
+     "lindale",
+     70
+    ],
+    [
+     "henderson",
+     28
+    ]
+   ],
+   "originalNames": [
+    "Lindale",
+    "Henderson"
+   ]
+  },
+  {
+   "game": "2026-regional-semifinal-4a-d1-iii-1",
+   "source": "chron-nov27",
+   "kind": "unproven",
+   "teams": [
+    [
+     "stafford",
+     31
+    ],
+    [
+     "el-campo",
+     20
+    ]
+   ],
+   "originalNames": [
+    "Stafford",
+    "El Campo"
+   ]
+  },
+  {
+   "game": "2026-regional-semifinal-4a-d2-i-1",
+   "source": "chron-nov27",
+   "kind": "unproven",
+   "teams": [
+    [
+     "graham",
+     63
+    ],
+    [
+     "seminole",
+     26
+    ]
+   ],
+   "originalNames": [
+    "Graham",
+    "Seminole"
+   ]
+  },
+  {
+   "game": "2026-regional-semifinal-4a-d2-ii-1",
+   "source": "chron-nov27",
+   "kind": "unproven",
+   "teams": [
+    [
+     "carthage",
+     45
+    ],
+    [
+     "van-alstyne",
+     17
+    ]
+   ],
+   "originalNames": [
+    "Carthage",
+    "Van Alstyne"
+   ]
+  },
+  {
+   "game": "2026-regional-semifinal-4a-d2-ii-2",
+   "source": "chron-nov27",
+   "kind": "unproven",
+   "teams": [
+    [
+     "gilmer",
+     41
+    ],
+    [
+     "sunnyvale",
+     30
+    ]
+   ],
+   "originalNames": [
+    "Gilmer",
+    "Sunnyvale"
+   ]
+  },
+  {
+   "game": "2026-regional-semifinal-4a-d2-iii-1",
+   "source": "chron-nov27",
+   "kind": "unproven",
+   "teams": [
+    [
+     "west-orange-stark",
+     24
+    ],
+    [
+     "la-marque",
+     13
+    ]
+   ],
+   "originalNames": [
+    "West Orange-Stark",
+    "La Marque"
+   ]
+  },
+  {
+   "game": "2026-regional-semifinal-4a-d2-iii-2",
+   "source": "chron-nov27",
+   "kind": "unproven",
+   "teams": [
+    [
+     "madisonville",
+     49
+    ],
+    [
+     "hamshire-fannett",
+     46
+    ]
+   ],
+   "originalNames": [
+    "Madisonville",
+    "Hamshire-Fannett"
+   ]
+  },
+  {
+   "game": "2026-regional-semifinal-4a-d2-iv-2",
+   "source": "chron-nov27",
+   "kind": "unproven",
+   "teams": [
+    [
+     "robinson",
+     49
+    ],
+    [
+     "brownwood",
+     35
+    ]
+   ],
+   "originalNames": [
+    "Robinson",
+    "Brownwood"
+   ]
+  },
+  {
+   "game": "2026-regional-final-2a-d1-ii-1",
+   "source": "sal-hornets",
+   "kind": "firsthand",
+   "teams": [
+    [
+     "muenster",
+     55
+    ],
+    [
+     "mason",
+     48
+    ]
+   ]
+  }
+ ]
+}
