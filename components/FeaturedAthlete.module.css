@@ -105,7 +105,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 18px var(--edge) 4px;
+  padding: 18px var(--edge) var(--edge);
 }
 .checkpoint {
   color: #bfbec2;
@@ -170,21 +170,34 @@
   line-height: 1.56;
   text-wrap: pretty;
 }
-.actions {
+.profileLinks {
   display: grid;
+  gap: 10px;
+}
+.actions,
+.secondary {
+  display: grid;
+  gap: inherit;
+}
+.actions {
   grid-template-columns: 1fr auto;
   align-items: start;
-  gap: 10px;
 }
 .actions > span {
   position: relative;
 }
-.actions button {
-  height: 46px;
+.actions button,
+.secondary a {
+  min-height: 46px;
   border-radius: 10px;
-  border-color: #ffffff3b;
+  border: 1px solid #ffffff3b;
   background: #ffffff0b;
   color: white;
+}
+.actions button:hover,
+.secondary a:hover {
+  background: #ffffff18;
+  border-color: #ffffff60;
 }
 .actions button span {
   font-size: 14px;
@@ -208,7 +221,8 @@
   font-weight: 700;
   min-height: 46px;
 }
-.profileLinks a:focus-visible {
+.profileLinks a:focus-visible,
+.actions button:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 2px;
 }
@@ -229,18 +243,17 @@
   background: #ab1230;
 }
 .secondary {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 1px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .secondary a {
-  font-size: 12px;
-  color: #d1d0d4;
+  font-size: clamp(12px, 3.5vw, 14px);
+  overflow-wrap: anywhere;
+  text-align: center;
 }
-.secondary a:hover {
-  color: white;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.secondary a svg {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
 }
 @media (max-width: 388px) {
   .stat {
@@ -268,7 +281,7 @@
   }
 }
 @media (max-width: 355px) {
-  .actions {
+  .profileLinks {
     gap: 6px;
   }
   .actions button {
@@ -317,9 +330,15 @@
   .checkpoint {
     font-size: 11px;
   }
-  .film label,
-  .secondary a {
+  .film label {
     font-size: 11px;
+  }
+  .secondary a {
+    gap: 4px;
+  }
+  .secondary a svg {
+    width: 14px;
+    height: 14px;
   }
 }
 @media (min-width: 520px) and (max-width: 839px) {
@@ -329,7 +348,6 @@
   }
   .stat .detail,
   .checkpoint,
-  .secondary a,
   .film label {
     font-size: 14px;
   }
@@ -360,7 +378,7 @@
     width: clamp(55px, 6vw, 80px);
   }
   .report {
-    padding-block: 22px 7px;
+    padding-block: 22px;
   }
   .stat {
     grid-template-columns: clamp(88px, 9vw, 110px) minmax(0, 1fr);
@@ -369,7 +387,6 @@
   }
   .film label,
   .checkpoint,
-  .secondary a,
   .stat .detail {
     font-size: clamp(12px, 1.22vw, 14px);
   }
@@ -386,12 +403,9 @@
     font-size: clamp(15px, 1.42vw, 17px);
     margin: clamp(16px, 2vw, 25px) 0;
   }
-  .secondary {
-    margin-top: 5px;
-  }
 }
 @media (max-width: 370px) {
-  .profileLinks a svg {
+  .profileLinks a.hudl svg {
     display: none;
   }
 }
