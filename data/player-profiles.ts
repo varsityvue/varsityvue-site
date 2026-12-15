@@ -102,7 +102,114 @@ const muenster2026: Pick<PlayerProfile, "name" | "jerseyNumber" | "grade" | "pos
   { name: "Colt Walterscheid", positions: ["DT"] },
 ];
 
+type RosterRow = [
+  number: string,
+  name: string,
+  grade: NonNullable<PlayerProfile["grade"]>,
+  positions: string[],
+  height?: string,
+  weight?: number,
+];
+
+function rosterProfiles2026(schoolSlug: string, roster: RosterRow[]): PlayerProfile[] {
+  return roster.map(([jerseyNumber, name, grade, positions, height, weight]) => ({
+    playerId: getPlayerId(schoolSlug, name, 2026),
+    season: 2026,
+    schoolSlug,
+    jerseyNumber,
+    name,
+    grade,
+    positions,
+    height,
+    weight,
+    verificationStatus: "verified",
+  }));
+}
+
+// 2026 state rosters. Preserve the submitted third positions and Bremond measurements.
+// https://www.uiltexas.org/football/state-team-mp/bremond-2026-2027-football
+// https://www.maxpreps.com/tx/bremond/bremond-tigers/football/roster/
+const bremondProfiles = rosterProfiles2026("bremond", [
+  ["0", "Zabrayden Nobles", "Junior", ["WR", "CB"], "5′8″", 160],
+  ["1", "Tyriq Scott", "Senior", ["DT", "OLB", "RB"], "6′2″", 235],
+  ["2", "Jace Screws", "Freshman", ["RB", "DB"], "5′6″", 140],
+  ["3", "Jhett Yanowski", "Sophomore", ["WR", "DB", "QB"], "5′10″", 140],
+  ["4", "Rashaud McGee", "Sophomore", ["DE", "RB"], "6′3″", 220],
+  ["5", "Jaden Scott", "Junior", ["WR", "RB", "OLB"], "6′2″", 195],
+  ["6", "Jeramiah Morgan", "Junior", ["WR", "DB"], "6′1″", 200],
+  ["7", "Jeremiah Scott", "Senior", ["CB", "WR"], "6′5″", 195],
+  ["8", "Sam Kasowski", "Junior", ["QB", "ILB"], "5′11″", 205],
+  ["9", "Chance Firebaugh", "Freshman", ["FS", "WR", "QB"], "5′8″", 160],
+  ["10", "Nehemiah Nobles", "Sophomore", ["CB", "WR"], "5′9″", 150],
+  ["11", "Jaxson Griffin", "Freshman", ["DB", "QB"], "6′1″", 170],
+  ["12", "Braylan Boxley", "Junior", ["RB", "MLB"], "5′9″", 170],
+  ["13", "Charlie Swick", "Freshman", ["WR", "DB"], "5′9″", 140],
+  ["14", "Julian Ponce", "Sophomore", ["K", "DB", "WR"], "5′8″", 140],
+  ["15", "Cayden Wilson", "Sophomore", ["WR", "DB"], "5′7″", 160],
+  ["19", "Coltyn Burgess", "Freshman", ["WR", "DB"], "5′8″", 140],
+  ["20", "Giovanni Jackson", "Sophomore", ["WR", "OLB"], "6′0″", 170],
+  ["24", "Trae Roberts", "Sophomore", ["WR", "DB"], "6′0″", 160],
+  ["33", "Zack Waddle", "Senior", ["ILB"], "6′1″", 175],
+  ["50", "Brock Friemel", "Freshman", ["K", "OL", "LB"], "6′0″", 195],
+  ["51", "Caleb Thomason", "Senior", ["DE"], "5′9″", 160],
+  ["52", "Alejandro Martinez", "Sophomore", ["DT", "OL"], "5′10″", 180],
+  ["53", "Logan Camp", "Junior", ["OG", "DL"], "6′0″", 180],
+  ["54", "Wes Bodiford", "Senior", ["OT", "DT"], "6′0″", 210],
+  ["55", "Elijah Twilley", "Sophomore", ["OT"], "6′3″", 190],
+  ["56", "Reid Pruitt", "Freshman", ["OL", "DL"], "5′10″", 180],
+  ["57", "Carson Tullous", "Senior", ["DL", "OL"], "6′1″", 250],
+  ["59", "Wyatt Little", "Junior", ["C"], "6′2″", 190],
+  ["62", "Jake Yezak", "Freshman", ["OG", "LB"], "6′1″", 190],
+  ["63", "Russell Zimmerman", "Junior", ["OL", "DL"], "5′10″", 235],
+  ["65", "Colton Zimmerman", "Freshman", ["OL", "DL"], "5′11″", 170],
+  ["66", "Jack Nickels", "Senior", ["DT", "OL"], "6′0″", 300],
+  ["75", "James Duncan", "Senior", ["C", "DT", "OL"], "6′4″", 280],
+  ["78", "Aidan Samford", "Junior", ["OL", "DL"], "6′3″", 320],
+]);
+
+// https://www.uiltexas.org/football/state-team-mp/windthorst-2026-2027-football
+// https://www.maxpreps.com/tx/windthorst/windthorst-trojans/football/roster/
+const windthorstProfiles = rosterProfiles2026("windthorst", [
+  ["2", "John Crenshaw", "Sophomore", ["RB", "MLB"]],
+  ["3", "Brock Belcher", "Senior", ["QB", "FS"]],
+  ["4", "Ruben Willden", "Senior", ["WR"]],
+  ["5", "Hayden Cavazos", "Senior", ["MLB", "TE"]],
+  ["6", "Brodie Belz", "Senior", ["WR", "K", "CB"]],
+  ["8", "Kastin Wolf", "Freshman", ["OLB"]],
+  ["9", "Gunner Wyrick", "Freshman", ["ILB", "RB"]],
+  ["10", "Aiden Stark", "Junior", ["WR", "CB"]],
+  ["11", "Billy Ray Thompson", "Freshman", ["RB"]],
+  ["12", "Braidan Messineo", "Senior", ["CB", "WR"]],
+  ["13", "Stoney Belz", "Freshman", ["FS", "WR"]],
+  ["18", "Rodie Yearian", "Senior", ["TE", "OLB"]],
+  ["19", "Barrett Wolf", "Freshman", ["FS", "WR"]],
+  ["21", "Elijah Frank", "Freshman", ["WR", "CB"]],
+  ["22", "Adam Barton", "Senior", ["RB", "OLB"]],
+  ["24", "Phillip Prespentt", "Junior", ["OLB"]],
+  ["25", "Dreyken Schenk", "Freshman", ["CB", "WR"]],
+  ["33", "Carter Byars", "Sophomore", ["WR", "CB"]],
+  ["42", "Favian Sanchez", "Freshman", ["CB"]],
+  ["49", "Evan Sanchez", "Senior", ["WR", "CB"]],
+  ["50", "Mitchell Romero", "Freshman", ["C"]],
+  ["55", "Luke McCorkle", "Sophomore", ["DL", "OL"]],
+  ["56", "Hudson Conrady", "Junior", ["C"]],
+  ["58", "Joel Anzua", "Senior", ["DE", "T"]],
+  ["59", "Ruben Garcia", "Junior", ["OL", "DE"]],
+  ["60", "Colby Vieth", "Senior", ["G", "DT"]],
+  ["61", "Landyn Hale", "Senior", ["DE", "OL"]],
+  ["65", "Austin Saenz", "Freshman", ["DL", "OL"]],
+  ["72", "Graham Berend", "Freshman", ["DL", "OL"]],
+  ["75", "Colton Berend", "Freshman", ["DT", "C"]],
+  ["76", "Vantley Farris", "Junior", ["DE", "OL"]],
+  ["77", "Isaac Montoya", "Freshman", ["DT", "OL"]],
+  ["79", "Eddie Vieth", "Senior", ["G", "DE"]],
+  ["84", "Koby Talley", "Sophomore", ["WR"]],
+  ["89", "Daniel McGregor", "Senior", ["WR", "CB"]],
+]);
+
 export const playerProfiles: PlayerProfile[] = [
+  ...bremondProfiles,
+  ...windthorstProfiles,
   ...deLeonProfiles,
   ...muenster2026.map((player): PlayerProfile => ({
     ...player,

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { getFeaturedAthlete } from "@/data/featured-athletes";
 import { getDistrictById } from "@/lib/districts";
 import { getPlayerGameLog } from "@/lib/player-game-log";
 import { getPlayerProfile } from "@/lib/player-profiles";
@@ -45,6 +46,8 @@ export default async function PlayerPage({ params }: Props) {
   const school = getSchoolBySlug(player.schoolSlug);
   const district = school ? getDistrictById(school.districtId) : undefined;
   const profile = getPlayerProfile(playerId, SEASON);
+  const feature = getFeaturedAthlete(player.schoolSlug, SEASON);
+  const isFeatured = feature && profile?.name === feature.name && profile.jerseyNumber === String(feature.number);
   const gameLog = await getPlayerGameLog(playerId, SEASON);
 
   const rushingRank = rankOf(getRushingLeaders({ season: SEASON, minAttempts: 1 }), playerId, row => row.rushing.yards);
@@ -75,6 +78,8 @@ export default async function PlayerPage({ params }: Props) {
                 {school && <Link href={`/schools/${school.slug}`} className="font-black text-white/80 transition hover:text-white">{school.fullName}</Link>}
                 {profile?.positions?.length && <><span className="text-white/20">•</span><span>{profile.positions.join(" / ")}</span></>}
                 {profile?.grade && <><span className="text-white/20">•</span><span>{profile.grade}</span></>}
+                {profile?.height && <><span className="text-white/20">•</span><span>{profile.height}</span></>}
+                {profile?.weight && <><span className="text-white/20">•</span><span>{profile.weight} lb</span></>}
                 {district && <><span className="text-white/20">•</span><Link href={`/stats/districts/${district.slug}`} className="transition hover:text-white">{district.name}</Link></>}
               </div>
             </div>
@@ -84,7 +89,17 @@ export default async function PlayerPage({ params }: Props) {
       </section>
 
       <section className="px-4 py-5 sm:px-6 sm:py-8 lg:px-8"><div className="mx-auto max-w-7xl space-y-5 sm:space-y-8">
-        <div className="rounded-xl border border-white/10 bg-white/[0.035] p-4 sm:rounded-2xl sm:p-5"><p className="text-[9px] font-black uppercase tracking-[0.14em] text-white/40 sm:text-xs sm:tracking-[0.18em]">2026 data status</p><p className="mt-1.5 max-w-4xl text-xs leading-5 text-white/55 sm:mt-2 sm:text-sm sm:leading-6">{hasSeasonReport(player) ? `Season figures include playoffs. GP means games played. The weekly log lists only games with an individual report on file. A dash means unavailable.` : hasStats ? `Season totals below are calculated from ${player.gamesRecorded} verified game${player.gamesRecorded === 1 ? "" : "s"} currently on file. Additional games will be added as verified statistics become available.` : "This player has a verified roster profile, but no verified game statistics are on file yet. Statistical sections will populate as game reports become available."}</p></div>
+        {isFeatured && (
+          <Link
+            href={`/schools/${feature.school}#${feature.anchor}`}
+            className="block rounded-xl border border-white/15 bg-[#8B1020] p-4 text-sm font-bold hover:underline"
+          >
+            View {feature.name}’s featured athlete card and season stats →
+          </Link>
+        )}
+        {(!isFeatured || hasStats) && (
+          <div className="rounded-xl border border-white/10 bg-white/[0.035] p-4 sm:rounded-2xl sm:p-5"><p className="text-[9px] font-black uppercase tracking-[0.14em] text-white/40 sm:text-xs sm:tracking-[0.18em]">2026 data status</p><p className="mt-1.5 max-w-4xl text-xs leading-5 text-white/55 sm:mt-2 sm:text-sm sm:leading-6">{hasSeasonReport(player) ? `Season figures include playoffs. GP means games played. The weekly log lists only games with an individual report on file. A dash means unavailable.` : hasStats ? `Season totals below are calculated from ${player.gamesRecorded} verified game${player.gamesRecorded === 1 ? "" : "s"} currently on file. Additional games will be added as verified statistics become available.` : "This player has a verified roster profile, but no verified game statistics are on file yet. Statistical sections will populate as game reports become available."}</p></div>
+        )}
 
         {profile?.bio ? <section className="rounded-xl border border-white/10 bg-white/[0.035] p-4 sm:rounded-2xl sm:p-5"><p className="text-[9px] font-black uppercase tracking-[0.14em] text-white/40 sm:text-xs sm:tracking-[0.18em]">Player Note</p><p className="mt-2 max-w-4xl text-xs leading-5 text-white/55 sm:text-sm sm:leading-7">{profile.bio}</p></section> : null}
 
