@@ -55,10 +55,18 @@ try{
    assert.equal(futureIds.length,3,slug+' remaining schedule');assert.equal(new Set(futureIds).size,3);
    await page.screenshot({path:`${evidence}/${slug}-schedule-${width}.png`,fullPage:true});results.push(`PASS ${width}px ${slug}: seven historical results, unique original routes and final-report controls closed`);
   }
-  for(const [week,total] of [[7,19],[8,19],[9,19]]){
+  // Each original 19-game slate now includes two December additions in All Games.
+  for(const [week,additions] of [
+   [7,['muenster-at-tioga','bremond-at-bartlett']],
+   [8,['muenster-at-alvord','snook-at-bremond']],
+   [9,['nocona-at-muenster','bremond-at-burton']],
+  ]){
    response=await page.goto(base+`/games?season=2026&week=${week}&mode=all&filter=all`);assert.equal(response.status(),200);
    const hrefs=await page.locator('a.weekly-row-link').evaluateAll(links=>links.map(a=>new URL(a.href).pathname));
-   const matchups=hrefs.filter(h=>h.endsWith(`-2026-week-${week}`));assert.equal(matchups.length,total);assert.equal(new Set(matchups).size,total);
+   const matchups=hrefs.filter(h=>h.endsWith(`-2026-week-${week}`));
+   const total=19+additions.length;
+   assert.equal(matchups.length,total);assert.equal(new Set(matchups).size,total);
+   for(const id of additions)assert.ok(matchups.includes(`/games/${id}-2026-week-${week}`),id);
    response=await page.goto(base+`/games?season=2026&week=${week}&mode=nearby&filter=all`);assert.equal(response.status(),200);
    await page.getByLabel('Or choose a school',{exact:false}).waitFor();
    await page.getByLabel('Or choose a school',{exact:false}).selectOption('china-spring');

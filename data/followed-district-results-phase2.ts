@@ -2,6 +2,11 @@ import type { Game } from "@/types/platform";
 
 const muensterResultSource = "Muenster ISD schedule; MaxPreps and The Beard's Roundup finals";
 
+// https://www.uiltexas.org/football/state-team-mp/bremond-2026-2027-football
+// https://www.maxpreps.com/tx/bremond/bremond-tigers/football/schedule/
+// The UIL record and current MaxPreps box score agree on 51–14 at Marlin.
+const bremondResultSource = "UIL 2026 state team schedule / MaxPreps";
+
 export const followedDistrictResultsPhase2: Game[] = [
   // 3A Division II District 5
   { id: "breckenridge-at-comanche-2026-week-1", season: 2026, week: 1, gameType: "regular", status: "final", homeSchoolSlug: "comanche", awaySchoolSlug: "breckenridge", homeTeam: "Comanche", awayTeam: "Breckenridge", kickoff: "2026-08-28T19:30:00-05:00", districtGame: false, homeScore: 28, awayScore: 6, score: { home: 28, away: 6, period: "Final" }, coverageStatus: "none", sourceStatus: "verified", sourceLabel: "MaxPreps" },
@@ -105,5 +110,85 @@ export const followedDistrictResultsPhase2: Game[] = [
     awaySchoolSlug: "olney", awayTeam: "Olney", awayScore: 0,
     kickoff: "2026-11-06T19:00:00-06:00", score: { home: 76, away: 0, period: "Final" },
     coverageStatus: "none", sourceStatus: "verified", sourceLabel: muensterResultSource,
+  },
+
+  // Bremond. Hamilton (Week 1) and the playoff games are already in the catalog.
+  // Sept. 18 was open per https://www.pigskinprep.com/archive/Schedulespdf/Bremond.pdf
+  {
+    id: "bremond-at-marlin-2026-week-2", season: 2026, week: 2,
+    gameType: "regular", status: "final", districtGame: false,
+    homeSchoolSlug: "marlin", homeTeam: "Marlin", homeScore: 14,
+    awaySchoolSlug: "bremond", awayTeam: "Bremond", awayScore: 51,
+    venue: "Legion Stadium, Marlin, TX",
+    kickoff: "2026-09-04T19:30:00-05:00", score: { home: 14, away: 51, period: "Final" },
+    coverageStatus: "none", sourceStatus: "verified", sourceLabel: bremondResultSource,
+  },
+  {
+    id: "hearne-at-bremond-2026-week-3", season: 2026, week: 3,
+    gameType: "regular", status: "final", districtGame: false,
+    homeSchoolSlug: "bremond", homeTeam: "Bremond", homeScore: 42,
+    awaySchoolSlug: "hearne", awayTeam: "Hearne", awayScore: 18,
+    venue: "Bremond Tiger Stadium",
+    kickoff: "2026-09-11T19:30:00-05:00", score: { home: 42, away: 18, period: "Final" },
+    coverageStatus: "none", sourceStatus: "verified", sourceLabel: bremondResultSource,
+  },
+  {
+    id: "bremond-at-somerville-2026-week-5", season: 2026, week: 5,
+    gameType: "district", status: "final", districtGame: true,
+    homeSchoolSlug: "somerville", homeTeam: "Somerville", homeScore: 20,
+    awaySchoolSlug: "bremond", awayTeam: "Bremond", awayScore: 63,
+    kickoff: "2026-09-25T19:00:00-05:00", score: { home: 20, away: 63, period: "Final" },
+    coverageStatus: "none", sourceStatus: "verified", sourceLabel: bremondResultSource,
+  },
+  {
+    id: "milano-at-bremond-2026-week-6", season: 2026, week: 6,
+    gameType: "district", status: "final", districtGame: true,
+    homeSchoolSlug: "bremond", homeTeam: "Bremond", homeScore: 59,
+    awaySchoolSlug: "milano", awayTeam: "Milano", awayScore: 0,
+    venue: "Bremond Tiger Stadium",
+    kickoff: "2026-10-02T19:00:00-05:00", score: { home: 59, away: 0, period: "Final" },
+    coverageStatus: "none", sourceStatus: "verified", sourceLabel: bremondResultSource,
+  },
+  {
+    id: "bremond-at-bartlett-2026-week-7", season: 2026, week: 7,
+    gameType: "district", status: "final", districtGame: true,
+    homeSchoolSlug: "bartlett", homeTeam: "Bartlett", homeScore: 6,
+    awaySchoolSlug: "bremond", awayTeam: "Bremond", awayScore: 55,
+    kickoff: "2026-10-09T19:00:00-05:00", score: { home: 6, away: 55, period: "Final" },
+    coverageStatus: "none", sourceStatus: "verified", sourceLabel: bremondResultSource,
+  },
+  {
+    id: "snook-at-bremond-2026-week-8", season: 2026, week: 8,
+    gameType: "district", status: "final", districtGame: true,
+    homeSchoolSlug: "bremond", homeTeam: "Bremond", homeScore: 63,
+    awaySchoolSlug: "snook", awayTeam: "Snook", awayScore: 0,
+    venue: "Bremond Tiger Stadium",
+    kickoff: "2026-10-16T19:00:00-05:00", score: { home: 63, away: 0, period: "Final" },
+    coverageStatus: "none", sourceStatus: "verified", sourceLabel: bremondResultSource,
+  },
+  {
+    id: "bremond-at-burton-2026-week-9", season: 2026, week: 9,
+    gameType: "district", status: "final", districtGame: true,
+    homeSchoolSlug: "burton", homeTeam: "Burton", homeScore: 13,
+    awaySchoolSlug: "bremond", awayTeam: "Bremond", awayScore: 36,
+    kickoff: "2026-10-23T19:00:00-05:00", score: { home: 13, away: 36, period: "Final" },
+    coverageStatus: "none", sourceStatus: "verified", sourceLabel: bremondResultSource,
+  },
+  {
+    id: "bremond-at-holland-2026-week-10", season: 2026, week: 10,
+    gameType: "district", status: "final", districtGame: true,
+    homeSchoolSlug: "holland", homeTeam: "Holland", homeScore: 16,
+    awaySchoolSlug: "bremond", awayTeam: "Bremond", awayScore: 61,
+    kickoff: "2026-10-30T19:00:00-05:00", score: { home: 16, away: 61, period: "Final" },
+    coverageStatus: "none", sourceStatus: "verified", sourceLabel: bremondResultSource,
+  },
+  {
+    id: "chilton-at-bremond-2026-week-11", season: 2026, week: 11,
+    gameType: "district", status: "final", districtGame: true,
+    homeSchoolSlug: "bremond", homeTeam: "Bremond", homeScore: 47,
+    awaySchoolSlug: "chilton", awayTeam: "Chilton", awayScore: 36,
+    venue: "Bremond Tiger Stadium",
+    kickoff: "2026-11-06T19:00:00-06:00", score: { home: 47, away: 36, period: "Final" },
+    coverageStatus: "none", sourceStatus: "verified", sourceLabel: bremondResultSource,
   },
 ];

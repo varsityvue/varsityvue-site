@@ -1,4 +1,4 @@
-import { muenster2026BackfillIds } from "@/data/historical-game-ids";
+import { december2026BackfillIds } from "@/data/historical-game-ids";
 import type { DiscoveryGame } from "@/types/game-location";
 import { approvedLocationPilotSlates } from "@/data/game-location-pilot";
 import { distanceMiles, type GeographicPoint } from "./geo-distance";
@@ -12,7 +12,7 @@ export function realGame(game: Pick<DiscoveryGame, "gameType">) {
 export function locationPilotSlate(games: readonly DiscoveryGame[], week: number) {
   return games.filter(g =>
     g.season === PILOT_SEASON && g.week === week && realGame(g) &&
-    !muenster2026BackfillIds.has(g.gameId)
+    !december2026BackfillIds.has(g.gameId)
   );
 }
 export function pilotGate(games: readonly DiscoveryGame[], week: number) {
