@@ -789,8 +789,8 @@ try {
     assert.equal(await recordTile('Panhandle', 'Season record').locator('p').first().innerText(), '8-4', 'Panhandle hub shows its verified record through Area');
     assert.equal(await overview.locator('p').nth(1).innerText(), '8-4', 'Panhandle season overview matches its record tile');
     await catalogPage.goto(origin + '/schools/nocona', { waitUntil: 'domcontentloaded' });
-    assert.equal(await recordTile('Nocona', 'Tracked games').locator('p').first().innerText(), '0-1', 'Nocona labels its tracked result');
-    assert.equal(await overview.locator('p').nth(1).innerText(), '0-1', 'Nocona overview matches its tracked result');
+    assert.equal(await recordTile('Nocona', 'Tracked games').locator('p').first().innerText(), '0-2', 'Nocona labels its tracked result');
+    assert.equal(await overview.locator('p').nth(1).innerText(), '0-2', 'Nocona overview matches its tracked result');
     writeFileSync(clockFile, "");
     await catalogPage.goto(origin + '/districts/2a-d1-district-1', { waitUntil: 'domcontentloaded' });
     await catalogPage.getByText('This hub currently lists playoff schools added to VarsityVue. District membership and 2026 results may be incomplete.', { exact: true }).waitFor();

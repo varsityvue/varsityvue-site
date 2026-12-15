@@ -1,4 +1,9 @@
 {
+  "git": {
+    "deploymentEnabled": {
+      "ci-championship-catalog-20261215": false
+    }
+  },
   "crons": [
     {
       "path": "/api/cron/member-notifications",
