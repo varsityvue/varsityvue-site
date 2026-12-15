@@ -20,6 +20,8 @@ type DisplayRosterPlayer = {
   jerseyNumber?: string;
   grade?: string;
   positions: string[];
+  height?: string;
+  weight?: number;
   playerId?: string;
   actionLabel?: "Stats →" | "Profile →";
 };
@@ -112,6 +114,8 @@ export default async function SchoolRosterPage({ params }: Props) {
           name: publicPlayer && publicPlayer.playerId !== canonicalPlayerId ? publicPlayer.player : name,
           jerseyNumber: player.jersey_number === null ? undefined : String(player.jersey_number),
           grade: gradeLabel(player.grade) ?? profile?.grade,
+          height: profile?.height,
+          weight: profile?.weight,
           positions: player.position
             ? player.position.split("/").map((value: string) => value.trim()).filter(Boolean)
             : [...(profile?.positions ?? [])],
@@ -126,6 +130,8 @@ export default async function SchoolRosterPage({ params }: Props) {
           name: player.name,
           jerseyNumber: player.jerseyNumber,
           grade: player.grade,
+          height: player.height,
+          weight: player.weight,
           positions: [...(player.positions ?? [])],
         };
       });
@@ -167,7 +173,15 @@ export default async function SchoolRosterPage({ params }: Props) {
                 const row = (
                   <>
                     <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-black/30 text-sm font-black sm:h-12 sm:w-12 sm:rounded-xl sm:text-lg">{player.jerseyNumber !== undefined ? `#${player.jerseyNumber}` : "—"}</div>
-                    <div className="min-w-0"><p className="truncate text-sm font-black text-white sm:text-lg">{player.name}</p><p className="mt-0.5 truncate text-[9px] font-bold uppercase tracking-[0.08em] text-white/35 sm:text-xs sm:tracking-[0.12em]">{[player.grade, player.positions.join(" / ")].filter(Boolean).join(" · ") || "Roster"}</p></div>
+                    <div className="min-w-0">
+                      <p className="break-words text-sm font-black text-white sm:text-lg">{player.name}</p>
+                      <p className="mt-0.5 flex flex-wrap gap-x-3 text-[10px] font-bold uppercase tracking-[0.06em] text-white/65 sm:text-xs sm:tracking-[0.12em]">
+                        <span>{[player.grade, player.positions.join(" / ")].filter(Boolean).join(" · ") || "Roster"}</span>
+                        {(player.height || player.weight) && (
+                          <span className="whitespace-nowrap">{[player.height, player.weight && `${player.weight} lb`].filter(Boolean).join(" · ")}</span>
+                        )}
+                      </p>
+                    </div>
                     {player.actionLabel ? <span className="text-[9px] font-black uppercase tracking-[0.1em] text-white/35 transition group-hover:text-white sm:text-xs">{player.actionLabel}</span> : <span aria-hidden="true" />}
                   </>
                 );
