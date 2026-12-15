@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Share2 } from "lucide-react";
 
 export default function ShareAction({ title, text, url, className = "", label, compact = false }: {
-  title: string; text: string; url: string; className?: string; label?: string; compact?: boolean;
+  title: string; text?: string; url: string; className?: string; label?: string; compact?: boolean;
 }) {
   const [feedback, setFeedback] = useState<{key: string} | null>(null);
   const contentKey = JSON.stringify([title, text, url]);
@@ -47,15 +47,16 @@ export default function ShareAction({ title, text, url, className = "", label, c
     try {
       if (navigator.share) {
         try {
-          await navigator.share({ title, text, url });
+          await navigator.share(text ? { title, text, url } : { title, url });
           return;
         } catch (error) {
           if (error instanceof DOMException && error.name === "AbortError") return;
         }
       }
       if (!mounted.current || attemptVersion !== feedbackVersion.current) return;
+      const body = text ? `${text}\n${url}` : url;
       try {
-        await navigator.clipboard.writeText(`${text}\n${url}`);
+        await navigator.clipboard.writeText(body);
         if (mounted.current && attemptVersion === feedbackVersion.current) {
           const version = ++feedbackVersion.current;
           setFeedback({key: contentKey});
@@ -67,7 +68,7 @@ export default function ShareAction({ title, text, url, className = "", label, c
           }, 4000);
         }
       } catch {
-        if (mounted.current && attemptVersion === feedbackVersion.current) window.location.href = `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(`${text}\n${url}`)}`;
+        if (mounted.current && attemptVersion === feedbackVersion.current) window.location.href = `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
       }
     } finally {
       sharing.current = false;

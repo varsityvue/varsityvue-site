@@ -77,3 +77,18 @@ test('content change during pending share keeps guard and rejects obsolete fallb
   f.render()[0].props.onClick();assert.equal(shares,2);
   f.unmount();reject(new Error('Unavailable'));await flush();
 });
+
+test("link-only shares send the clean URL and copy it without a caption or newline", async () => {
+  const url = "https://varsityvue.com/games/a%2Fb";
+  let payload: unknown, copied: string | undefined;
+  const native = fixture(async data => { payload = data; });
+  native.render("")[0].props.onClick();
+  await flush();
+  assert.equal(JSON.stringify(payload), JSON.stringify({ title: "A & B", url }));
+  native.unmount();
+  const fallback = fixture(undefined, async value => { copied = value; });
+  fallback.render("")[0].props.onClick();
+  await flush();
+  assert.equal(copied, url);
+  fallback.unmount();
+});

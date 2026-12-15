@@ -46,13 +46,24 @@ const jadenScott = {
 
 // Sum the four scoring categories in the MaxPreps touchdown breakdown.
 // The aggregate field disagrees with the category totals for this checkpoint.
-export function getFeaturedAthlete(schoolSlug: string, season: number) {
-  const athlete = jadenScott;
-  if (athlete.school !== schoolSlug || athlete.season !== season) return null;
+export const athleteSpotlights = [jadenScott].map((athlete) => {
   const { rushing, receiving, interceptionTDs, kickoffTDs } = athlete;
+  const id = `${athlete.school}-${athlete.anchor}`;
   return {
     ...athlete,
+    id,
+    shareUrl: `https://varsityvue.com/spotlight/${id}`,
     totalTDs: rushing.touchdowns + receiving.touchdowns + interceptionTDs + kickoffTDs,
     scrimmageYards: rushing.yards + receiving.yards,
   };
+});
+
+export type Spotlight = (typeof athleteSpotlights)[number];
+
+export function getFeaturedAthlete(schoolSlug: string, season: number) {
+  return athleteSpotlights.find(a => a.school === schoolSlug && a.season === season) ?? null;
+}
+
+export function getSpotlight(id: string) {
+  return athleteSpotlights.find(a => a.id === id) ?? null;
 }
