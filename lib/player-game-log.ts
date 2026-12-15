@@ -1,6 +1,7 @@
+import { seasonReports } from "@/data/season-reports";
 import { gameStats } from "@/lib/all-game-stats";
 import { getDynamicGames } from "@/lib/dynamic-games";
-import { getPlayerId } from "@/lib/player-identity";
+import { getPlayerId, seasonAlias } from "@/lib/player-identity";
 import { getGameCategoryCompleteness } from "@/lib/stat-completeness";
 import type { StatCompletenessDetail } from "@/data/game-stats";
 import type { Game } from "@/types/platform";
@@ -44,12 +45,15 @@ function round(value: number, decimals = 1) {
 function lineMatchesPlayer(
   line: { schoolSlug: string; player: string; playerId?: string },
   playerId: string,
-  season: number
+  season: number,
+  reports: typeof seasonReports,
 ) {
-  return (line.playerId ?? getPlayerId(line.schoolSlug, line.player, season)) === playerId;
+  const id = line.playerId ?? getPlayerId(line.schoolSlug, line.player, season);
+  return (seasonAlias(id, season, reports)?.playerId ?? id) === playerId;
 }
 
-export async function getPlayerGameLog(playerId: string, season = 2026, games?: Game[]): Promise<PlayerGameLogEntry[]> {
+export async function getPlayerGameLog(requestedId: string, season = 2026, games?: Game[], reports = seasonReports): Promise<PlayerGameLogEntry[]> {
+  const playerId = seasonAlias(requestedId, season, reports)?.playerId ?? requestedId;
   const dynamicGames = games ?? await getDynamicGames();
   const entries: PlayerGameLogEntry[] = [];
 
@@ -57,7 +61,7 @@ export async function getPlayerGameLog(playerId: string, season = 2026, games?: 
     if (stats.season !== season) continue;
 
     const allLines = [...stats.rushing, ...stats.passing, ...stats.receiving];
-    const identity = allLines.find((line) => lineMatchesPlayer(line, playerId, season));
+    const identity = allLines.find((line) => lineMatchesPlayer(line, playerId, season, reports));
     if (!identity) continue;
 
     const schoolSlug = identity.schoolSlug;
@@ -65,9 +69,9 @@ export async function getPlayerGameLog(playerId: string, season = 2026, games?: 
     const isHome = game?.homeSchoolSlug === schoolSlug;
     const opponent = isHome ? game?.awayTeam : game?.homeTeam;
 
-    const rushing = stats.rushing.find((line) => lineMatchesPlayer(line, playerId, season));
-    const passing = stats.passing.find((line) => lineMatchesPlayer(line, playerId, season));
-    const receiving = stats.receiving.find((line) => lineMatchesPlayer(line, playerId, season));
+    const rushing = stats.rushing.find((line) => lineMatchesPlayer(line, playerId, season, reports));
+    const passing = stats.passing.find((line) => lineMatchesPlayer(line, playerId, season, reports));
+    const receiving = stats.receiving.find((line) => lineMatchesPlayer(line, playerId, season, reports));
 
     let result: string | undefined;
     if (game?.status === "final" && game.homeScore !== undefined && game.awayScore !== undefined) {

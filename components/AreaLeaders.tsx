@@ -1,3 +1,4 @@
+import { competitionRank, coverageText, hasSeasonReport } from "@/lib/season-reports";
 import Link from "next/link";
 
 import { getPlayerSeasonStats } from "@/lib/player-stats";
@@ -10,7 +11,7 @@ type LeaderRow = {
   playerId: string;
   player: string;
   schoolSlug: string;
-  gamesRecorded: number;
+  source: string;
   value: number;
   detail: string;
   completeness: StatCompletenessDetail;
@@ -48,11 +49,11 @@ function coverageSummary(rows: LeaderRow[]) {
   return "Verified stats on file · Coverage completeness unknown";
 }
 
-export default function AreaLeaders() {
+export default function AreaLeaders({ players: pool = getPlayerSeasonStats(2026) }: { players?: ReturnType<typeof getPlayerSeasonStats> } = {}) {
   const featuredSchools = getFeaturedSchools();
   const featuredSlugs = new Set(featuredSchools.map((school) => school.slug));
   const schoolNames = new Map(featuredSchools.map((school) => [school.slug, school.name]));
-  const players = getPlayerSeasonStats(2026).filter((player) => featuredSlugs.has(player.schoolSlug));
+  const players = pool.filter((player) => featuredSlugs.has(player.schoolSlug));
 
   const passing: LeaderRow[] = players
     .filter((player) => player.passing.attempts > 0)
@@ -62,7 +63,7 @@ export default function AreaLeaders() {
       playerId: player.playerId,
       player: player.player,
       schoolSlug: player.schoolSlug,
-      gamesRecorded: player.gamesRecorded,
+      source: coverageText(player.completeness.passing, player, "passing"),
       value: player.passing.yards,
       detail: `${player.passing.completions}/${player.passing.attempts} · ${formatTouchdownDetail(player.passing.touchdowns)} · ${player.passing.interceptions ?? "—"} INT`,
       completeness: player.completeness.passing,
@@ -76,7 +77,7 @@ export default function AreaLeaders() {
       playerId: player.playerId,
       player: player.player,
       schoolSlug: player.schoolSlug,
-      gamesRecorded: player.gamesRecorded,
+      source: coverageText(player.completeness.rushing, player, "rushing"),
       value: player.rushing.yards,
       detail: `${player.rushing.attempts} CAR · ${formatTouchdownDetail(player.rushing.touchdowns)}`,
       completeness: player.completeness.rushing,
@@ -90,13 +91,15 @@ export default function AreaLeaders() {
       playerId: player.playerId,
       player: player.player,
       schoolSlug: player.schoolSlug,
-      gamesRecorded: player.gamesRecorded,
+      source: coverageText(player.completeness.receiving, player, "receiving"),
       value: player.receiving.yards,
       detail: `${player.receiving.receptions} REC · ${formatTouchdownDetail(player.receiving.touchdowns)}`,
       completeness: player.completeness.receiving,
     }));
 
+  // Only combine matching periods. A missing category is not a reported zero.
   const allPurpose: LeaderRow[] = players
+    .filter(p => !hasSeasonReport(p) || (p.completeness.rushing.seasonReport && p.completeness.receiving.seasonReport))
     .map((player) => ({
       player,
       yards: player.rushing.yards + player.receiving.yards,
@@ -108,13 +111,23 @@ export default function AreaLeaders() {
       playerId: player.playerId,
       player: player.player,
       schoolSlug: player.schoolSlug,
-      gamesRecorded: player.gamesRecorded,
+      source: hasSeasonReport(player) ? "Season" : `${player.gamesRecorded} logs`,
       value: yards,
       detail: `${number(player.rushing.yards)} RUSH · ${number(player.receiving.yards)} REC`,
       completeness: combineCategoryStates([player.completeness.rushing, player.completeness.receiving]),
     }));
 
   const totalTouchdowns: LeaderRow[] = players
+    .map(p => {
+      if (!hasSeasonReport(p)) return p;
+      // A missing season category makes the verified TD sum a lower bound.
+      return {
+        ...p,
+        passing: p.completeness.passing.seasonReport ? p.passing : { ...p.passing, touchdowns: undefined },
+        rushing: p.completeness.rushing.seasonReport ? p.rushing : { ...p.rushing, touchdowns: undefined },
+        receiving: p.completeness.receiving.seasonReport ? p.receiving : { ...p.receiving, touchdowns: undefined },
+      };
+    })
     .map((player) => ({
       player,
       touchdownTotal: sumVerifiedStats([
@@ -135,11 +148,11 @@ export default function AreaLeaders() {
       playerId: player.playerId,
       player: player.player,
       schoolSlug: player.schoolSlug,
-      gamesRecorded: player.gamesRecorded,
+      source: hasSeasonReport(player) ? "Season" : `${player.gamesRecorded} logs`,
       value: touchdownTotal.value ?? 0,
       valueSuffix: touchdownTotal.complete ? undefined : "+",
       detail: touchdownDetail(player),
-      completeness: combineCategoryStates([player.completeness.passing, player.completeness.rushing, player.completeness.receiving]),
+      completeness: touchdownTotal.complete ? combineCategoryStates([player.completeness.passing, player.completeness.rushing, player.completeness.receiving]) : { status: "partial" as const },
     }));
 
   const cards: LeaderCard[] = [
@@ -188,14 +201,14 @@ export default function AreaLeaders() {
               <div className="divide-y divide-white/10">
                 {card.rows.map((row, index) => (
                   <div key={`${card.title}-${row.playerId}`} className="grid grid-cols-[22px_1fr_auto] items-center gap-2 px-3 py-2.5 sm:grid-cols-[28px_1fr_auto] sm:gap-3 sm:px-4 sm:py-4">
-                    <span className="text-sm font-black text-white/25 sm:text-lg">{definitiveRanking ? index + 1 : "•"}</span>
+                    <span className="text-sm font-black text-white/25 sm:text-lg">{definitiveRanking ? competitionRank(card.rows, index, entry => entry.value) : "•"}</span>
                     <div className="min-w-0">
                       <p className="truncate text-xs font-black text-white sm:text-sm">{row.player}</p>
                       <Link
                         href={`/schools/${row.schoolSlug}`}
                         className="mt-0.5 block truncate text-[8px] font-black uppercase tracking-[0.1em] text-white/40 transition hover:text-white/70 sm:text-[10px] sm:tracking-[0.14em]"
                       >
-                        {schoolNames.get(row.schoolSlug) ?? row.schoolSlug} · {row.gamesRecorded} G
+                        {schoolNames.get(row.schoolSlug) ?? row.schoolSlug} · {row.source}
                       </Link>
                       <p className="mt-0.5 truncate text-[8px] font-semibold uppercase tracking-[0.05em] text-white/30 sm:mt-1 sm:text-[10px] sm:tracking-[0.08em]">
                         {row.detail}

@@ -1,3 +1,4 @@
+// These historical assertions use the original game-log view, before any cumulative reports.
 import assert from "node:assert/strict";
 import test from "node:test";
 
@@ -58,7 +59,7 @@ test("Young's corrected six-game baseline remains intact after later weekly addi
   const week7=gameStats.find(g=>g.gameId==="albany-at-stamford-2026-week-7")!;
   const added=week7.receiving.find(line=>line.schoolSlug==="stamford"&&line.player==="Slayden Young")!;
   assert.deepEqual([added.receptions,added.yards],[5,73]);
-  const players = getPlayerSeasonStats(2026).filter((player) => player.schoolSlug === "stamford" && player.player === "Slayden Young");
+  const players = getPlayerSeasonStats(2026, []).filter((player) => player.schoolSlug === "stamford" && player.player === "Slayden Young");
   assert.equal(players.length, 1);
   assert.equal(players[0].playerId, getPlayerId("stamford", "Slayden Young", 2026));
   assert.equal(players[0].gamesRecorded, 8);

@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const title = `${district.name} 2026 Stat Leaders | VarsityVue`;
-  const description = `${district.name} 2026 rushing, passing, receiving, and efficiency leaders based on verified game statistics currently available to VarsityVue.`;
+  const description = `${district.name} 2026 rushing, passing, receiving, and efficiency leaders based on verified statistics currently available to VarsityVue.`;
 
   return {
     alternates: {

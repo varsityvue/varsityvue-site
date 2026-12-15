@@ -1,3 +1,4 @@
+import { competitionRank, coverageText, hasPlayerStats, hasSeasonReport } from "@/lib/season-reports";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -15,22 +16,19 @@ const SEASON = 2026;
 type Props = { params: Promise<{ playerId: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { playerId } = await params;
-  const player = getPlayerSeasonStat(playerId, SEASON);
+  const { playerId: requestedId } = await params;
+  const player = getPlayerSeasonStat(requestedId, SEASON);
   if (!player) return { title: "Player Not Found" };
 
+  const playerId = player.playerId;
   const school = getSchoolBySlug(player.schoolSlug);
   const profile = getPlayerProfile(playerId, SEASON);
   const position = profile?.positions?.length ? ` ${profile.positions.join("/")}` : "";
-  const hasStats = player.gamesRecorded > 0;
-  const hasRushing = player.rushing.attempts > 0;
-  const hasPassing = player.passing.attempts > 0;
-  const hasReceiving = player.receiving.receptions > 0;
-
+  const hasStats = hasPlayerStats(player);
   return {
     title: `${player.player} 2026 Football Profile`,
     description: hasStats
-      ? `${player.player}${position} ${SEASON} football profile, verified statistics, and game log currently on file for ${school?.name ?? player.schoolSlug}.`
+      ? `${player.player}${position} ${SEASON} football profile, verified statistics for ${school?.name ?? player.schoolSlug}.`
       : `${player.player}${position} ${SEASON} football roster profile for ${school?.name ?? player.schoolSlug}, with verified player information currently on file.`,
     alternates: {
       canonical: `/players/${playerId}`,
@@ -39,21 +37,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function PlayerPage({ params }: Props) {
-  const { playerId } = await params;
-  const player = getPlayerSeasonStat(playerId, SEASON);
+  const { playerId: requestedId } = await params;
+  const player = getPlayerSeasonStat(requestedId, SEASON);
   if (!player) notFound();
 
+  const playerId = player.playerId;
   const school = getSchoolBySlug(player.schoolSlug);
   const district = school ? getDistrictById(school.districtId) : undefined;
   const profile = getPlayerProfile(playerId, SEASON);
   const gameLog = await getPlayerGameLog(playerId, SEASON);
 
-  const rushingRank = rankOf(getRushingLeaders({ season: SEASON, minAttempts: 1 }), playerId);
-  const districtRushingRank = district ? rankOf(getRushingLeaders({ season: SEASON, districtId: district.id, minAttempts: 1 }), playerId) : undefined;
-  const passingRank = rankOf(getPassingLeaders({ season: SEASON, minAttempts: 1 }), playerId);
-  const receivingRank = rankOf(getReceivingLeaders({ season: SEASON, minReceptions: 1 }), playerId);
-  const hasStats = player.gamesRecorded > 0;
-  const hasRushing = player.rushing.attempts > 0;
+  const rushingRank = rankOf(getRushingLeaders({ season: SEASON, minAttempts: 1 }), playerId, row => row.rushing.yards);
+  const districtRushingRank = district ? rankOf(getRushingLeaders({ season: SEASON, districtId: district.id, minAttempts: 1 }), playerId, row => row.rushing.yards) : undefined;
+  const passingRank = rankOf(getPassingLeaders({ season: SEASON, minAttempts: 1 }), playerId, row => row.passing.yards);
+  const receivingRank = rankOf(getReceivingLeaders({ season: SEASON, minReceptions: 1 }), playerId, row => row.receiving.yards);
+  const hasStats = hasPlayerStats(player);
+  const hasRushing = player.rushing.attempts > 0 ||
+    (!!player.completeness.rushing.seasonReport && player.rushing.yards !== 0);
   const hasPassing = player.passing.attempts > 0;
   const hasReceiving = player.receiving.receptions > 0;
 
@@ -78,20 +78,20 @@ export default async function PlayerPage({ params }: Props) {
                 {district && <><span className="text-white/20">•</span><Link href={`/stats/districts/${district.slug}`} className="transition hover:text-white">{district.name}</Link></>}
               </div>
             </div>
-            <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black/35 px-3.5 py-2.5 sm:block sm:rounded-2xl sm:px-5 sm:py-4 sm:text-right"><p className="text-[8px] font-black uppercase tracking-[0.12em] text-white/35 sm:text-[10px] sm:tracking-[0.18em]">Verified games on file</p><p className="text-2xl font-black sm:mt-1 sm:text-3xl">{player.gamesRecorded}</p></div>
+            <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black/35 px-3.5 py-2.5 sm:block sm:rounded-2xl sm:px-5 sm:py-4 sm:text-right"><p className="text-[8px] font-black uppercase tracking-[0.12em] text-white/35 sm:text-[10px] sm:tracking-[0.18em]">Individual game logs</p><p className="text-2xl font-black sm:mt-1 sm:text-3xl">{player.gamesRecorded}</p></div>
           </div>
         </div>
       </section>
 
       <section className="px-4 py-5 sm:px-6 sm:py-8 lg:px-8"><div className="mx-auto max-w-7xl space-y-5 sm:space-y-8">
-        <div className="rounded-xl border border-white/10 bg-white/[0.035] p-4 sm:rounded-2xl sm:p-5"><p className="text-[9px] font-black uppercase tracking-[0.14em] text-white/40 sm:text-xs sm:tracking-[0.18em]">2026 data status</p><p className="mt-1.5 max-w-4xl text-xs leading-5 text-white/55 sm:mt-2 sm:text-sm sm:leading-6">{hasStats ? `Season totals below are calculated from ${player.gamesRecorded} verified game${player.gamesRecorded === 1 ? "" : "s"} currently on file. Additional games will be added as verified statistics become available.` : "This player has a verified roster profile, but no verified game statistics are on file yet. Statistical sections will populate as game reports become available."}</p></div>
+        <div className="rounded-xl border border-white/10 bg-white/[0.035] p-4 sm:rounded-2xl sm:p-5"><p className="text-[9px] font-black uppercase tracking-[0.14em] text-white/40 sm:text-xs sm:tracking-[0.18em]">2026 data status</p><p className="mt-1.5 max-w-4xl text-xs leading-5 text-white/55 sm:mt-2 sm:text-sm sm:leading-6">{hasSeasonReport(player) ? `Season figures include playoffs. GP means games played. The weekly log lists only games with an individual report on file. A dash means unavailable.` : hasStats ? `Season totals below are calculated from ${player.gamesRecorded} verified game${player.gamesRecorded === 1 ? "" : "s"} currently on file. Additional games will be added as verified statistics become available.` : "This player has a verified roster profile, but no verified game statistics are on file yet. Statistical sections will populate as game reports become available."}</p></div>
 
         {profile?.bio ? <section className="rounded-xl border border-white/10 bg-white/[0.035] p-4 sm:rounded-2xl sm:p-5"><p className="text-[9px] font-black uppercase tracking-[0.14em] text-white/40 sm:text-xs sm:tracking-[0.18em]">Player Note</p><p className="mt-2 max-w-4xl text-xs leading-5 text-white/55 sm:text-sm sm:leading-7">{profile.bio}</p></section> : null}
 
         {hasStats ? <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-2.5 sm:gap-4">
-          {hasRushing ? <StatCard label="Rushing" completeness={player.completeness.rushing} headline={`${player.rushing.yards.toLocaleString()} yards`} details={`${player.rushing.attempts} carries · ${formatTouchdownDetail(player.rushing.touchdowns)} · ${player.rushing.yardsPerCarry} YPC`} /> : null}
-          {hasPassing ? <StatCard label="Passing" completeness={player.completeness.passing} headline={`${player.passing.yards.toLocaleString()} yards`} details={`${player.passing.completions}/${player.passing.attempts} · ${formatTouchdownDetail(player.passing.touchdowns)} · ${player.passing.interceptions ?? "—"} INT · ${player.passing.completionPercentage}%`} /> : null}
-          {hasReceiving ? <StatCard label="Receiving" completeness={player.completeness.receiving} headline={`${player.receiving.yards.toLocaleString()} yards`} details={`${player.receiving.receptions} receptions · ${formatTouchdownDetail(player.receiving.touchdowns)} · ${player.receiving.yardsPerReception} YPR`} /> : null}
+          {hasRushing ? <StatCard label={`Rushing · ${coverageText(player.completeness.rushing, player, "rushing")}`} completeness={player.completeness.rushing} headline={`${player.rushing.yards.toLocaleString()} ${player.rushing.yards === 1 ? "yard" : "yards"}`} details={`${player.rushing.attempts} ${player.rushing.attempts === 1 ? "carry" : "carries"} · ${formatTouchdownDetail(player.rushing.touchdowns)} · ${player.rushing.yardsPerCarry ?? "—"} YPC`} /> : null}
+          {hasPassing ? <StatCard label={`Passing · ${coverageText(player.completeness.passing, player, "passing")}`} completeness={player.completeness.passing} headline={`${player.passing.yards.toLocaleString()} yards`} details={`${player.passing.completions}/${player.passing.attempts} · ${formatTouchdownDetail(player.passing.touchdowns)} · ${player.passing.interceptions ?? "—"} INT · ${player.passing.completionPercentage}%`} /> : null}
+          {hasReceiving ? <StatCard label={`Receiving · ${coverageText(player.completeness.receiving, player, "receiving")}`} completeness={player.completeness.receiving} headline={`${player.receiving.yards.toLocaleString()} yards`} details={`${player.receiving.receptions} ${player.receiving.receptions === 1 ? "reception" : "receptions"} · ${formatTouchdownDetail(player.receiving.touchdowns)} · ${player.receiving.yardsPerReception} YPR`} /> : null}
         </div> : null}
 
         {hasStats && <section className="overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/[0.045] shadow-2xl sm:rounded-[1.75rem]"><div className="h-1" style={{ backgroundColor: primary }} /><div className="p-4 sm:p-6 md:p-7"><p className="text-[9px] font-black uppercase tracking-[0.2em] text-white/40 sm:text-xs sm:tracking-[0.28em]">Stats On File</p><h2 className="mt-1.5 text-2xl font-black sm:mt-2 sm:text-3xl">Current VarsityVue rankings</h2><div className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-2 sm:mt-6 sm:gap-4">{hasRushing ? <><RankCard label="Overall Rushing" rank={rushingRank} /><RankCard label="District Rushing" rank={districtRushingRank} /></> : null}{hasPassing ? <RankCard label="Overall Passing" rank={passingRank} /> : null}{hasReceiving ? <RankCard label="Overall Receiving" rank={receivingRank} /> : null}</div><p className="mt-4 text-[10px] leading-4 text-white/35 sm:mt-5 sm:text-xs sm:leading-5">Rankings reflect only verified statistics currently on file with VarsityVue. Coverage is still expanding and may not include every player, school, or game in the coverage area.</p></div></section>}
@@ -125,7 +125,9 @@ export default async function PlayerPage({ params }: Props) {
   );
 }
 
-function rankOf<T extends { playerId: string }>(entries: T[], playerId: string) { const index = entries.findIndex((entry) => entry.playerId === playerId); return index >= 0 ? index + 1 : undefined; }
+function rankOf<T extends { playerId: string }>(entries: T[], playerId: string, yards: (row: T) => number) {
+  return competitionRank(entries, entries.findIndex(entry => entry.playerId === playerId), yards);
+}
 function showCompleteness(completeness: StatCompletenessDetail) { return completeness.status === "complete" || completeness.status === "partial"; }
 function StatCard({ label, headline, details, completeness }: { label: string; headline: string; details: string; completeness: StatCompletenessDetail }) { return <div className="rounded-[1.2rem] border border-white/10 bg-white/[0.045] p-4 shadow-xl sm:rounded-[1.5rem] sm:p-5"><div className="flex flex-wrap items-center justify-between gap-2"><p className="text-[9px] font-black uppercase tracking-[0.16em] text-white/40 sm:text-xs sm:tracking-[0.22em]">{label}</p>{showCompleteness(completeness) ? <StatCompletenessBadge completeness={completeness} hasValues compact /> : null}</div><p className="mt-2 text-2xl font-black text-white sm:mt-3 sm:text-3xl">{headline}</p><p className="mt-1.5 text-xs leading-5 text-white/45 sm:mt-2 sm:text-sm">{details}</p></div>; }
 function RankCard({ label, rank }: { label: string; rank?: number }) { return <div className="rounded-xl border border-white/10 bg-black/30 p-3 sm:rounded-2xl sm:p-5"><p className="text-[8px] font-black uppercase tracking-[0.12em] text-white/35 sm:text-[10px] sm:tracking-[0.16em]">{label}</p><p className="mt-1.5 text-xl font-black sm:mt-2 sm:text-3xl">{rank ? `#${rank}` : "—"}</p></div>; }

@@ -8,6 +8,8 @@ import { gameStats } from "@/lib/all-game-stats";
 import { getCategoryCompleteness } from "@/data/stat-completeness";
 
 export type AggregateStatCompleteness = StatCompletenessDetail & {
+  // The original coverage counters always refer to games in the log catalog.
+  seasonReport?: { through: string; teamGames: number; gamesPlayed?: number; logStatus: StatCompletenessStatus };
   gamesConsidered: number;
   gamesWithValues: number;
   hasUnknownCoverage: boolean;

@@ -1,3 +1,4 @@
+import { goldthwaiteCloseout } from "@/data/goldthwaite-closeout";
 import { gameStats as baseGameStats } from "@/data/game-stats";
 import { week2GameStats } from "@/data/week2-game-stats";
 import { coachGameStats } from "@/data/coach-game-stats";
@@ -35,6 +36,7 @@ const combinedGameStats = [
   ...goldthwaiteCoachWeek5Week6Stats,
   ...ownerWeek7GameStats,
   ...ownerWeek8GameStats,
+  ...goldthwaiteCloseout,
 ];
 
 function getGameIdentity(game: (typeof combinedGameStats)[number]) {

@@ -1,3 +1,4 @@
+import { hasPlayerStats } from "@/lib/season-reports";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -101,14 +102,14 @@ export default async function SchoolRosterPage({ params }: Props) {
           : staticRoster.find((candidate) => normalizeName(candidate.name) === normalizeName(name));
         const canonicalPlayerId = profile?.playerId ?? player.player_profile_id ?? getPlayerId(slug, name, SEASON);
         const publicPlayer = getPlayerSeasonStat(canonicalPlayerId, SEASON);
-        const hasStats = (publicPlayer?.gamesRecorded ?? 0) > 0;
+        const hasStats = hasPlayerStats(publicPlayer);
         const hasProfile = Boolean(profile || player.player_profile_id);
 
         return {
           key: `managed:${player.id}`,
           playerId: publicPlayer ? canonicalPlayerId : undefined,
           actionLabel: publicPlayer ? (hasStats ? "Stats →" : hasProfile ? "Profile →" : undefined) : undefined,
-          name,
+          name: publicPlayer && publicPlayer.playerId !== canonicalPlayerId ? publicPlayer.player : name,
           jerseyNumber: player.jersey_number === null ? undefined : String(player.jersey_number),
           grade: gradeLabel(player.grade) ?? profile?.grade,
           positions: player.position
@@ -121,7 +122,7 @@ export default async function SchoolRosterPage({ params }: Props) {
         return {
           key: `profile:${player.playerId}`,
           playerId: player.playerId,
-          actionLabel: (publicPlayer?.gamesRecorded ?? 0) > 0 ? "Stats →" as const : "Profile →" as const,
+          actionLabel: hasPlayerStats(publicPlayer) ? "Stats →" as const : "Profile →" as const,
           name: player.name,
           jerseyNumber: player.jerseyNumber,
           grade: player.grade,

@@ -1,3 +1,4 @@
+import { hasPlayerStats } from "@/lib/season-reports";
 import type { MetadataRoute } from "next";
 import { districts } from "../data/districts";
 import { getSchools } from "../lib/schools";
@@ -23,7 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   );
   const verifiedPlayers = getPlayerSeasonStats(2026).filter(
     (player) =>
-      player.gamesRecorded > 0 &&
+      hasPlayerStats(player) &&
       featuredSchoolSlugs.has(player.schoolSlug)
   );
   const districtIdsWithVerifiedStats = new Set(

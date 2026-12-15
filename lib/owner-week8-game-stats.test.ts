@@ -1,3 +1,4 @@
+// These historical assertions use the original game-log view, before any cumulative reports.
 import assert from "node:assert/strict";
 import test from "node:test";
 import { ownerWeek8GameStats, ownerWeek8DetailedStats } from "@/data/owner-week8-game-stats";
@@ -50,7 +51,7 @@ test("team, district and area leaderboards share updated identities and one Week
     const id=getPlayerId(school,name,2026);
     const leaders=kind==="passing"?getPassingLeaders:kind==="rushing"?getRushingLeaders:getReceivingLeaders;
     for(const scope of [{},{schoolSlug:school},{districtId:getSchoolBySlug(school)!.districtId}]) {
-      const entries=leaders(scope).filter(p=>p.playerId===id);
+      const entries=leaders(scope, []).filter(p=>p.playerId===id);
       assert.equal(entries.length,1);
       const entry=entries[0];
       const actual="passing" in entry?entry.passing.yards:"rushing" in entry?entry.rushing.yards:entry.receiving.yards;
@@ -106,13 +107,13 @@ test("Goldthwaite and Albany offense reconcile with owner-approved corrections",
   assert.ok(!detail.teamMetrics.some(m=>/possession/i.test(m.label)));
   assert.deepEqual(detail.tables.find(t=>t.title==="Kicking")!.rows[0].values,[8,8]);
   for(const [school,name,category,weekYards,total] of [
-    ["goldthwaite","Landry Sanderson","rushing",232,1155],
+    ["goldthwaite","Landry Sanderson","rushing",232,1917],
     ["albany","Clay Chapman","passing",86,1208],
   ] as const) {
     const playerId=getPlayerId(school,name,2026);
     const leaders=category==="rushing"?getRushingLeaders:getPassingLeaders;
     for(const scope of [{},{schoolSlug:school},{districtId:getSchoolBySlug(school)!.districtId}]) {
-      const rows=leaders(scope).filter(p=>p.playerId===playerId);
+      const rows=leaders(scope, []).filter(p=>p.playerId===playerId);
       assert.equal(rows.length,1);
       assert.equal("rushing" in rows[0]?rows[0].rushing.yards:rows[0].passing.yards,total);
     }
