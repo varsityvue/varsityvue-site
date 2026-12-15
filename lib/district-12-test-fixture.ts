@@ -299,7 +299,37 @@ export const retrospectiveDistrict12Ids = new Set(retrospectiveDistrict12Results
 
 // Immutable migration catalogs describe the application at their original dates.
 // Assert every newly published historical final before comparing that legacy scope.
+// Added after the September snapshots. Week 2 (Holliday) was already present.
+// Pin these independently of the live schedule and omit only these exact IDs.
+const retrospectiveMuenster = [
+  [1, "muenster", "lindsay", "2026-08-28T19:00:00-05:00", 55, 0],
+  [3, "muenster", "windthorst", "2026-09-11T19:00:00-05:00", 33, 28],
+  [4, "collinsville", "muenster", "2026-09-18T19:00:00-05:00", 50, 47],
+  [5, "fort-worth-christian", "muenster", "2026-09-25T19:00:00-05:00", 21, 38],
+  [7, "muenster", "tioga", "2026-10-09T19:00:00-05:00", 53, 48],
+  [8, "muenster", "alvord", "2026-10-16T19:00:00-05:00", 56, 7],
+  [9, "nocona", "muenster", "2026-10-23T19:00:00-05:00", 31, 56],
+  [10, "muenster", "chico", "2026-10-30T19:00:00-05:00", 66, 14],
+  [11, "olney", "muenster", "2026-11-06T19:00:00-06:00", 0, 76],
+] as const;
+
 export function historicalCatalogBeforeDistrict12(games: Game[]): Game[] {
+  const muensterIds = new Set<string>();
+  for (const [week, away, home, kickoff, awayScore, homeScore] of retrospectiveMuenster) {
+    const id = `${away}-at-${home}-2026-week-${week}`;
+    const rows = games.filter(game => game.id === id);
+    assert.equal(rows.length, 1, id);
+    const game = rows[0];
+    const district = week >= 7;
+    assert.deepEqual(
+      [game.season, game.week, game.awaySchoolSlug, game.homeSchoolSlug, game.kickoff,
+        game.gameType, game.districtGame, game.status, game.sourceStatus, game.awayScore, game.homeScore],
+      [2026, week, away, home, kickoff, district ? "district" : "regular", district,
+        "final", "verified", awayScore, homeScore], id);
+    assert.deepEqual(game.score, { away: awayScore, home: homeScore, period: "Final" }, id);
+    muensterIds.add(id);
+  }
+  assert.equal(muensterIds.size, 9);
   for (const [id,week,away,home] of october17Delta) {
     const rows=games.filter(g=>g.id===id);assert.equal(rows.length,1,id);
     assert.deepEqual([rows[0].week,rows[0].awaySchoolSlug,rows[0].homeSchoolSlug,rows[0].districtGame],[week,away,home,true]);
@@ -323,6 +353,6 @@ export function historicalCatalogBeforeDistrict12(games: Game[]): Game[] {
   assert.equal(jarrell.awayScore, 32);
   assert.deepEqual(jarrell.score, { home: 13, away: 32, period: "Final" });
   assert.equal(jarrell.kickoff, "2026-09-11T19:00:00-05:00");
-  return games.filter(g => !retrospectiveDistrict12Ids.has(g.id) && !october17Ids.has(g.id)).map(g =>
+  return games.filter(g => !muensterIds.has(g.id) && !retrospectiveDistrict12Ids.has(g.id) && !october17Ids.has(g.id)).map(g =>
     g.id === jarrell.id ? { ...g, homeSchoolSlug: "jarrell", awaySchoolSlug: "austin", homeTeam: "Jarrell", awayTeam: "Austin", homeScore: 32, awayScore: 13, score: { home: 32, away: 13, period: "Final" } } : g);
 }
