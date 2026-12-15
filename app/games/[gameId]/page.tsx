@@ -136,6 +136,16 @@ export default async function GamePage({ params, searchParams }: GamePageProps) 
           </div>
           <p className="mt-3 hidden text-sm font-bold text-white/75 lg:block">{formatGameDate(kickoffValue)}</p>
           <GameCenterActions links={game.id === "2026-area-2a-d2-ii-3" ? [...(game.mediaLinks ?? []), { label: "KOXE Goldthwaite audio", url: "https://www.koxe.com/live-streaming-video-goldthwaite/", type: "radio" as const }, { label: "NFHS Network Goldthwaite video", url: "https://www.nfhsnetwork.com/events/uil/gamff9a80a1c6", type: "stream" as const }] : game.gameType === "playoff" && [game.homeTeam, game.awayTeam].some((name) => name?.toLowerCase() === "mason") && [game.homeTeam, game.awayTeam].some((name) => name?.toLowerCase() === "tioga") ? [...(game.mediaLinks ?? []), { label: "NFHS Network Mason Tioga video", url: "https://www.nfhsnetwork.com/events/uil/gam514c012e66", type: "stream" as const }] : game.id === "2026-area-2a-d1-ii-1" ? [...(game.mediaLinks ?? []), { label: "NFHS Network Cisco Johnson City video", url: "https://www.nfhsnetwork.com/events/cisco-high-school-cisco-tx/gam2495ee81d0", type: "stream" as const }] : game.mediaLinks} gameId={game.id} gameStatus={game.status} showReportScore={showReportScore} />
+          {game.id === "2026-state-championship-2a-d2" && ["upcoming", "live"].includes(game.status) && (
+            <a data-game-action="broadcast" href="https://www.youtube.com/watch?v=u0XpAUrlU3k"
+               target="_blank" rel="noopener noreferrer"
+               className="mt-3 flex min-h-11 w-fit flex-col rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2">
+              <span>Bremond hometown broadcast <span aria-hidden="true">↗</span></span>
+              <span className="text-xs font-medium text-white/80">
+                {game.status === "upcoming" ? "YouTube · Pregame at 6:30 PM CT" : "Bremond Tigers Football on YouTube"}
+              </span>
+            </a>
+          )}
           {game.season === 2026 && game.playoff?.round === "State Championship" && ["upcoming", "live"].includes(game.status) && (
             <a className="mt-2 inline-flex min-h-11 items-center text-sm font-bold text-white underline underline-offset-4"
                href="https://www.uiltexas.org/football/state/football-state-championships-broadcast-information">
