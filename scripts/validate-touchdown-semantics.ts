@@ -1,3 +1,4 @@
+// These historical assertions use the original game-log view, before any cumulative reports.
 import assert from "node:assert/strict";
 
 import { gameStats } from "@/lib/all-game-stats";
@@ -17,7 +18,7 @@ assert.equal(formatTouchdownCount(0), "0");
 assert.equal(formatTouchdownCount(undefined), "—");
 assert.equal(formatTouchdownDetail(undefined), "TD unavailable");
 
-const players = getPlayerSeasonStats(2026);
+const players = getPlayerSeasonStats(2026, []);
 const findPlayer = (name: string, schoolSlug = "de-leon") => players.find((player) => player.player === name && player.schoolSlug === schoolSlug);
 
 assert.equal(findPlayer("Bryce Burkeen")?.receiving.touchdowns, 8, "Week 8 adds one receiving touchdown to the prior seven");

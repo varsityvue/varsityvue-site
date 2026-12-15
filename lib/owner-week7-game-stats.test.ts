@@ -1,3 +1,4 @@
+// These historical assertions use the original game-log view, before any cumulative reports.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -12,7 +13,7 @@ import { getGames } from "@/lib/games";
 import { validateGameStats } from "@/lib/game-stats-validation";
 import { getPlayerGameLog } from "@/lib/player-game-log";
 import { getPlayerId } from "@/lib/player-identity";
-import { getPlayerSeasonStat, getPassingLeaders, getRushingLeaders, getReceivingLeaders } from "@/lib/player-stats";
+import { getPlayerSeasonStats, getPlayerSeasonStat, getPassingLeaders, getRushingLeaders, getReceivingLeaders } from "@/lib/player-stats";
 import { reconcileStatCatalogs } from "@/lib/stat-reconciliation";
 
 function stable(value: unknown): unknown {
@@ -65,7 +66,7 @@ test("blank TD/INT stays unknown and De Leon's five TDs belong only to Lane Couc
   assert.equal(g.rushing.find(l=>l.player==="Lane Couch")?.touchdowns,5);
   assert.ok([...g.passing,...g.receiving,...g.rushing.filter(l=>l.player!=="Lane Couch")].every(l=>l.touchdowns===0));
   assert.equal(g.receiving.find(l=>l.player==="Lane Couch")?.touchdowns,0);
-  assert.equal(getPlayerSeasonStat(getPlayerId("comanche","Cooper Welch",2026))?.passing.interceptions,undefined);
+  assert.equal(getPlayerSeasonStat(getPlayerId("comanche","Cooper Welch",2026), 2026, [])?.passing.interceptions,undefined);
 });
 
 test("Goldthwaite touchdown-only plays are partial and preserve nine PATs as evidence", () => {
@@ -77,21 +78,21 @@ test("Goldthwaite touchdown-only plays are partial and preserve nine PATs as evi
 });
 
 test("season leaders incorporate weekly additions and retain existing player IDs", async () => {
-  assert.deepEqual(getPassingLeaders({minAttempts:1}).slice(0,3).map(p=>[p.player,p.passing.yards]),[["Miles Follis",2388],["Trot Jordan",1926],["Hayes Greenway",1250]]);
-  assert.deepEqual(getRushingLeaders({minAttempts:1}).slice(0,3).map(p=>[p.player,p.rushing.yards]),[["Lane Couch",1440],["Landry Sanderson",1155],["Zyler McClendon",682]]);
-  assert.deepEqual(getReceivingLeaders({minReceptions:1}).slice(0,3).map(p=>[p.player,p.receiving.yards]),[["Caden Monk",940],["Levi Vahlenkamp",868],["Slayden Young",704]]);
-  const id=getPlayerId("de-leon","Lane Couch",2026),player=getPlayerSeasonStat(id)!;
+  assert.deepEqual(getPassingLeaders({minAttempts:1}, []).slice(0,3).map(p=>[p.player,p.passing.yards]),[["Miles Follis",2388],["Trot Jordan",1926],["Hayes Greenway",1925]]);
+  assert.deepEqual(getRushingLeaders({minAttempts:1}, []).slice(0,3).map(p=>[p.player,p.rushing.yards]),[["Landry Sanderson",1917],["Lane Couch",1440],["Zyler McClendon",682]]);
+  assert.deepEqual(getReceivingLeaders({minReceptions:1}, []).slice(0,3).map(p=>[p.player,p.receiving.yards]),[["Caden Monk",940],["Levi Vahlenkamp",868],["Aidyn Lee",765]]);
+  const id=getPlayerId("de-leon","Lane Couch",2026),player=getPlayerSeasonStat(id, 2026, [])!;
   assert.equal(player.rushing.yards+player.receiving.yards,1447);
   const log=await getPlayerGameLog(id,2026,getGames());
   const week7=log.filter(g=>g.gameId==="de-leon-at-hawley-2026-week-7");assert.equal(week7.length,1);
   assert.equal(week7[0].rushing?.yards,291);assert.equal(week7[0].rushing?.touchdowns,5);
-  const slayden=getPlayerSeasonStat(getPlayerId("stamford","Slayden Young",2026))!;
+  const slayden=getPlayerSeasonStat(getPlayerId("stamford","Slayden Young",2026), 2026, [])!;
   assert.equal(slayden.receiving.touchdowns,undefined);assert.equal(slayden.rushing.touchdowns,undefined);
 });
 
 test("homepage Area Leaders renders calculated all-purpose and partial total TD values", () => {
-  const html=renderToStaticMarkup(AreaLeaders());
-  for(const value of ["Area Leaders","All-Purpose","Total TDs","Hayes Greenway","Miles Follis","Trot Jordan","1,447","1,311","1,048","29+"]) assert.ok(html.includes(value),value);
+  const html=renderToStaticMarkup(AreaLeaders({ players: getPlayerSeasonStats(2026, []) }));
+  for(const value of ["Area Leaders","All-Purpose","Total TDs","Hayes Greenway","Miles Follis","Trot Jordan","1,447","2,106","1,048","29+"]) assert.ok(html.includes(value),value);
   assert.match(html,/Partial coverage/);
 });
 

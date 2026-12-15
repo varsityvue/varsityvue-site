@@ -1,3 +1,4 @@
+// These historical assertions use the original game-log view, before any cumulative reports.
 import assert from "node:assert/strict";
 
 import { getGameStats } from "@/lib/game-stats";
@@ -33,12 +34,12 @@ for (const [gameId, schoolSlug, category] of partialCases) {
   assert.equal(getSchoolSeasonCategoryCompleteness(schoolSlug, 2026, category).status, "partial", `${schoolSlug} season ${category} must remain partial.`);
 }
 
-const albanyPlayers = getPlayerSeasonStats(2026).filter((player) => player.schoolSlug === "albany" && player.rushing.attempts > 0);
+const albanyPlayers = getPlayerSeasonStats(2026, []).filter((player) => player.schoolSlug === "albany" && player.rushing.attempts > 0);
 assert.ok(albanyPlayers.length > 0, "Albany's verified rushing player values must remain public.");
 assert.ok(albanyPlayers.every((player) => player.completeness.rushing.status === "partial"), "Albany rushing totals must carry partial coverage.");
 
 const slaydenId = getPlayerId("stamford", "Slayden Young", 2026);
-const slayden = getPlayerSeasonStats(2026).find((player) => player.playerId === slaydenId);
+const slayden = getPlayerSeasonStats(2026, []).find((player) => player.playerId === slaydenId);
 assert.ok(slayden, "Slayden Young must resolve in season totals.");
 assert.equal(slayden.receiving.touchdowns, undefined, "Slayden Young's unknown receiving touchdowns must remain undefined.");
 assert.equal(slayden.completeness.receiving.status, "partial", "Slayden Young's season receiving coverage must be partial.");
@@ -69,7 +70,7 @@ assert.equal(combineStatCompleteness([{ status: "complete" }, { status: "unavail
 assert.equal(combineStatCompleteness([{ status: "unknown" }, { status: "unavailable" }], 0).status, "partial");
 assert.equal(combineStatCompleteness([{ status: "complete" }, { status: "complete" }], 2).status, "complete");
 assert.equal(isDefinitiveRanking([{ completeness: { status: "complete" } }, { completeness: { status: "complete" } }]), true, "All-complete control must retain ordinal ranking eligibility.");
-assert.equal(isDefinitiveRanking(getReceivingLeaders({ season: 2026, minReceptions: 1 })), false, "Mixed completeness must not produce definitive ordinal rankings.");
+assert.equal(isDefinitiveRanking(getReceivingLeaders({ season: 2026, minReceptions: 1 }, [])), false, "Mixed completeness must not produce definitive ordinal rankings.");
 
 console.log("Public statistics completeness validation passed.");
 console.log(`Known partial game/team/categories checked: ${partialCases.length}`);

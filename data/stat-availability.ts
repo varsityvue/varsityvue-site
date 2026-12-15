@@ -9,6 +9,11 @@ const DEFAULT_PENDING_NOTE =
   "Verified individual statistics have not yet been made available. VarsityVue adds game statistics as reliable data is received.";
 
 export const gameStatAvailability: Record<string, GameStatAvailability> = {
+  "2026-regional-semifinal-2a-d2-ii-2": { status: "partial", note: "Goldthwaite offensive player lines only. Rushing totals reflect the listed players." },
+  "2026-area-2a-d2-ii-3": { status: "partial", note: "Goldthwaite offensive player lines only. Rushing totals reflect the listed players." },
+  "goldthwaite-vs-hubbard-2026-bi-district": { status: "partial", note: "Goldthwaite offensive player lines only. Rushing totals reflect the listed players." },
+  "goldthwaite-at-stamford-2026-week-10": { status: "partial", note: "Goldthwaite offensive player lines only. Rushing totals reflect the listed players." },
+  "cross-plains-at-goldthwaite-2026-week-9": { status: "partial", note: "Goldthwaite offensive player lines only. Rushing totals reflect the listed players." },
   "cisco-at-hawley-2026-week-8": { status: "pending", note: "Quarter scores are available. Cisco's Week 8 team and player statistics have not yet been provided; no Hawley offensive statistics were included in this batch." },
   "goldthwaite-at-albany-2026-week-8": { status: "partial", note: "Coach-supplied offense and quarter scores are available for Goldthwaite and Albany. Other statistical categories were not supplied." },
 

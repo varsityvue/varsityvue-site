@@ -1,3 +1,4 @@
+import { hasPlayerStats } from "@/lib/season-reports";
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
 
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const school = player ? getSchoolBySlug(player.schoolSlug) : undefined;
   const shouldIndex = Boolean(
     player &&
-      player.gamesRecorded > 0 &&
+      hasPlayerStats(player) &&
       school?.status === "pilot"
   );
 

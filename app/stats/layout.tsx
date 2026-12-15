@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import type { Metadata } from "next";
 
 const description =
-  "VarsityVue 2026 football rushing, passing, and receiving leaders based on verified game statistics currently available.";
+  "VarsityVue 2026 football rushing, passing, and receiving leaders based on verified statistics currently available.";
 
 export const metadata: Metadata = {
   alternates: {
