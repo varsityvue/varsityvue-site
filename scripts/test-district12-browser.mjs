@@ -55,10 +55,12 @@ try{
    assert.equal(futureIds.length,3,slug+' remaining schedule');assert.equal(new Set(futureIds).size,3);
    await page.screenshot({path:`${evidence}/${slug}-schedule-${width}.png`,fullPage:true});results.push(`PASS ${width}px ${slug}: seven historical results, unique original routes and final-report controls closed`);
   }
-  for(const [week,total] of [[7,19],[8,19],[9,19]]){
+  for(const [week,addition] of [[7,'muenster-at-tioga'],[8,'muenster-at-alvord'],[9,'nocona-at-muenster']]){
+   const total=20; // 19 original matchups plus one retrospective Muenster final.
    response=await page.goto(base+`/games?season=2026&week=${week}&mode=all&filter=all`);assert.equal(response.status(),200);
    const hrefs=await page.locator('a.weekly-row-link').evaluateAll(links=>links.map(a=>new URL(a.href).pathname));
    const matchups=hrefs.filter(h=>h.endsWith(`-2026-week-${week}`));assert.equal(matchups.length,total);assert.equal(new Set(matchups).size,total);
+   assert.ok(matchups.includes(`/games/${addition}-2026-week-${week}`),addition);
    response=await page.goto(base+`/games?season=2026&week=${week}&mode=nearby&filter=all`);assert.equal(response.status(),200);
    await page.getByLabel('Or choose a school',{exact:false}).waitFor();
    await page.getByLabel('Or choose a school',{exact:false}).selectOption('china-spring');
