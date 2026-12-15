@@ -789,8 +789,9 @@ try {
     assert.equal(await recordTile('Panhandle', 'Season record').locator('p').first().innerText(), '8-4', 'Panhandle hub shows its verified record through Area');
     assert.equal(await overview.locator('p').nth(1).innerText(), '8-4', 'Panhandle season overview matches its record tile');
     await catalogPage.goto(origin + '/schools/nocona', { waitUntil: 'domcontentloaded' });
-    assert.equal(await recordTile('Nocona', 'Tracked games').locator('p').first().innerText(), '0-1', 'Nocona labels its tracked result');
-    assert.equal(await overview.locator('p').nth(1).innerText(), '0-1', 'Nocona overview matches its tracked result');
+    // Both Week 9 at Muenster and the bi-district game against Cisco are in the catalog.
+    assert.equal(await recordTile('Nocona', 'Tracked games').locator('p').first().innerText(), '0-2', 'Nocona labels its two tracked losses');
+    assert.equal(await overview.locator('p').nth(1).innerText(), '0-2', 'Nocona overview matches its tracked results');
     writeFileSync(clockFile, "");
     await catalogPage.goto(origin + '/districts/2a-d1-district-1', { waitUntil: 'domcontentloaded' });
     await catalogPage.getByText('This hub currently lists playoff schools added to VarsityVue. District membership and 2026 results may be incomplete.', { exact: true }).waitFor();
@@ -1433,6 +1434,22 @@ try {
   });
   const sharePage = await sharing.newPage();
   sharePage.on("pageerror", e => errors.push(e.message));
+  const spotlightPath = "/spotlight/bremond-jaden-scott-2026";
+  const spotlightUrl = "https://varsityvue.com" + spotlightPath;
+  await sharePage.setViewportSize({width: 390, height: 844});
+  await sharePage.goto(origin + "/schools/bremond");
+  const athleteShare = sharePage.locator("#jaden-scott-2026").getByRole("button", { name: /^Share Jaden Scott/ });
+  await athleteShare.click();
+  await sharePage.waitForFunction(url => window.shared.at(-1)?.url === url, spotlightUrl);
+  assert.equal(await sharePage.locator('meta[property="og:url"]').getAttribute("content"), "https://varsityvue.com/schools/bremond");
+  await sharePage.goto(origin + spotlightPath + "?fbclid=test");
+  assert.equal(await sharePage.locator('meta[property="og:url"]').getAttribute("content"), spotlightUrl);
+  assert.equal(await sharePage.locator('meta[property="og:image"]').getAttribute("content"), spotlightUrl + "/card.png");
+  await sharePage.evaluate(() => window.shareMode = "copy");
+  await athleteShare.click();
+  await sharePage.getByText("Link copied", {exact: true}).waitFor();
+  assert.deepEqual(await sharePage.evaluate(() => window.copied), [spotlightUrl]);
+  pass("Bremond hub and athlete shares have separate URLs. The spotlight copies its canonical link and declares the photo card.");
   for (const width of [390,400,430,1280]) {
     await sharePage.setViewportSize({width,height:900});
     for (const slug of ["hamilton","santo","de-leon","stephenville"]) {
