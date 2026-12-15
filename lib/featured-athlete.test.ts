@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { getFeaturedAthlete } from "@/data/featured-athletes";
+import { getFeaturedAthlete, getSpotlight } from "@/data/featured-athletes";
 import { getSchoolBySlug } from "@/lib/schools";
 
 test("Jaden Scott’s feature is limited to Bremond’s 2026 hub", () => {
@@ -31,4 +31,13 @@ test("touchdowns include both returns while scrimmage yards exclude returns", ()
   assert.equal(feature.kickoffTDs, 1);
   assert.equal(feature.totalTDs, 46);
   assert.equal(feature.scrimmageYards, 2270);
+});
+
+test("the athlete share link has its own permanent URL, even when a team changes its current feature", () => {
+  const athlete = getFeaturedAthlete("bremond", 2026)!;
+  assert.equal(athlete.shareUrl, "https://varsityvue.com/spotlight/bremond-jaden-scott-2026");
+  assert.equal(getSpotlight(athlete.id), athlete);
+  assert.equal(getSpotlight("windthorst-jaden-scott-2026"), null);
+  assert.equal(getSpotlight("bremond-jaden-scott-2025"), null);
+  assert.equal(athlete.photos[0].src, "/images/athletes/jaden-scott-action.jpg");
 });

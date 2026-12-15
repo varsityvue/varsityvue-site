@@ -1,16 +1,22 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { getFeaturedAthlete } from "@/data/featured-athletes";
+import { getFeaturedAthlete, type Spotlight } from "@/data/featured-athletes";
+import ShareAction from "@/components/ShareAction";
 import { getSchoolLogoPath } from "@/data/school-logos";
 import type { School } from "@/types/platform";
 import styles from "./FeaturedAthlete.module.css";
 
 export default function FeaturedAthlete({ school, season }: { school: School; season: number }) {
   const athlete = getFeaturedAthlete(school.slug, season);
-  if (!athlete) return null;
+  return athlete ? <FeaturedAthleteCard school={school} athlete={athlete} /> : null;
+}
 
-  const { anchor, name, number, photos, rushing, receiving } = athlete;
+export function FeaturedAthleteCard({ school, athlete, standalone = false }: {
+  school: School; athlete: Spotlight; standalone?: boolean;
+}) {
+  const { anchor, name, number, photos, rushing, receiving, season } = athlete;
   const logo = getSchoolLogoPath(school.slug);
+  const Heading = standalone ? "h1" : "h2";
   return (
     <section
       id={anchor}
@@ -23,9 +29,9 @@ export default function FeaturedAthlete({ school, season }: { school: School; se
             {number}
           </div>
           <p className={styles.kicker}>Featured Athlete</p>
-          <h2 id={`${anchor}-name`}>
+          <Heading className={styles.name} id={`${anchor}-name`}>
             {name} <span>#{number}</span>
-          </h2>
+          </Heading>
           <p className={styles.team}>
             {school.fullName} <span>·</span> Class of {athlete.classYear}
           </p>
@@ -109,9 +115,12 @@ export default function FeaturedAthlete({ school, season }: { school: School; se
             <p>{athlete.recap}</p>
           </div>
           <div className={styles.profileLinks}>
-            <a className={styles.hudl} href={athlete.hudl} aria-label={`View Hudl profile for ${name}`}>
-              View Hudl profile <ArrowUpRight aria-hidden="true" />
-            </a>
+            <div className={styles.actions}>
+              <a className={styles.hudl} href={athlete.hudl} aria-label={`View Hudl profile for ${name}`}>
+                View Hudl profile <ArrowUpRight aria-hidden="true" />
+              </a>
+              <ShareAction label="Share" title={`${name}’s featured athlete spotlight`} url={athlete.shareUrl} />
+            </div>
             <div className={styles.secondary}>
               <a href={`https://www.instagram.com/${athlete.instagram}/`}>
                 <svg
