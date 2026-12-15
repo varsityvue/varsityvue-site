@@ -1,0 +1,356 @@
+.card {
+  --edge: clamp(16px, 5vw, 24px);
+  background: #101012;
+  border: 1px solid #ffffff22;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 12px 36px #0003;
+  display: grid;
+  grid-template-areas: "identity" "photos" "report";
+  grid-template-columns: minmax(0, 1fr);
+}
+.identity {
+  grid-area: identity;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 19px var(--edge);
+  background: linear-gradient(113deg, #900e20 0%, #6b0817 50%, #30050f 100%);
+}
+.identity .numeral {
+  font-size: 230px;
+  font-weight: 900;
+  line-height: 1;
+  font-style: italic;
+  position: absolute;
+  right: -8px;
+  top: 45%;
+  transform: translateY(-50%);
+  z-index: -1;
+  user-select: none;
+  color: #fff1;
+}
+.kicker {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.195em;
+  text-transform: uppercase;
+  color: #ffe4e6;
+}
+.identity h2 {
+  font-size: clamp(29px, 8.6vw, 39px);
+  line-height: 1.1;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  margin: 6px 0 8px;
+}
+.identity h2 span {
+  font-size: 0.63em;
+  letter-spacing: -0.015em;
+  color: #ffffffbd;
+}
+.identity .team {
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+.identity p span {
+  color: #ffffffa3;
+  margin-inline: 2px;
+}
+.identity .bio {
+  line-height: 1.4;
+  margin-top: 3px;
+  font-size: 13px;
+  color: #ffffffe0;
+}
+.teamBadge {
+  position: absolute;
+  top: 50%;
+  right: var(--edge);
+  transform: translateY(-50%);
+  width: clamp(50px, 16vw, 74px);
+  height: 80px;
+  filter: drop-shadow(0 3px 6px #18000063);
+}
+.film {
+  grid-area: photos;
+  min-width: 0;
+  align-self: start;
+  background: #171719;
+}
+.film [role="group"] {
+  background: #171719;
+  border-bottom: 1px solid #ffffff12;
+  isolation: isolate;
+}
+.film label {
+  color: #c0bfc4;
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 1.2;
+  position: relative;
+}
+.film input:checked + label {
+  color: white;
+  border-color: #ce2942;
+  background: #ffffff0d;
+}
+.film input:focus-visible + label {
+  outline: 2px solid white;
+  outline-offset: -4px;
+}
+.report {
+  grid-area: report;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 18px var(--edge) 4px;
+}
+.checkpoint {
+  color: #bfbec2;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+.checkpoint span,
+.detail span {
+  margin-inline: 2px;
+  color: #bbb;
+}
+.stat {
+  display: grid;
+  align-items: center;
+  grid-template-columns: clamp(80px, 23vw, 103px) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 14px;
+  row-gap: 4px;
+  padding: 16px 0;
+  border-bottom: 1px solid #ffffff20;
+}
+.stat .number {
+  font-size: clamp(28px, 8.6vw, 40px);
+  color: #fff;
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  grid-row: 1 / 3;
+  grid-column: 1;
+}
+.score .number {
+  font-size: clamp(42px, 12vw, 56px);
+}
+.stat dt {
+  grid-column: 2;
+  align-self: end;
+  color: #fff;
+  font-size: 15px;
+  line-height: 1.25;
+  font-weight: 750;
+  letter-spacing: -0.015em;
+}
+.stat .detail {
+  grid-column: 2;
+  align-self: start;
+  color: #c6c5ca;
+  line-height: 1.6;
+  font-size: 12px;
+  text-wrap: pretty;
+}
+.detail b {
+  color: #efeff0;
+  font-weight: 700;
+}
+.story p {
+  font-size: 14px;
+  color: #e7e6e9;
+  margin: 16px 0 17px;
+  line-height: 1.56;
+  text-wrap: pretty;
+}
+.profileLinks a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 700;
+  min-height: 46px;
+}
+.profileLinks a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.profileLinks a.hudl {
+  display: flex;
+  background: #921128;
+  color: white;
+  border-radius: 10px;
+  border: 1px solid #ffffff17;
+  font-size: 15px;
+  gap: 10px;
+}
+.profileLinks a.hudl svg {
+  width: 17px;
+  height: 17px;
+}
+.profileLinks a.hudl:hover {
+  background: #ab1230;
+}
+.secondary {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1px;
+}
+.secondary a {
+  font-size: 12px;
+  color: #d1d0d4;
+}
+.secondary a:hover {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 388px) {
+  .stat {
+    grid-template-columns: 75px minmax(0, 1fr);
+    column-gap: 9px;
+  }
+  .stat .detail {
+    font-size: 11.5px;
+  }
+  .stat .number {
+    font-size: 28px;
+  }
+  .score .number {
+    font-size: 42px;
+  }
+  .stat .detail span {
+    margin-inline: 0;
+  }
+  .identity h2 {
+    font-size: 30px;
+  }
+  .teamBadge {
+    right: 12px;
+    width: 52px;
+  }
+}
+@media (max-width: 355px) {
+  .identity .team,
+  .identity .bio {
+    font-size: 12px;
+  }
+  .identity h2 {
+    font-size: 27px;
+  }
+  .kicker {
+    font-size: 9px;
+  }
+  .teamBadge {
+    right: 9px;
+    width: 45px;
+  }
+  .stat {
+    grid-template-columns: minmax(0, 1fr) 64px;
+    column-gap: 0;
+    row-gap: 6px;
+    padding: 12px 0;
+  }
+  .stat dt {
+    grid-column: 1;
+    font-size: 14px;
+    align-self: center;
+  }
+  .stat .number {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 26px;
+    text-align: right;
+  }
+  .stat .detail {
+    grid-column: 1 / 3;
+    font-size: 12px;
+  }
+  .checkpoint {
+    font-size: 11px;
+  }
+  .film label,
+  .secondary a {
+    font-size: 11px;
+  }
+}
+@media (min-width: 520px) and (max-width: 839px) {
+  .card {
+    max-width: 560px;
+    margin-inline: auto;
+  }
+  .stat .detail,
+  .checkpoint,
+  .secondary a,
+  .film label {
+    font-size: 14px;
+  }
+  .stat dt {
+    font-size: 17px;
+  }
+  .story p {
+    font-size: 16px;
+  }
+}
+@media (min-width: 840px) {
+  .card {
+    --edge: clamp(22px, 2.5vw, 32px);
+    grid-template-areas: "identity report" "photos report";
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    grid-template-rows: 1fr auto;
+  }
+  .identity {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: 22px;
+  }
+  .identity h2 {
+    font-size: clamp(33px, 3.45vw, 42px);
+  }
+  .teamBadge {
+    width: clamp(55px, 6vw, 80px);
+  }
+  .report {
+    padding-block: 22px 7px;
+  }
+  .stat {
+    grid-template-columns: clamp(88px, 9vw, 110px) minmax(0, 1fr);
+    gap: 5px 13px;
+    padding: clamp(14px, 1.6vw, 23px) 0;
+  }
+  .film label,
+  .checkpoint,
+  .secondary a,
+  .stat .detail {
+    font-size: clamp(12px, 1.22vw, 14px);
+  }
+  .stat dt {
+    font-size: clamp(16px, 1.55vw, 19px);
+  }
+  .stat .number {
+    font-size: clamp(33px, 3.55vw, 42px);
+  }
+  .score .number {
+    font-size: clamp(43px, 4.65vw, 56px);
+  }
+  .story p {
+    font-size: clamp(15px, 1.42vw, 17px);
+    margin: clamp(16px, 2vw, 25px) 0;
+  }
+  .secondary {
+    margin-top: 5px;
+  }
+}
+@media (max-width: 370px) {
+  .profileLinks a svg {
+    display: none;
+  }
+}
