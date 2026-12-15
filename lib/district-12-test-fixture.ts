@@ -1,3 +1,4 @@
+import { december2026BackfillIds } from "@/data/historical-game-ids";
 import assert from "node:assert/strict";
 import type { Game } from "@/types/platform";
 
@@ -323,6 +324,17 @@ export function historicalCatalogBeforeDistrict12(games: Game[]): Game[] {
   assert.equal(jarrell.awayScore, 32);
   assert.deepEqual(jarrell.score, { home: 13, away: 32, period: "Final" });
   assert.equal(jarrell.kickoff, "2026-09-11T19:00:00-05:00");
-  return games.filter(g => !retrospectiveDistrict12Ids.has(g.id) && !october17Ids.has(g.id)).map(g =>
+  // The September SQL records predate both December additions. Check the
+  // identities and final scores before computing that original catalog.
+  for (const id of december2026BackfillIds) {
+    const matches = games.filter(game => game.id === id);
+    assert.equal(matches.length, 1, id);
+    const [game] = matches;
+    assert.equal(id, `${game.awaySchoolSlug}-at-${game.homeSchoolSlug}-${game.season}-week-${game.week}`);
+    assert.equal(game.status, "final", id);
+    assert.equal(game.sourceStatus, "verified", id);
+    assert.deepEqual(game.score, { home: game.homeScore, away: game.awayScore, period: "Final" }, id);
+  }
+  return games.filter(g => !retrospectiveDistrict12Ids.has(g.id) && !october17Ids.has(g.id) && !december2026BackfillIds.has(g.id)).map(g =>
     g.id === jarrell.id ? { ...g, homeSchoolSlug: "jarrell", awaySchoolSlug: "austin", homeTeam: "Jarrell", awayTeam: "Austin", homeScore: 32, awayScore: 13, score: { home: 32, away: 13, period: "Final" } } : g);
 }

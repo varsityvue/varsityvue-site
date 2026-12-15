@@ -1,4 +1,4 @@
-import { muenster2026BackfillIds } from "@/data/historical-game-ids";
+import { december2026BackfillIds } from "@/data/historical-game-ids";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
@@ -15,7 +15,7 @@ import type { Game } from "@/types/platform";
 import type { DiscoveryGame } from "@/types/game-location";
 
 const allGames = getGames();
-const games = allGames.filter(g => !muenster2026BackfillIds.has(g.id));
+const games = allGames.filter(g => !december2026BackfillIds.has(g.id));
 const dto = allGames.map(g => toDiscoveryGame(g, resolveGameLocation(g, venues, schoolFootballVenues, gameVenueOverrides)));
 const original = games.find(g => g.id === "albany-at-stamford-2026-week-7")!;
 const location = resolveGameLocation(original, venues, schoolFootballVenues, {});
