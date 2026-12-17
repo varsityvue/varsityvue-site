@@ -49,3 +49,34 @@ test("Windthorst keeps the full name at #11 and all three roles at #6", () => {
   assert.equal(players.find(p => p.jerseyNumber === "11")?.name, "Billy Ray Thompson");
   assert.deepEqual(players.find(p => p.jerseyNumber === "6")?.positions, ["WR", "K", "CB"]);
 });
+
+for (const [slug, count, measurements] of [["muenster", 32, 32], ["shiner", 47, 10]] as const) {
+  test(`${slug} 2026 roster contains ${count} verified varsity profiles without duplicate identities`, () => {
+    const roster = getSchoolRoster(slug, 2026);
+    assert.equal(roster.length, count);
+    assert.equal(new Set(roster.map(p => p.playerId)).size, count);
+    assert.equal(new Set(roster.map(p => p.jerseyNumber)).size, count);
+    assert.equal(roster.filter(p => p.height && p.weight).length, measurements);
+    for (const player of roster) {
+      assert.ok(player.grade && player.positions?.length);
+      assert.equal(player.playerId, getPlayerId(slug, player.name, 2026));
+      const page = getPlayerSeasonStat(player.playerId, 2026);
+      assert.equal(page?.player, player.name);
+      assert.equal(page?.schoolSlug, slug);
+    }
+  });
+}
+
+test("Muenster excludes starred JV players and retains verified specialist roles", () => {
+  const roster = getSchoolRoster("muenster", 2026);
+  assert.ok(!roster.some(p => ["Andrew Read", "Kage Arnett", "Anthony Schad", "Kyler Rico"].includes(p.name)));
+  assert.deepEqual(roster.find(p => p.name === "Asher Hillis")?.positions, ["QB", "LB", "K"]);
+  assert.deepEqual(roster.find(p => p.name === "Dax Binder")?.positions, ["P", "K"]);
+});
+
+test("Shiner keeps suffixes and the official junior grade for Triston Vesely", () => {
+  const roster = getSchoolRoster("shiner", 2026);
+  assert.equal(roster.find(p => p.jerseyNumber === "5")?.name, "Stephon Bradley Jr.");
+  assert.equal(roster.find(p => p.jerseyNumber === "22")?.grade, "Junior");
+  assert.equal(roster.find(p => p.jerseyNumber === "22")?.height, undefined);
+});
