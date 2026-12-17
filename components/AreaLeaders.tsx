@@ -1,4 +1,4 @@
-import { competitionRank, coverageText, hasSeasonReport } from "@/lib/season-reports";
+import { competitionRank, coverageText, hasSeasonReport, playerCheckpointLabel } from "@/lib/season-reports";
 import Link from "next/link";
 
 import { getPlayerSeasonStats } from "@/lib/player-stats";
@@ -111,7 +111,7 @@ export default function AreaLeaders({ players: pool = getPlayerSeasonStats(2026)
       playerId: player.playerId,
       player: player.player,
       schoolSlug: player.schoolSlug,
-      source: hasSeasonReport(player) ? "Season" : `${player.gamesRecorded} logs`,
+      source: hasSeasonReport(player) ? (playerCheckpointLabel(player) ?? "Season") : `${player.gamesRecorded} logs`,
       value: yards,
       detail: `${number(player.rushing.yards)} RUSH · ${number(player.receiving.yards)} REC`,
       completeness: combineCategoryStates([player.completeness.rushing, player.completeness.receiving]),
@@ -148,7 +148,7 @@ export default function AreaLeaders({ players: pool = getPlayerSeasonStats(2026)
       playerId: player.playerId,
       player: player.player,
       schoolSlug: player.schoolSlug,
-      source: hasSeasonReport(player) ? "Season" : `${player.gamesRecorded} logs`,
+      source: hasSeasonReport(player) ? (playerCheckpointLabel(player) ?? "Season") : `${player.gamesRecorded} logs`,
       value: touchdownTotal.value ?? 0,
       valueSuffix: touchdownTotal.complete ? undefined : "+",
       detail: touchdownDetail(player),

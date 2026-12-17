@@ -109,7 +109,7 @@ test("reject duplicate reports, wrong identities, historical aliases and incompl
     { players: [runner, runner] }, { players: [{ ...runner, playerId: qb.playerId }] },
     { players: [{ ...runner, player: "L. Couch", playerId: id("L. Couch") }] },
     { through: "Cisco" }, { teamGames: 10 }, { includesPostseason: false },
-    { schoolSlug: "stephenville", through: "Davenport", teamGames: 15 },
+    { schoolSlug: "stephenville", through: "Davenport", teamGames: 15 }, // no provisional date: still rejected
     { schoolSlug: "stamford", through: "Windthorst", teamGames: 12, players: [{ ...receiver, player: "Cason Whitfield", playerId: "stamford-cason-whitfield-2026" }] },
     { schoolSlug: "comanche", through: "Hamilton", teamGames: 10, players: [{ ...receiver, player: "K. Keeter", playerId: "comanche-k-keeter-2026" }] },
   ]) assert.throws(() => getPlayerSeasonStats(2026, [{ ...base, ...bad } as SeasonReport]));
@@ -322,5 +322,32 @@ test("matching yardage shares a rank without reordering players or assigning ran
     assert.equal(passing[index]?.passing.yards, 1920);
     assert.equal(competitionRank(passing, index, row => row.passing.yards),
       passing.filter(row => row.passing.yards > 1920).length + 1);
+  }
+});
+
+
+test("Stephenville December 12 checkpoint updates all 22 lines while retaining seven actual game logs", () => {
+  const report = seasonReports.find(r => r.schoolSlug === "stephenville")!;
+  assert.equal(report.checkpointDate, "2026-12-12");
+  assert.equal(report.teamGames, 15);
+  assert.equal(report.players.length, 16);
+  assert.equal(report.players.reduce((n, p) => n + Number(!!p.passing) + Number(!!p.rushing) + Number(!!p.receiving), 0), 22);
+  const without = seasonReports.filter(r => r.schoolSlug !== "stephenville");
+  const before = getPlayerSeasonStats(2026, without);
+  const after = getPlayerSeasonStats();
+  assert.deepEqual(after.filter(p => p.schoolSlug !== "stephenville"), before.filter(p => p.schoolSlug !== "stephenville"));
+  const rows = after.filter(p => p.schoolSlug === "stephenville");
+  const sum = (pick: (p: typeof rows[number]) => number) => rows.reduce((n, p) => n + pick(p), 0);
+  assert.deepEqual([sum(p => p.passing.completions), sum(p => p.passing.attempts), sum(p => p.passing.yards), sum(p => p.passing.touchdowns ?? 0), sum(p => p.passing.interceptions ?? 0)], [206, 299, 3902, 47, 7]);
+  assert.deepEqual([sum(p => p.rushing.attempts), sum(p => p.rushing.yards), sum(p => p.rushing.touchdowns ?? 0)], [424, 3084, 44]);
+  assert.deepEqual([sum(p => p.receiving.receptions), sum(p => p.receiving.yards), sum(p => p.receiving.touchdowns ?? 0)], [205, 3902, 47]);
+  const qb = rows.find(p => p.player === "Trot Jordan")!;
+  assert.equal(qb.gamesRecorded, 7);
+  assert.equal(qb.passing.yards, 3806);
+  assert.equal(qb.rushing.yards, 790);
+  assert.equal(coverageText(qb.completeness.passing, qb, "passing"), "Through Dec 12 · 15 GP");
+  assert.equal(rows.find(p => p.player === "Daniel Cervantes")!.gamesRecorded, 0);
+  for (const invalid of [{ checkpointDate: undefined }, { checkpointDate: "2026-12-19" }, { teamGames: 16 }, { through: "Lindale" }]) {
+    assert.throws(() => getPlayerSeasonStats(2026, [...without, { ...report, ...invalid }]), /Invalid, provisional or duplicate season report/);
   }
 });

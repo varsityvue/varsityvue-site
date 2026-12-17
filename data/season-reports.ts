@@ -17,15 +17,22 @@ export type SeasonPlayer = {
 };
 
 // Last completed opponent and team game count, including playoffs.
-// Stephenville stays locked until a verified final and an updated checkpoint.
+// Completed-season reports only; active-season checkpoints are separately constrained.
 export const closeout2026 = {
   "de-leon": [13, "Mason"], stamford: [12, "Windthorst"], albany: [11, "Crawford"],
   comanche: [10, "Hamilton"], goldthwaite: [13, "Santo"], cisco: [13, "Muenster"],
 } as const;
 
+// A reviewed snapshot is not a completed season. Replace this checkpoint with the
+// verified 16-game final report after Lindale; never add the final twice.
+export const checkpoints2026 = {
+  stephenville: [15, "Davenport", "2026-12-12"],
+} as const;
+
 export type SeasonReport = {
   season: 2026;
-  schoolSlug: keyof typeof closeout2026;
+  schoolSlug: keyof typeof closeout2026 | keyof typeof checkpoints2026;
+  checkpointDate?: string;
   teamGames: number;
   through: string;
   source: string;
@@ -970,6 +977,220 @@ export const seasonReports: readonly SeasonReport[] = [
           "touchdowns": 1,
           "receptions": 7
         }
+      }
+    ]
+  },
+  {
+    "schoolSlug": "stephenville",
+    "season": 2026,
+    "teamGames": 15,
+    "through": "Davenport",
+    "checkpointDate": "2026-12-12",
+    "includesPostseason": true,
+    "source": "Owner-supplied December 14, 2026 MaxPreps season report, Assignment 004 (through December 12 Davenport semifinal); 22 reviewed offensive lines. Owner authorized pre-championship checkpoint December 17. Preserve 206 completions vs 205 receptions and all seven original game logs. Source: https://www.maxpreps.com/tx/stephenville/stephenville-yellowjackets/football/stats/. Replace with verified cumulative report through Lindale.",
+    "players": [
+      {
+        "playerId": "stephenville-trot-jordan-2026",
+        "player": "Trot Jordan",
+        "passing": {
+          "gamesPlayed": 15,
+          "completions": 198,
+          "attempts": 288,
+          "yards": 3806,
+          "touchdowns": 46,
+          "interceptions": 7
+        },
+        "rushing": {
+          "gamesPlayed": 15,
+          "attempts": 83,
+          "yards": 790,
+          "touchdowns": 16
+        }
+      },
+      {
+        "playerId": "stephenville-grayson-copeland-2026",
+        "player": "Grayson Copeland",
+        "passing": {
+          "gamesPlayed": 9,
+          "completions": 8,
+          "attempts": 11,
+          "yards": 96,
+          "touchdowns": 1,
+          "interceptions": 0
+        },
+        "rushing": {
+          "gamesPlayed": 9,
+          "attempts": 7,
+          "yards": 19,
+          "touchdowns": 1
+        }
+      },
+      {
+        "playerId": "stephenville-zyler-mcclendon-2026",
+        "player": "Zyler McClendon",
+        "rushing": {
+          "gamesPlayed": 10,
+          "attempts": 172,
+          "yards": 1281,
+          "touchdowns": 16
+        },
+        "receiving": {
+          "gamesPlayed": 10,
+          "receptions": 9,
+          "yards": 83,
+          "touchdowns": 0
+        }
+      },
+      {
+        "playerId": "stephenville-caleb-gleason-2026",
+        "player": "Caleb Gleason",
+        "rushing": {
+          "gamesPlayed": 11,
+          "attempts": 89,
+          "yards": 614,
+          "touchdowns": 5
+        },
+        "receiving": {
+          "gamesPlayed": 11,
+          "receptions": 4,
+          "yards": 28,
+          "touchdowns": 0
+        }
+      },
+      {
+        "playerId": "stephenville-karson-bernal-2026",
+        "player": "Karson Bernal",
+        "rushing": {
+          "gamesPlayed": 15,
+          "attempts": 36,
+          "yards": 183,
+          "touchdowns": 1
+        }
+      },
+      {
+        "playerId": "stephenville-mason-shaver-2026",
+        "player": "Mason Shaver",
+        "rushing": {
+          "gamesPlayed": 7,
+          "attempts": 21,
+          "yards": 116,
+          "touchdowns": 1
+        },
+        "receiving": {
+          "gamesPlayed": 7,
+          "receptions": 3,
+          "yards": 40,
+          "touchdowns": 0
+        }
+      },
+      {
+        "playerId": "stephenville-carter-vanzandt-2026",
+        "player": "Carter VanZandt",
+        "rushing": {
+          "gamesPlayed": 15,
+          "attempts": 11,
+          "yards": 46,
+          "touchdowns": 4
+        }
+      },
+      {
+        "playerId": "stephenville-caden-monk-2026",
+        "player": "Caden Monk",
+        "rushing": {
+          "gamesPlayed": 15,
+          "attempts": 2,
+          "yards": 17,
+          "touchdowns": 0
+        },
+        "receiving": {
+          "gamesPlayed": 15,
+          "receptions": 87,
+          "yards": 1638,
+          "touchdowns": 16
+        }
+      },
+      {
+        "playerId": "stephenville-hunter-langford-2026",
+        "player": "Hunter Langford",
+        "rushing": {
+          "gamesPlayed": 9,
+          "attempts": 2,
+          "yards": 15,
+          "touchdowns": 0
+        },
+        "newIdentitySource": "https://www.maxpreps.com/tx/stephenville/stephenville-yellowjackets/athletes/hunter-langford/football/stats/?careerid=f5lr8u4tu9fl5"
+      },
+      {
+        "playerId": "stephenville-gael-nunez-2026",
+        "player": "Gael Nunez",
+        "rushing": {
+          "gamesPlayed": 2,
+          "attempts": 1,
+          "yards": 3,
+          "touchdowns": 0
+        },
+        "newIdentitySource": "https://www.maxpreps.com/tx/stephenville/stephenville-yellowjackets/athletes/gael-nunez/football/stats/?careerid=er6o4ugvnmk11"
+      },
+      {
+        "playerId": "stephenville-adan-jergins-2026",
+        "player": "Adan Jergins",
+        "receiving": {
+          "gamesPlayed": 15,
+          "receptions": 51,
+          "yards": 1343,
+          "touchdowns": 22
+        }
+      },
+      {
+        "playerId": "stephenville-pecos-tally-2026",
+        "player": "Pecos Tally",
+        "receiving": {
+          "gamesPlayed": 11,
+          "receptions": 23,
+          "yards": 390,
+          "touchdowns": 3
+        }
+      },
+      {
+        "playerId": "stephenville-jhett-banuelos-2026",
+        "player": "Jhett Banuelos",
+        "receiving": {
+          "gamesPlayed": 10,
+          "receptions": 17,
+          "yards": 249,
+          "touchdowns": 2
+        }
+      },
+      {
+        "playerId": "stephenville-kendall-douglas-2026",
+        "player": "Kendall Douglas",
+        "receiving": {
+          "gamesPlayed": 5,
+          "receptions": 6,
+          "yards": 72,
+          "touchdowns": 1
+        }
+      },
+      {
+        "playerId": "stephenville-hudson-devivo-2026",
+        "player": "Hudson Devivo",
+        "receiving": {
+          "gamesPlayed": 3,
+          "receptions": 4,
+          "yards": 44,
+          "touchdowns": 2
+        }
+      },
+      {
+        "playerId": "stephenville-daniel-cervantes-2026",
+        "player": "Daniel Cervantes",
+        "receiving": {
+          "gamesPlayed": 14,
+          "receptions": 1,
+          "yards": 15,
+          "touchdowns": 1
+        },
+        "newIdentitySource": "https://www.maxpreps.com/tx/stephenville/stephenville-yellowjackets/athletes/daniel-cervantes/football/stats/?careerid=kbfoe3n1iposc"
       }
     ]
   }
