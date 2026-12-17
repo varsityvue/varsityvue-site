@@ -21,4 +21,15 @@ export const december2026BackfillIds: ReadonlySet<string> = new Set([
   "bremond-at-burton-2026-week-9",
   "bremond-at-holland-2026-week-10",
   "chilton-at-bremond-2026-week-11",
+  // Shiner, Dec. 17
+  "vanderbilt-industrial-at-shiner-2026-week-1",
+  "shiner-at-orange-grove-2026-week-2",
+  "shiner-at-poth-2026-week-3",
+  "boling-at-shiner-2026-week-4",
+  "danbury-at-shiner-2026-week-5",
+  "shiner-at-weimar-2026-week-6",
+  "bloomington-at-shiner-2026-week-7",
+  "shiner-at-ganado-2026-week-8",
+  "flatonia-at-shiner-2026-week-9",
+  "shiner-at-kenedy-2026-week-10",
 ]);

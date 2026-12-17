@@ -1,3 +1,3 @@
 // Content fingerprints; tests require refreshing these when catalog source files change.
 export const LOCATION_CATALOG_VERSION = "locations-a4eb15b96537";
-export const SCHEDULE_CATALOG_VERSION = "schedule-6b84fb90edb7";
+export const SCHEDULE_CATALOG_VERSION = "schedule-f9a846e976fe";
