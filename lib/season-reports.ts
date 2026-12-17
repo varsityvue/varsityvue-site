@@ -1,5 +1,5 @@
 import { gameStats } from "@/lib/all-game-stats";
-import { closeout2026, pendingIdentities, type SeasonReport, type SeasonPlayer } from "@/data/season-reports";
+import { checkpoints2026, closeout2026, pendingIdentities, type SeasonReport, type SeasonPlayer } from "@/data/season-reports";
 import { getPlayerId, seasonAlias } from "@/lib/player-identity";
 import { getPlayerProfile } from "@/lib/player-profiles";
 import type { PlayerSeasonStats } from "@/lib/player-stats";
@@ -16,13 +16,24 @@ export function hasPlayerStats(player?: PlayerSeasonStats) {
   return !!player && (player.gamesRecorded > 0 || hasSeasonReport(player));
 }
 
+export function checkpointLabel(checkpointDate?: string) {
+  if (!checkpointDate) return undefined;
+  // The date is a game-date cutoff, not a UTC instant.
+  const formatted = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(`${checkpointDate}T00:00:00Z`));
+  return `Through ${formatted}`;
+}
+
+export function playerCheckpointLabel(player: PlayerSeasonStats) {
+  return checkpointLabel(categories.map(key => player.completeness[key].seasonReport?.checkpointDate).find(Boolean));
+}
+
 export function coverageText(
   coverage: AggregateStatCompleteness,
   player: Pick<PlayerSeasonStats, "playerId" | "season">,
   category: Category,
 ) {
   const report = coverage.seasonReport;
-  if (report) return `Season · ${report.gamesPlayed ?? "—"} GP`;
+  if (report) return `${checkpointLabel(report.checkpointDate) ?? "Season"} · ${report.gamesPlayed ?? "—"} GP`;
   // A dual-threat player's rushing appearances cannot stand in for passing games.
   const logs = gameStats.filter(g => g.season === player.season && g[category].some(line =>
     (line.playerId ?? getPlayerId(line.schoolSlug, line.player, g.season)) === player.playerId
@@ -87,8 +98,11 @@ export function applySeasonReports(
   const seen = new Set<string>();
   for (const report of reports) {
     const { schoolSlug, teamGames, through } = report;
-    const target = closeout2026[schoolSlug];
+    const checkpoint = checkpoints2026[schoolSlug as keyof typeof checkpoints2026];
+    const closeout = closeout2026[schoolSlug as keyof typeof closeout2026];
+    const target = report.checkpointDate ? checkpoint : closeout;
     if (report.season !== season || !target || target[0] !== teamGames || target[1] !== through ||
+        (report.checkpointDate !== undefined && report.checkpointDate !== checkpoint?.[2]) ||
         report.includesPostseason !== true || !report.source.trim() || !report.players.length || schools.has(schoolSlug)) {
       throw new Error(`Invalid, provisional or duplicate season report for ${schoolSlug}`);
     }
@@ -133,7 +147,7 @@ export function applySeasonReports(
         const logs = player.completeness[key];
         player.completeness[key] = {
           ...logs, status: complete ? "complete" : "partial",
-          seasonReport: { through, teamGames, gamesPlayed: line.gamesPlayed, logStatus: logs.status },
+          seasonReport: { through, teamGames, gamesPlayed: line.gamesPlayed, logStatus: logs.status, ...(report.checkpointDate ? { checkpointDate: report.checkpointDate } : {}) },
         };
       }
     }

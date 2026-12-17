@@ -1,5 +1,5 @@
 import { seasonReports } from "@/data/season-reports";
-import { competitionRank, coverageText } from "@/lib/season-reports";
+import { checkpointLabel, competitionRank, coverageText } from "@/lib/season-reports";
 import Link from "next/link";
 
 import { gameStats } from "@/lib/all-game-stats";
@@ -27,7 +27,7 @@ export default async function SchoolTeamLeaders({ schoolSlug, season = 2026, pri
         game.receiving.some((line) => line.schoolSlug === schoolSlug))
   ).length;
   const report = seasonReports.find(row => row.season === season && row.schoolSlug === schoolSlug);
-  const knownFinals = report?.teamGames ?? (await getDynamicGamesForSchool(schoolSlug)).filter((game) => game.season === season && game.status === "final" && game.gameType !== "bye" && game.gameType !== "scrimmage").length;
+  const knownFinals = report && !report.checkpointDate ? report.teamGames : Math.max(report?.teamGames ?? 0, (await getDynamicGamesForSchool(schoolSlug)).filter((game) => game.season === season && game.status === "final" && game.gameType !== "bye" && game.gameType !== "scrimmage").length);
   // A stale schedule can have fewer finals than actual logs. Suppress that denominator.
   const finalGames = knownFinals >= verifiedGames ? knownFinals : 0;
   const coverageComplete = finalGames > 0 && verifiedGames === finalGames;
@@ -47,7 +47,7 @@ export default async function SchoolTeamLeaders({ schoolSlug, season = 2026, pri
         {hasLeaders ? (
           <>
             <div className="mt-2 flex flex-wrap items-center gap-2 sm:mt-3">
-              <p className="max-w-3xl text-[10px] leading-4 text-white/35 sm:text-xs sm:leading-5">Season rows include playoffs. GP means games played. Log counts show the game reports on file.</p>
+              <p className="max-w-3xl text-[10px] leading-4 text-white/35 sm:text-xs sm:leading-5">{report?.checkpointDate ? `Season stats · ${checkpointLabel(report.checkpointDate)} (${report.through}). Championship not included. ` : ""}Season rows include playoffs. GP means games played. Log counts show the game reports on file.</p>
               {finalGames > 0 && <span className={`rounded-full border px-2 py-1 text-[8px] font-black uppercase tracking-[0.1em] sm:px-2.5 sm:text-[9px] ${coverageComplete ? "border-white/10 bg-white/5 text-white/40" : "border-amber-300/20 bg-amber-300/10 text-amber-100/70"}`}>{coverageComplete ? "Logs for all finals" : `${verifiedGames}/${finalGames} finals with logs`}</span>}
             </div>
             <div className="mt-4 grid gap-3 sm:mt-5 sm:gap-4 lg:grid-cols-[repeat(3,minmax(0,1fr))]">

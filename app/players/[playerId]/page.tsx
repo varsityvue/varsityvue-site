@@ -1,4 +1,4 @@
-import { competitionRank, coverageText, hasPlayerStats, hasSeasonReport } from "@/lib/season-reports";
+import { competitionRank, coverageText, hasPlayerStats, hasSeasonReport, playerCheckpointLabel } from "@/lib/season-reports";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -98,7 +98,7 @@ export default async function PlayerPage({ params }: Props) {
           </Link>
         )}
         {(!isFeatured || hasStats) && (
-          <div className="rounded-xl border border-white/10 bg-white/[0.035] p-4 sm:rounded-2xl sm:p-5"><p className="text-[9px] font-black uppercase tracking-[0.14em] text-white/40 sm:text-xs sm:tracking-[0.18em]">2026 data status</p><p className="mt-1.5 max-w-4xl text-xs leading-5 text-white/55 sm:mt-2 sm:text-sm sm:leading-6">{hasSeasonReport(player) ? `Season figures include playoffs. GP means games played. The weekly log lists only games with an individual report on file. A dash means unavailable.` : hasStats ? `Season totals below are calculated from ${player.gamesRecorded} verified game${player.gamesRecorded === 1 ? "" : "s"} currently on file. Additional games will be added as verified statistics become available.` : "This player has a verified roster profile, but no verified game statistics are on file yet. Statistical sections will populate as game reports become available."}</p></div>
+          <div className="rounded-xl border border-white/10 bg-white/[0.035] p-4 sm:rounded-2xl sm:p-5"><p className="text-[9px] font-black uppercase tracking-[0.14em] text-white/40 sm:text-xs sm:tracking-[0.18em]">2026 data status</p><p className="mt-1.5 max-w-4xl text-xs leading-5 text-white/55 sm:mt-2 sm:text-sm sm:leading-6">{hasSeasonReport(player) ? `${playerCheckpointLabel(player) ? `Season stats · ${playerCheckpointLabel(player)}. Championship not included. ` : ""}Season figures include playoffs. GP means games played. The weekly log lists only games with an individual report on file. A dash means unavailable.` : hasStats ? `Season totals below are calculated from ${player.gamesRecorded} verified game${player.gamesRecorded === 1 ? "" : "s"} currently on file. Additional games will be added as verified statistics become available.` : "This player has a verified roster profile, but no verified game statistics are on file yet. Statistical sections will populate as game reports become available."}</p></div>
         )}
 
         {profile?.bio ? <section className="rounded-xl border border-white/10 bg-white/[0.035] p-4 sm:rounded-2xl sm:p-5"><p className="text-[9px] font-black uppercase tracking-[0.14em] text-white/40 sm:text-xs sm:tracking-[0.18em]">Player Note</p><p className="mt-2 max-w-4xl text-xs leading-5 text-white/55 sm:text-sm sm:leading-7">{profile.bio}</p></section> : null}
