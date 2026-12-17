@@ -30,6 +30,11 @@ test('every new game is shared by Game Center, Playoff Central and both school s
 });
 test('unknown historical metadata and future scores remain unknown',()=>{
  const missing=playoffLaunchGames.filter(g=>g.gameType==='playoff'&&g.playoff?.division==='2A Division I'&&g.playoff.round==='Bi-District');
- assert.equal(missing.length,13);assert.ok(missing.every(g=>!g.kickoff&&!g.venue));
+ assert.equal(missing.length,13);
+ const shinerFreer=missing.find(g=>g.id==='2026-bi-district-2a-d1-iv-5');
+ assert.ok(shinerFreer);
+ assert.equal(shinerFreer.kickoff,'2026-11-12T19:00:00-06:00');
+ assert.ok(!shinerFreer.venue);
+ assert.ok(missing.filter(g=>g.id!==shinerFreer.id).every(g=>!g.kickoff&&!g.venue));
  assert.ok(playoffLaunchGames.filter(g=>g.playoff?.round==='Area').every(g=>g.homeScore===undefined&&g.awayScore===undefined&&!g.publicScoreVerified));
 });
