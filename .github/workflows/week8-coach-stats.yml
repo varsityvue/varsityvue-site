@@ -4,6 +4,13 @@ on:
     paths:
       - 'data/owner-week8-game-stats.ts'
       - 'lib/owner-week8-game-stats.test.ts'
+      - 'data/season-reports.ts'
+      - 'lib/season-reports.ts'
+      - 'lib/season-reports.test.ts'
+      - 'lib/stat-completeness.ts'
+      - 'components/SchoolTeamLeaders.tsx'
+      - 'components/AreaLeaders.tsx'
+      - 'app/players/**'
       - '.github/workflows/week8-coach-stats.yml'
 jobs:
   verify:
