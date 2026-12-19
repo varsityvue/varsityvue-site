@@ -80,28 +80,6 @@ const deLeonProfiles: PlayerProfile[] = DE_LEON_2026.map(([jerseyNumber, name, g
 // https://fan.hudl.com/usa/tx/muenster/organization/21589/muenster-high-school/team/39075/boys-varsity-football/watch?b=QnJvYWRjYXN0Mzk1MTE0Mg%3D%3D
 // Gomez's team history explicitly dates the move from JV to varsity to 2026.
 // https://www.hudl.com/profile/19933915/Vyson-Gomez
-const muenster2026: Pick<PlayerProfile, "name" | "jerseyNumber" | "grade" | "positions">[] = [
-  { name: "Asher Hillis", jerseyNumber: "0", grade: "Sophomore", positions: ["QB", "K"] },
-  { name: "Clayton Cunningham", jerseyNumber: "1", grade: "Senior", positions: ["WR"] },
-  { name: "Dustyn Croft", jerseyNumber: "2", grade: "Junior", positions: ["TE"] },
-  { name: "Carter Heller", jerseyNumber: "3", grade: "Senior", positions: ["QB"] },
-  { name: "Jeremiah Franklin", jerseyNumber: "4", grade: "Senior", positions: ["WR"] },
-  { name: "Collin Otto", jerseyNumber: "6", grade: "Senior", positions: ["TE"] },
-  { name: "Maverick Bayer", jerseyNumber: "21", grade: "Senior", positions: ["RB", "FS"] },
-  { name: "Brady Klement", jerseyNumber: "54", grade: "Senior", positions: ["MLB", "G"] },
-  { name: "Brody Baggs" },
-  { name: "Braxton Berend", positions: ["G"] },
-  { name: "Carson Bindel", grade: "Senior" },
-  { name: "Dax Binder", positions: ["K"] },
-  { name: "Titan Binder", positions: ["S"] },
-  { name: "Stockton Bryson" },
-  { name: "Vyson Gomez" },
-  { name: "Clay Luke", grade: "Senior" },
-  { name: "Joseph Read", grade: "Senior" },
-  { name: "Hayden Sicking", grade: "Senior" },
-  { name: "Colt Walterscheid", positions: ["DT"] },
-];
-
 type RosterRow = [
   number: string,
   name: string,
@@ -125,6 +103,96 @@ function rosterProfiles2026(schoolSlug: string, roster: RosterRow[]): PlayerProf
     verificationStatus: "verified",
   }));
 }
+
+// Owner-submitted 2026 varsity roster, matched to the UIL state team list.
+// https://www.uiltexas.org/football/state-team-mp/muenster-2026-2027-football
+// Preserve previously documented kicking roles for Hillis and Dax Binder.
+const muensterProfiles = rosterProfiles2026("muenster", [
+  ["0", "Asher Hillis", "Sophomore", ["QB", "LB", "K"], "5′10″", 160],
+  ["1", "Clayton Cunningham", "Senior", ["WR", "CB"], "5′10″", 155],
+  ["2", "Dustyn Croft", "Junior", ["TE", "DE"], "6′3″", 210],
+  ["3", "Carter Heller", "Senior", ["QB"], "5′8″", 185],
+  ["4", "Jeremiah Franklin", "Senior", ["WR", "CB"], "5′9″", 145],
+  ["6", "Collin Otto", "Senior", ["TE", "LB"], "6′2″", 210],
+  ["7", "Josh Baird", "Sophomore", ["DE", "TE"], "5′9″", 160],
+  ["9", "Ryan Krebs", "Junior", ["WR", "CB"], "5′8″", 145],
+  ["10", "James Fleitman", "Sophomore", ["WR", "SS"], "5′9″", 145],
+  ["12", "Carson Bindel", "Senior", ["LB"], "5′8″", 150],
+  ["13", "Carson Klement", "Junior", ["SS", "WR"], "5′10″", 165],
+  ["15", "Dalton Miller", "Junior", ["WR", "CB"], "5′8″", 145],
+  ["21", "Maverick Bayer", "Senior", ["RB", "FS"], "5′8″", 185],
+  ["22", "Titan Binder", "Sophomore", ["FS", "RB"], "5′10″", 165],
+  ["23", "Dax Binder", "Senior", ["P", "K"], "6′2″", 170],
+  ["32", "Brody Baggs", "Junior", ["TE", "LB"], "6′0″", 175],
+  ["44", "Zec Schilling", "Sophomore", ["TE", "DE"], "6′0″", 170],
+  ["50", "Braxton Berend", "Sophomore", ["OL", "DT"], "6′1″", 220],
+  ["51", "Stockton Bryson", "Sophomore", ["LB", "OL"], "5′10″", 155],
+  ["52", "Joseph Read", "Senior", ["DE", "OL"], "6′2″", 170],
+  ["54", "Brady Klement", "Senior", ["MLB", "G"], "5′8″", 155],
+  ["55", "Brody Charles", "Senior", ["OL", "DT"], "6′0″", 190],
+  ["56", "Hayden Sicking", "Senior", ["DT"], "5′10″", 165],
+  ["57", "Clay Luke", "Senior", ["OL", "DT"], "6′4″", 240],
+  ["58", "Vyson Gomez", "Junior", ["LB", "OG"], "5′8″", 155],
+  ["60", "Douglas Hacker", "Senior", ["DT"], "5′10″", 170],
+  ["62", "Colt Walterscheid", "Senior", ["DT", "OT"], "5′10″", 250],
+  ["71", "Colton Lee", "Junior", ["OL", "DT"], "6′0″", 225],
+  ["72", "Mason Bayer", "Junior", ["DE", "OC"], "5′11″", 170],
+  ["74", "Zadok Schilling", "Senior", ["DE", "OL"], "6′1″", 180],
+  ["78", "Christopher Hernandez", "Junior", ["DT", "T"], "6′0″", 250],
+  ["88", "Reed Rash", "Sophomore", ["WR", "CB"], "5′9″", 145],
+]);
+
+// Owner-submitted roster matched to UIL; dimensions retained only where supplied.
+// https://www.uiltexas.org/football/state-team-mp/shiner-2026-2027-football
+const shinerProfiles = rosterProfiles2026("shiner", [
+  ["1", "Domingo Rosales", "Freshman", ["RB", "DL"]],
+  ["2", "Bode Werner", "Senior", ["TE", "DE"]],
+  ["3", "Caleb Cowan", "Senior", ["RB", "DB"]],
+  ["4", "Quincy Jones", "Senior", ["RB", "DB"], "6′0″", 160],
+  ["5", "Stephon Bradley Jr.", "Senior", ["WR", "DB"], "6′1″", 153],
+  ["6", "Tyler Harvey", "Junior", ["RB", "DB"], "5′9″", 140],
+  ["7", "Clayton Fric", "Senior", ["RB", "LB"], "5′8″", 155],
+  ["8", "Carson Brown", "Senior", ["TE", "DE"], "6′2″", 180],
+  ["9", "Levi Werner", "Sophomore", ["QB", "DB"]],
+  ["10", "Killian McDonald", "Freshman", ["TE", "MLB"]],
+  ["11", "Kaden Neskora", "Junior", ["TE", "DE"], "5′11″", 165],
+  ["12", "Landen Christensen", "Senior", ["TE", "DE"]],
+  ["14", "Brycen Rosales", "Junior", ["TE", "DT"]],
+  ["15", "Anthony Hernandez", "Junior", ["WR", "DB"]],
+  ["16", "Keegan Eaton", "Junior", ["WR", "DB"]],
+  ["17", "Reid Simper", "Freshman", ["WR", "DB"]],
+  ["18", "Grayson Neskora", "Freshman", ["WR", "LB"]],
+  ["20", "Zane Nitsch", "Sophomore", ["RB", "DB"]],
+  ["21", "Ismael Zamora", "Junior", ["RB", "DE"], "5′8″", 156],
+  ["22", "Triston Vesely", "Junior", ["RB", "LB"]],
+  ["23", "Kadarius Scott", "Junior", ["WR", "DB"]],
+  ["24", "Luke Polasek", "Freshman", ["RB", "DB"]],
+  ["25", "Jacob Migl", "Sophomore", ["WR", "DB"]],
+  ["26", "Carson Christensen", "Sophomore", ["RB", "LB"]],
+  ["27", "Colby Nichols", "Junior", ["RB", "OLB"], "5′7″", 150],
+  ["28", "Wyatt Wiederhold", "Sophomore", ["WR", "DB"]],
+  ["32", "Brodie Joslin", "Sophomore", ["WR", "DB"]],
+  ["33", "Stevie Rosenbaum", "Sophomore", ["WR", "CB"]],
+  ["34", "Brayden Garner", "Junior", ["TE", "LB"], "5′8″", 135],
+  ["44", "Brody Popp", "Junior", ["TE", "LB"], "5′10″", 175],
+  ["48", "Wade Johnson", "Freshman", ["WR", "DB"]],
+  ["50", "Luke Dierlam", "Junior", ["OL", "LB"]],
+  ["55", "Mathew Hernandez", "Freshman", ["OL", "DL"]],
+  ["57", "Hunter Hopkins", "Sophomore", ["OL", "DT"]],
+  ["61", "Elijah Mesa", "Senior", ["OL", "LB"]],
+  ["63", "Jaxon Beal", "Sophomore", ["OL", "DL"]],
+  ["64", "Tobias Gipson", "Sophomore", ["OL", "DE"]],
+  ["66", "Grant Baros", "Senior", ["OL", "LB"]],
+  ["67", "Marquise Upshaw", "Senior", ["OL", "DT"]],
+  ["70", "Clay Spann", "Senior", ["OL", "DT"]],
+  ["71", "Gavyn Lopez", "Senior", ["OL", "DE"]],
+  ["72", "Jayden Malina", "Sophomore", ["OL", "DT"]],
+  ["73", "Sulyvan Lopez", "Junior", ["OL", "DT"]],
+  ["74", "Jaxon Werner", "Freshman", ["OL", "DE"]],
+  ["77", "Joseph Moore", "Senior", ["OT", "DT"]],
+  ["78", "Kaleb Matula", "Senior", ["OL", "DL"]],
+  ["79", "Tristan Wick", "Sophomore", ["OL", "DT"]],
+]);
 
 // 2026 state rosters. Preserve the submitted third positions and Bremond measurements.
 // https://www.uiltexas.org/football/state-team-mp/bremond-2026-2027-football
@@ -211,11 +279,6 @@ export const playerProfiles: PlayerProfile[] = [
   ...bremondProfiles,
   ...windthorstProfiles,
   ...deLeonProfiles,
-  ...muenster2026.map((player): PlayerProfile => ({
-    ...player,
-    playerId: getPlayerId("muenster", player.name, 2026),
-    schoolSlug: "muenster",
-    season: 2026,
-    verificationStatus: "verified",
-  })),
+  ...muensterProfiles,
+  ...shinerProfiles,
 ];

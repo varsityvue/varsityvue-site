@@ -11,6 +11,7 @@ import { buildBracketLayout, schoolRoute } from "./playoff-bracket-layout";
 import { verifiedWinner } from "./playoff-bracket-advancement";
 import { applyGameState } from "./resolve-game-score-state";
 import { scoreAttributionText } from "./public-score-state";
+import { beforeShinerFreerKickoff } from "./historical-playoff-fixture";
 // Use the release-time clock for the historical preservation baseline.
 const baselineTime = new Date("2026-11-15T02:48:38-06:00");
 const games = getGames(baselineTime);
@@ -65,7 +66,7 @@ test("every unrelated canonical playoff record remains byte-equivalent", () => {
   // Later schedule and owner-confirmed orientation changes have dedicated integrity tests.
   // Keep the original PR #159 baseline intact for all historical records.
   const before = [...scheduleBefore, ...completionBefore, finalScheduleBefore, orientationBefore].find(g => g.id === id);
-  const historical = before ?? game;
+  const historical = before ?? beforeShinerFreerKickoff(game);
   assert.equal(createHash("sha256").update(JSON.stringify(historical)).digest("hex"),hash,id);
  }
 });

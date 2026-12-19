@@ -55,11 +55,11 @@ try{
    assert.equal(futureIds.length,3,slug+' remaining schedule');assert.equal(new Set(futureIds).size,3);
    await page.screenshot({path:`${evidence}/${slug}-schedule-${width}.png`,fullPage:true});results.push(`PASS ${width}px ${slug}: seven historical results, unique original routes and final-report controls closed`);
   }
-  // Each original 19-game slate now includes two December additions in All Games.
+  // Each original 19-game slate includes the three verified December additions in All Games.
   for(const [week,additions] of [
-   [7,['muenster-at-tioga','bremond-at-bartlett']],
-   [8,['muenster-at-alvord','snook-at-bremond']],
-   [9,['nocona-at-muenster','bremond-at-burton']],
+   [7,['muenster-at-tioga','bremond-at-bartlett','bloomington-at-shiner']],
+   [8,['muenster-at-alvord','snook-at-bremond','shiner-at-ganado']],
+   [9,['nocona-at-muenster','bremond-at-burton','flatonia-at-shiner']],
   ]){
    response=await page.goto(base+`/games?season=2026&week=${week}&mode=all&filter=all`);assert.equal(response.status(),200);
    const hrefs=await page.locator('a.weekly-row-link').evaluateAll(links=>links.map(a=>new URL(a.href).pathname));

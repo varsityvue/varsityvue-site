@@ -7,6 +7,8 @@ const muensterResultSource = "Muenster ISD schedule; MaxPreps and The Beard's Ro
 // The UIL record and current MaxPreps box score agree on 51–14 at Marlin.
 const bremondResultSource = "UIL 2026 state team schedule / MaxPreps";
 
+// https://www.uiltexas.org/football/state-team-mp/shiner-2026-2027-football
+const shinerResultSource = "UIL 2026 state team schedule / owner-submitted MaxPreps schedule";
 export const followedDistrictResultsPhase2: Game[] = [
   // 3A Division II District 5
   { id: "breckenridge-at-comanche-2026-week-1", season: 2026, week: 1, gameType: "regular", status: "final", homeSchoolSlug: "comanche", awaySchoolSlug: "breckenridge", homeTeam: "Comanche", awayTeam: "Breckenridge", kickoff: "2026-08-28T19:30:00-05:00", districtGame: false, homeScore: 28, awayScore: 6, score: { home: 28, away: 6, period: "Final" }, coverageStatus: "none", sourceStatus: "verified", sourceLabel: "MaxPreps" },
@@ -190,5 +192,86 @@ export const followedDistrictResultsPhase2: Game[] = [
     venue: "Bremond Tiger Stadium",
     kickoff: "2026-11-06T19:00:00-06:00", score: { home: 47, away: 36, period: "Final" },
     coverageStatus: "none", sourceStatus: "verified", sourceLabel: bremondResultSource,
+  },
+  // Shiner: ten verified regular-season finals; Week 11 was open.
+  {
+    id: "vanderbilt-industrial-at-shiner-2026-week-1", season: 2026, week: 1,
+    gameType: "regular", status: "final", districtGame: false,
+    homeSchoolSlug: "shiner", homeTeam: "Shiner", homeScore: 41,
+    awaySchoolSlug: "vanderbilt-industrial", awayTeam: "Vanderbilt Industrial", awayScore: 12,
+    kickoff: "2026-08-28T19:30:00-05:00", score: { home: 41, away: 12, period: "Final" },
+    coverageStatus: "none", sourceStatus: "verified", sourceLabel: shinerResultSource,
+  },
+  {
+    id: "shiner-at-orange-grove-2026-week-2", season: 2026, week: 2,
+    gameType: "regular", status: "final", districtGame: false,
+    homeSchoolSlug: "orange-grove", homeTeam: "Orange Grove", homeScore: 7,
+    awaySchoolSlug: "shiner", awayTeam: "Shiner", awayScore: 32,
+    kickoff: "2026-09-04T19:30:00-05:00", score: { home: 7, away: 32, period: "Final" },
+    coverageStatus: "none", sourceStatus: "verified", sourceLabel: shinerResultSource,
+  },
+  {
+    id: "shiner-at-poth-2026-week-3", season: 2026, week: 3,
+    gameType: "regular", status: "final", districtGame: false,
+    homeSchoolSlug: "poth", homeTeam: "Poth", homeScore: 7,
+    awaySchoolSlug: "shiner", awayTeam: "Shiner", awayScore: 14,
+    kickoff: "2026-09-11T19:30:00-05:00", score: { home: 7, away: 14, period: "Final" },
+    coverageStatus: "none", sourceStatus: "verified", sourceLabel: shinerResultSource,
+  },
+  {
+    id: "boling-at-shiner-2026-week-4", season: 2026, week: 4,
+    gameType: "regular", status: "final", districtGame: false,
+    homeSchoolSlug: "shiner", homeTeam: "Shiner", homeScore: 28,
+    awaySchoolSlug: "boling", awayTeam: "Boling", awayScore: 14,
+    kickoff: "2026-09-18T19:30:00-05:00", score: { home: 28, away: 14, period: "Final" },
+    coverageStatus: "none", sourceStatus: "verified", sourceLabel: shinerResultSource,
+  },
+  {
+    id: "danbury-at-shiner-2026-week-5", season: 2026, week: 5,
+    gameType: "district", status: "final", districtGame: true,
+    homeSchoolSlug: "shiner", homeTeam: "Shiner", homeScore: 60,
+    awaySchoolSlug: "danbury", awayTeam: "Danbury", awayScore: 0,
+    kickoff: "2026-09-25T19:00:00-05:00", score: { home: 60, away: 0, period: "Final" },
+    coverageStatus: "none", sourceStatus: "verified", sourceLabel: shinerResultSource,
+  },
+  {
+    id: "shiner-at-weimar-2026-week-6", season: 2026, week: 6,
+    gameType: "district", status: "final", districtGame: true,
+    homeSchoolSlug: "weimar", homeTeam: "Weimar", homeScore: 0,
+    awaySchoolSlug: "shiner", awayTeam: "Shiner", awayScore: 62,
+    kickoff: "2026-10-02T19:00:00-05:00", score: { home: 0, away: 62, period: "Final" },
+    coverageStatus: "none", sourceStatus: "verified", sourceLabel: shinerResultSource,
+  },
+  {
+    id: "bloomington-at-shiner-2026-week-7", season: 2026, week: 7,
+    gameType: "district", status: "final", districtGame: true,
+    homeSchoolSlug: "shiner", homeTeam: "Shiner", homeScore: 43,
+    awaySchoolSlug: "bloomington", awayTeam: "Bloomington", awayScore: 3,
+    kickoff: "2026-10-09T19:00:00-05:00", score: { home: 43, away: 3, period: "Final" },
+    coverageStatus: "none", sourceStatus: "verified", sourceLabel: shinerResultSource,
+  },
+  {
+    id: "shiner-at-ganado-2026-week-8", season: 2026, week: 8,
+    gameType: "district", status: "final", districtGame: true,
+    homeSchoolSlug: "ganado", homeTeam: "Ganado", homeScore: 23,
+    awaySchoolSlug: "shiner", awayTeam: "Shiner", awayScore: 41,
+    kickoff: "2026-10-16T19:30:00-05:00", score: { home: 23, away: 41, period: "Final" },
+    coverageStatus: "none", sourceStatus: "verified", sourceLabel: shinerResultSource,
+  },
+  {
+    id: "flatonia-at-shiner-2026-week-9", season: 2026, week: 9,
+    gameType: "district", status: "final", districtGame: true,
+    homeSchoolSlug: "shiner", homeTeam: "Shiner", homeScore: 54,
+    awaySchoolSlug: "flatonia", awayTeam: "Flatonia", awayScore: 0,
+    kickoff: "2026-10-23T19:30:00-05:00", score: { home: 54, away: 0, period: "Final" },
+    coverageStatus: "none", sourceStatus: "verified", sourceLabel: shinerResultSource,
+  },
+  {
+    id: "shiner-at-kenedy-2026-week-10", season: 2026, week: 10,
+    gameType: "district", status: "final", districtGame: true,
+    homeSchoolSlug: "kenedy", homeTeam: "Kenedy", homeScore: 19,
+    awaySchoolSlug: "shiner", awayTeam: "Shiner", awayScore: 56,
+    kickoff: "2026-10-30T19:30:00-05:00", score: { home: 19, away: 56, period: "Final" },
+    coverageStatus: "none", sourceStatus: "verified", sourceLabel: shinerResultSource,
   },
 ];

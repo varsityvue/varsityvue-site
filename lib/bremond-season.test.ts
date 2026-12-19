@@ -62,7 +62,7 @@ test("all 15 results count once on the hub with the verified playoff feed", () =
 
 test("December additions stay separate from the historical pilot and scoring catalogs", () => {
   const additions = getGames(beforeFinal).filter(game => december2026BackfillIds.has(game.id));
-  assert.equal(additions.length, 18);
+  assert.equal(additions.length, 28);
   assert.deepEqual(additions.filter(g => [g.homeSchoolSlug, g.awaySchoolSlug].includes("bremond")).map(g => g.id).sort(),
     bremond.slice(1, 10).map(g => g.id).sort());
   const muenster = additions.filter(g => g.homeSchoolSlug === "muenster" || g.awaySchoolSlug === "muenster");
