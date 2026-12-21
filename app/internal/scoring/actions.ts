@@ -7,6 +7,7 @@ import { isScoreConflict } from "@/lib/score-conflict";
 import { getGameById } from "@/lib/games";
 import { requireActiveMember } from "@/lib/member-access";
 import { normalizeLivePeriod, livePeriodClock } from "@/lib/live-period";
+import { parseClockIntent, type ClockIntent } from "@/lib/score-clock";
 
 function value(form: FormData, key: string) { return String(form.get(key) ?? "").trim(); }
 
@@ -39,7 +40,11 @@ export async function submitOperationalScore(form: FormData) {
   // The FINAL button is only rendered after the separate client-side review step.
   // The server also requires a distinct confirmation field, independent of the live action.
   if (intent === "final" && value(form, "confirm_final") !== "yes") redirect(`${base}&error=1`);
-  const { error } = await supabase.rpc("submit_trusted_score_update", {
+  let clockIntent: ClockIntent | null;
+  try { clockIntent = parseClockIntent(form); }
+  catch { redirect(`${base}&error=1`); }
+  if (intent === "final" && clockIntent !== null) clockIntent = "clear";
+  const { error } = await supabase.rpc(clockIntent === null ? "submit_trusted_score_update" : "submit_trusted_score_update_clock_v2", {
     p_game_id: gameId,
     p_home_score: home,
     p_away_score: away,
@@ -50,6 +55,7 @@ export async function submitOperationalScore(form: FormData) {
     p_expected_state_updated_at: absent ? null : expected,
     p_expected_state_revision: absent ? null : revision,
     p_expected_state_absent: absent,
+    ...(clockIntent === null ? {} : { p_clock_intent: clockIntent }),
   }).retry(false);
   if (error) redirect(`${base}&${isScoreConflict(error) ? "stale" : "error"}=1`);
   for (const path of ["/playoffs", `/schools/${game.awaySchoolSlug}/schedule`, `/schools/${game.homeSchoolSlug}/schedule`, "/", "/scores", "/scoreboard", "/games", `/games/${gameId}`, "/internal/scoring", "/internal/score-review", "/pickem", `/schools/${game.awaySchoolSlug}`, `/schools/${game.homeSchoolSlug}`]) {
