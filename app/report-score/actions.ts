@@ -15,6 +15,7 @@ import { requireActiveMember } from "@/lib/member-access";
 import { parseScoreInput } from "@/lib/score-input";
 import { getSchoolBySlug } from "@/lib/schools";
 import { normalizeLivePeriod, livePeriodClock } from "@/lib/live-period";
+import { parseClockIntent, type ClockIntent } from "@/lib/score-clock";
 
 function text(formData: FormData, key: string) {
   return String(formData.get(key) ?? "").trim();
@@ -167,9 +168,12 @@ export async function submitAssignedLiveScore(formData: FormData) {
   const { supabase } = await requireActiveMember({ loginPath: "/login?next=%2Freport-score" });
   const gameId = text(formData, "game_id");
   let payload: ReturnType<typeof assignedLivePayload>;
-  try { payload = assignedLivePayload(formData); }
+  let clockIntent: ClockIntent | null;
+  try { payload = assignedLivePayload(formData); clockIntent = parseClockIntent(formData); }
   catch (error) { reportRedirect(gameId, error instanceof Error ? error.message : "Check the LIVE update."); }
-  const { error } = await supabase.rpc("submit_assigned_scorekeeper_update", payload).retry(false);
+  const { error } = await supabase.rpc(clockIntent === null ? "submit_assigned_scorekeeper_update" : "submit_assigned_scorekeeper_update_clock_v2", {
+    ...payload, ...(clockIntent === null ? {} : { p_clock_intent: clockIntent }),
+  }).retry(false);
   if (error) reportRedirect(gameId, assignedLiveError(error));
   revalidatePath("/scoreboard");
   revalidatePath("/games");
