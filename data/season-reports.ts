@@ -21,13 +21,12 @@ export type SeasonPlayer = {
 export const closeout2026 = {
   "de-leon": [13, "Mason"], stamford: [12, "Windthorst"], albany: [11, "Crawford"],
   comanche: [10, "Hamilton"], goldthwaite: [13, "Santo"], cisco: [13, "Muenster"],
+  stephenville: [16, "Lindale"],
 } as const;
 
-// A reviewed snapshot is not a completed season. Replace this checkpoint with the
-// verified 16-game final report after Lindale; never add the final twice.
-export const checkpoints2026 = {
-  stephenville: [15, "Davenport", "2026-12-12"],
-} as const;
+// All reviewed 2026 school reports are now final. Do not accept the superseded
+// Stephenville December 12 checkpoint as another report.
+export const checkpoints2026: Partial<Record<keyof typeof closeout2026, readonly [number, string, string]>> = {};
 
 export type SeasonReport = {
   season: 2026;
@@ -983,28 +982,27 @@ export const seasonReports: readonly SeasonReport[] = [
   {
     "schoolSlug": "stephenville",
     "season": 2026,
-    "teamGames": 15,
-    "through": "Davenport",
-    "checkpointDate": "2026-12-12",
+    "teamGames": 16,
+    "through": "Lindale",
     "includesPostseason": true,
-    "source": "Owner-supplied December 14, 2026 MaxPreps season report, Assignment 004 (through December 12 Davenport semifinal); 22 reviewed offensive lines. Owner authorized pre-championship checkpoint December 17. Preserve 206 completions vs 205 receptions and all seven original game logs. Source: https://www.maxpreps.com/tx/stephenville/stephenville-yellowjackets/football/stats/. Replace with verified cumulative report through Lindale.",
+    "source": "Owner-supplied December 21, 2026 MaxPreps final season report (five screenshots; Assignment 004), through the December 19 Lindale state championship. 22 reviewed offensive lines; team 16–0. Replace the December 12 Davenport checkpoint, preserve 220 completions vs 219 receptions and all seven original individual game logs. Source: https://www.maxpreps.com/tx/stephenville/stephenville-yellowjackets/football/stats/.",
     "players": [
       {
         "playerId": "stephenville-trot-jordan-2026",
         "player": "Trot Jordan",
         "passing": {
-          "gamesPlayed": 15,
-          "completions": 198,
-          "attempts": 288,
-          "yards": 3806,
-          "touchdowns": 46,
+          "gamesPlayed": 16,
+          "completions": 212,
+          "attempts": 308,
+          "yards": 4058,
+          "touchdowns": 48,
           "interceptions": 7
         },
         "rushing": {
-          "gamesPlayed": 15,
-          "attempts": 83,
-          "yards": 790,
-          "touchdowns": 16
+          "gamesPlayed": 16,
+          "attempts": 94,
+          "yards": 867,
+          "touchdowns": 17
         }
       },
       {
@@ -1029,15 +1027,15 @@ export const seasonReports: readonly SeasonReport[] = [
         "playerId": "stephenville-zyler-mcclendon-2026",
         "player": "Zyler McClendon",
         "rushing": {
-          "gamesPlayed": 10,
-          "attempts": 172,
-          "yards": 1281,
-          "touchdowns": 16
+          "gamesPlayed": 11,
+          "attempts": 190,
+          "yards": 1367,
+          "touchdowns": 18
         },
         "receiving": {
-          "gamesPlayed": 10,
-          "receptions": 9,
-          "yards": 83,
+          "gamesPlayed": 11,
+          "receptions": 12,
+          "yards": 127,
           "touchdowns": 0
         }
       },
@@ -1061,9 +1059,9 @@ export const seasonReports: readonly SeasonReport[] = [
         "playerId": "stephenville-karson-bernal-2026",
         "player": "Karson Bernal",
         "rushing": {
-          "gamesPlayed": 15,
-          "attempts": 36,
-          "yards": 183,
+          "gamesPlayed": 16,
+          "attempts": 40,
+          "yards": 193,
           "touchdowns": 1
         }
       },
@@ -1087,9 +1085,9 @@ export const seasonReports: readonly SeasonReport[] = [
         "playerId": "stephenville-carter-vanzandt-2026",
         "player": "Carter VanZandt",
         "rushing": {
-          "gamesPlayed": 15,
-          "attempts": 11,
-          "yards": 46,
+          "gamesPlayed": 16,
+          "attempts": 14,
+          "yards": 60,
           "touchdowns": 4
         }
       },
@@ -1097,16 +1095,16 @@ export const seasonReports: readonly SeasonReport[] = [
         "playerId": "stephenville-caden-monk-2026",
         "player": "Caden Monk",
         "rushing": {
-          "gamesPlayed": 15,
+          "gamesPlayed": 16,
           "attempts": 2,
           "yards": 17,
           "touchdowns": 0
         },
         "receiving": {
-          "gamesPlayed": 15,
-          "receptions": 87,
-          "yards": 1638,
-          "touchdowns": 16
+          "gamesPlayed": 16,
+          "receptions": 91,
+          "yards": 1705,
+          "touchdowns": 17
         }
       },
       {
@@ -1135,19 +1133,19 @@ export const seasonReports: readonly SeasonReport[] = [
         "playerId": "stephenville-adan-jergins-2026",
         "player": "Adan Jergins",
         "receiving": {
-          "gamesPlayed": 15,
-          "receptions": 51,
-          "yards": 1343,
-          "touchdowns": 22
+          "gamesPlayed": 16,
+          "receptions": 56,
+          "yards": 1465,
+          "touchdowns": 23
         }
       },
       {
         "playerId": "stephenville-pecos-tally-2026",
         "player": "Pecos Tally",
         "receiving": {
-          "gamesPlayed": 11,
-          "receptions": 23,
-          "yards": 390,
+          "gamesPlayed": 12,
+          "receptions": 24,
+          "yards": 398,
           "touchdowns": 3
         }
       },
@@ -1175,9 +1173,9 @@ export const seasonReports: readonly SeasonReport[] = [
         "playerId": "stephenville-hudson-devivo-2026",
         "player": "Hudson Devivo",
         "receiving": {
-          "gamesPlayed": 3,
-          "receptions": 4,
-          "yards": 44,
+          "gamesPlayed": 4,
+          "receptions": 5,
+          "yards": 55,
           "touchdowns": 2
         }
       },

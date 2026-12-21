@@ -7,7 +7,6 @@ import { notFound } from "next/navigation";
 import { getDistrictBySlug } from "@/lib/districts";
 import { gameStats as allGameStats } from "@/lib/all-game-stats";
 import { getPassingLeaders, getPlayerSeasonStats, getReceivingLeaders, getRushingLeaders } from "@/lib/player-stats";
-import { getPlayerProfile } from "@/lib/player-profiles";
 import { getSchoolBySlug } from "@/lib/schools";
 import { formatTouchdownCount } from "@/lib/stat-values";
 import { isDefinitiveRanking } from "@/lib/stat-completeness";
@@ -103,7 +102,8 @@ export default async function DistrictStatsPage({ params }: Props) {
 function SummaryStat({ value, label }: { value: string; label: string }) {
   return <div className="rounded-xl border border-white/10 bg-black/30 px-3 py-3 sm:rounded-2xl sm:px-4 sm:py-4"><p className="text-xl font-black text-white sm:text-2xl">{value}</p><p className="mt-1 text-[8px] font-black uppercase tracking-[0.12em] text-white/35 sm:text-[10px] sm:tracking-[0.16em]">{label}</p></div>;
 }
-function playerLink(playerId: string, player: string) { const profile = getPlayerProfile(playerId, SEASON); return profile ? <Link href={`/players/${playerId}`} className="font-black text-white transition hover:text-white/70">{player}</Link> : <span className="font-black text-white">{player}</span>; }
+// These 2026 rows come from getPlayerSeasonStats; the player route resolves the canonical statistical identity.
+function playerLink(playerId: string, player: string) { return <Link href={`/players/${playerId}`} className="font-black text-white transition hover:text-white/70">{player}</Link>; }
 function schoolLink(schoolSlug: string) { const school = getSchoolBySlug(schoolSlug); return school ? <Link href={`/schools/${schoolSlug}`} className="font-black text-white/75 transition hover:text-white">{school.name}</Link> : <span className="font-black text-white/75">{schoolSlug}</span>; }
 
 function MobileRow({ row, headers, rowIndex }: { row: (string | number | ReactNode)[]; headers: string[]; rowIndex: number }) {
