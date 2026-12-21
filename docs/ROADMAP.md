@@ -49,6 +49,15 @@ PR #98 Team Feed targeting is built but BLOCKED: no diagnostics, merge or migrat
 - **Web push pilot — CONDITIONAL / DEFERRED.** Outcome: useful opted-in alerts. Why then: only demonstrated demand justifies infrastructure. Dependency: channel consent, device management and delivery reliability. Acceptance: reviewed narrow pilot with adoption/revocation measurement. Horizon: evidence before new operating burden; no active implementation commitment.
 - **Deeper statistics ingestion.** Outcome: reusable sourced rosters/stats, never gaps as zero. Why then: season source-quality evidence. Dependency: [existing workflow](STAT_INGESTION.md), stable identity/provenance. Acceptance: separately scoped design and reconciliation. Horizon: avoid a large current-season rewrite.
 
+
+### December 2026 owner direction — Legacy and broadcaster-neutral growth
+
+- Make Legacy a primary offseason initiative, not a secondary feature. Preserve the 2026 season and stable game identities before changing defaults. Begin with De Leon and Cisco; expand to Goldthwaite, Albany and Stephenville when evidence and research capacity support it.
+- Build independently sourced season results, championships, playoff history, honors, coaching records and rivalries. Retain claim-level provenance, verification status, revision history and display permission. Moderate community contributions; never copy proprietary databases wholesale or silently fill gaps.
+- Maintain broadcaster-neutral Game Centers as the in-season fan entry point: verified outbound video/audio links, clear access labels, free options when verified, sharing and measured engagement. Preserve team styling and scoring safeguards. UIL rights intelligence and limited broadcast automation support this strategy; broader automation and design releases remain approval-gated.
+- Proposed sequence: December season preservation inventory; January archive architecture and verification; February two-school pilot; subsequent expansion conditional on quality, workload and repeat usage. No new infrastructure or production migration authorized by this documentation.
+- Measure archive completeness by school/season/source, corrections, repeat visits and contribution review burden. Prefer deep local coverage over shallow statewide expansion. Legacy must remain useful even if third-party broadcast access changes.
+
 ## DEFERRED / ARCHITECTURAL
 
 Web push infrastructure beyond a demand-gated pilot; broad community/fan uploads; video hosting; comments/reactions/algorithmic ranking; rewards/redemption and merchandise; native apps; broad statewide expansion; deep archive/search infrastructure. Resume only with demonstrated value, workload/cost evidence, reliable data and new owner scope approval. PWA installation education is not an immediate infrastructure priority. Conditional Team Feed Phase 2 is not the default next task.
