@@ -1,5 +1,5 @@
-const fallbackUrl = "https://outsnqcwrqfllusnljtv.supabase.co";
-const fallbackPublishableKey = "sb_publishable_o3Sdj_cZJnwRnvbmDmOG8g_2ZArWJ1r";
+const fallbackUrl = "https://assignment004-preview.invalid";
+const fallbackPublishableKey = "sb_publishable_assignment004_preview_fixture";
 
 export function getSupabaseConfig() {
   return {
