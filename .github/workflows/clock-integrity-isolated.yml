@@ -1,7 +1,15 @@
 name: Clock integrity isolated verification
 on:
-  push:
-    branches: [codex/clock-integrity-v2-isolated]
+  pull_request:
+    paths:
+      - 'app/internal/scoring/**'
+      - 'app/internal/score-review/correct/**'
+      - 'app/report-score/**'
+      - 'lib/score-clock*'
+      - 'supabase/migrations/*clock_integrity_v2.sql'
+      - 'supabase/tests/clock_integrity_v2.sql'
+      - 'scripts/test-clock-integrity-*.mjs'
+      - '.github/workflows/clock-integrity-isolated.yml'
 permissions:
   contents: read
 jobs:
@@ -25,17 +33,13 @@ jobs:
       - uses: supabase/setup-cli@v2
         with:
           version: 2.119.0
-      - name: Generate the candidate migration through the pinned CLI
+      - name: Verify the committed CLI-generated migration
         run: |
           set -euo pipefail
           supabase init
-          supabase migration new --help
-          supabase migration new clock_integrity_v2
           files=(supabase/migrations/*_clock_integrity_v2.sql)
           test "${#files[@]}" -eq 1
           test -f "${files[0]}"
-          cp supabase/tests/clock_integrity_v2_draft.sql "${files[0]}"
-          cmp supabase/tests/clock_integrity_v2_draft.sql "${files[0]}"
           mkdir -p clock-ci-evidence
           cp "${files[0]}" clock-ci-evidence/
           sha256sum "${files[0]}" | tee clock-ci-evidence/migration-sha256.txt

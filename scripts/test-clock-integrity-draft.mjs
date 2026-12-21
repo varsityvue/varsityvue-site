@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 const migrationRoot = new URL("../supabase/migrations/", import.meta.url);
-const migrations = readdirSync(migrationRoot).filter(f=>f.endsWith(".sql")).sort().map(f=>readFileSync(new URL(f,migrationRoot),"utf8"));
+const migrations = readdirSync(migrationRoot).filter(f=>f.endsWith(".sql")&&!f.endsWith("_clock_integrity_v2.sql")).sort().map(f=>readFileSync(new URL(f,migrationRoot),"utf8"));
 function definition(name) {
   const escaped=name.replaceAll(".","\\.");
   const re=new RegExp("create (?:or replace )?function "+escaped+"\\([^;]*?\\bas\\s+(\\$\\w*\\$)[\\s\\S]*?\\1\\s*;","gi");
@@ -11,7 +11,9 @@ function definition(name) {
   assert.ok(matches.length,name);
   return matches.at(-1)[0];
 }
-const draft=readFileSync(new URL("../supabase/tests/clock_integrity_v2_draft.sql",import.meta.url),"utf8");
+const candidateFiles=readdirSync(migrationRoot).filter(f=>f.endsWith("_clock_integrity_v2.sql"));
+assert.equal(candidateFiles.length,1,"Exactly one clock-integrity migration is required");
+const draft=readFileSync(new URL(candidateFiles[0],migrationRoot),"utf8");
 const seed=`insert into public.game_state(game_id,status,home_score,away_score,period,clock,verified,updated_at,score_revision,outcome_revision,away_school_slug,home_school_slug)
 values('fixture','live',14,21,'2nd','04:00',true,'2026-10-16T23:59:00Z',7,2,'away','home')`;
 const actor="00000000-0000-4000-8000-000000000001";
