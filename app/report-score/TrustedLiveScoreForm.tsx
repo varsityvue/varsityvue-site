@@ -1,5 +1,7 @@
 "use client";
 
+import { scoreClockValue, scoreClockIntent } from "@/lib/score-clock";
+
 import { gameOpponentPrefix } from "@/lib/game-site-presentation";
 
 import { LIVE_PERIODS, normalizeLivePeriod } from "@/lib/live-period";
@@ -21,11 +23,16 @@ function LiveForm({ game }: { game: TrustedLiveGame }) {
   const [away, setAway] = useState(String(game.awayScore));
   const [home, setHome] = useState(String(game.homeScore));
   const [period, setPeriod] = useState(game.period ?? "");
-  const [clock, setClock] = useState(game.clock ?? "");
+  const [clockDraft, setClock] = useState<string | null>(null);
+  const clock = scoreClockValue(
+    { away: game.awayScore, home: game.homeScore, clock: game.clock, period: game.period },
+    away, home, clockDraft, period,
+  );
   const halftime = normalizeLivePeriod(period) === "Halftime";
   const [confirmed, setConfirmed] = useState(false);
   const decreased = Number(away) < game.awayScore || Number(home) < game.homeScore;
   return <form action={submitAssignedLiveScore} className="mt-4 space-y-4">
+    <input type="hidden" name="clock_intent" value={scoreClockIntent(clockDraft, period)} />
     <input type="hidden" name="game_id" value={game.id} />
     <input type="hidden" name="expected_state_updated_at" value={game.updatedAt} />
     <input type="hidden" name="expected_state_revision" value={game.scoreRevision} />
@@ -35,8 +42,11 @@ function LiveForm({ game }: { game: TrustedLiveGame }) {
       <label className="min-w-0 text-sm">{game.homeName}{game.designatedSidesConfirmed !== false && " (home)"}<input required name="home_score" type="number" min="0" max="150" value={home} onChange={(e) => { setHome(e.target.value); setConfirmed(false); }} className="mt-1 w-full rounded-lg border border-white/20 bg-black/30 p-3" /></label>
       <label className="text-sm">Quarter / period<input name="period" list="trusted-live-periods" value={period} onChange={(e) => { setPeriod(e.target.value); if (normalizeLivePeriod(e.target.value) === "Halftime") setClock(""); }} placeholder="1st, 2nd, Halftime, 3rd, 4th, OT…" maxLength={30} className="mt-1 w-full rounded-lg border border-white/20 bg-black/30 p-3" /></label>
       <datalist id="trusted-live-periods">{LIVE_PERIODS.map((value) => <option key={value} value={value} />)}</datalist>
-      <label className="text-sm">Clock<input name="clock" disabled={halftime} value={clock} onChange={(e) => setClock(e.target.value)} placeholder={halftime ? "No clock at halftime" : "12:00"} pattern="((0?[0-9]|1[0-4]):[0-5][0-9]|15:00)" className="mt-1 w-full rounded-lg border border-white/20 bg-black/30 p-3" /><span className="text-xs text-white/60">Optional; 0:00 through 15:00.</span></label>
+      <label className="text-sm">Clock<input name="clock" disabled={halftime} value={clock} onChange={(e) => setClock(e.target.value)} placeholder={halftime ? "No clock at halftime" : "Optional"} pattern="((0?[0-9]|1[0-4]):[0-5][0-9]|15:00)" className="mt-1 w-full rounded-lg border border-white/20 bg-black/30 p-3" /><span className="text-xs text-white/60">Optional, 0:00 through 15:00.</span></label>
     </div>
+    {game.clock && clockDraft === null && !clock && !halftime && (
+      <p className="text-xs text-white/70">Score or period changed. Leave the clock blank if unknown. To confirm the same time, re-enter {game.clock}.</p>
+    )}
     {decreased ? <label className="flex items-start gap-3 rounded-xl border border-amber-300/30 bg-amber-300/10 p-3 text-sm text-amber-100"><input required type="checkbox" name="confirm_score_decrease" checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} className="mt-1" />I confirm that a score is being reduced from the current LIVE score shown above.</label> : null}
     <PublishButton confirmationRequired={decreased && !confirmed} />
     <p className="text-xs leading-5 text-white/60">LIVE only. Submit a pending FINAL report below when the game ends; a moderator or administrator publishes FINAL.</p>

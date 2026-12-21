@@ -8,5 +8,10 @@
       "path": "/api/cron/product-emails",
       "schedule": "*/5 * * * *"
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "codex/clock-integrity-v2-isolated": false
+    }
+  }
 }

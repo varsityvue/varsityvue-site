@@ -1,5 +1,7 @@
 "use client";
 
+import { scoreClockValue, scoreClockIntent } from "@/lib/score-clock";
+
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -46,7 +48,11 @@ function LiveEditor({ game, week, receipt, stale, error, now, onChoose }: { game
   const [away, setAway] = useState(String(game.awayScore ?? 0));
   const [home, setHome] = useState(String(game.homeScore ?? 0));
   const [period, setPeriod] = useState(game.period ?? "");
-  const [clock, setClock] = useState(game.clock ?? "");
+  const [clockDraft, setClock] = useState<string | null>(null);
+  const clock = scoreClockValue(
+    { away: game.awayScore, home: game.homeScore, clock: game.clock, period: game.period },
+    away, home, clockDraft, period,
+  );
   const [finalReview, setFinalReview] = useState(false);
   const input = "w-full rounded-xl border border-white/20 bg-black/50 px-3 py-3 text-lg font-bold tabular-nums outline-none focus:border-[var(--vv-accent)]";
   return <section className="rounded-2xl border border-white/15 bg-white/[0.045] p-4 sm:p-5" aria-label="Selected game">
@@ -67,7 +73,8 @@ function LiveEditor({ game, week, receipt, stale, error, now, onChoose }: { game
       {game.identityMissing && <p className="mt-2 text-xs font-bold text-amber-100">This historical FINAL lacks canonical school identity. The correction workflow will block a save until the separately reviewed reconciliation is complete.</p>}
       {game.verified && <Link href={`/internal/score-review/correct?game=${encodeURIComponent(game.id)}`} className="mt-3 inline-flex rounded-xl bg-amber-300 px-4 py-3 text-sm font-black text-black">Correct Score</Link>}
     </div> : ["postponed", "cancelled"].includes(game.status) ? <p className="mt-5 text-sm text-white/60">Use Score Review for schedule or availability changes.</p> : <form action={submitOperationalScore} className="mt-5 space-y-4">
-      <input type="hidden" name="game_id" value={game.id} /><input type="hidden" name="week" value={week} />
+      <input type="hidden" name="clock_intent" value={scoreClockIntent(clockDraft, period)} />
+    <input type="hidden" name="game_id" value={game.id} /><input type="hidden" name="week" value={week} />
       <input type="hidden" name="expected_updated_at" value={game.updatedAt ?? ""} />
       <input type="hidden" name="expected_revision" value={game.scoreRevision ?? ""} />
       <input type="hidden" name="expected_absent" value={String(!game.hasState)} />
@@ -78,8 +85,11 @@ function LiveEditor({ game, week, receipt, stale, error, now, onChoose }: { game
       </div>
       <div className="grid grid-cols-2 gap-3">
         <label className="text-xs font-bold">Period<select name="period" value={period} onChange={(event) => { setPeriod(event.target.value); if (event.target.value === "Halftime") setClock(""); setFinalReview(false); }} className="mt-1 w-full rounded-xl border border-white/20 bg-black/50 px-3 py-3 text-base"><option value="">Unknown</option>{["1st", "2nd", "Halftime", "3rd", "4th", "OT", "OT2", "OT3", "OT4"].map((value) => <option key={value}>{value}</option>)}</select></label>
-        <label className="text-xs font-bold">Clock<input name="clock" disabled={period === "Halftime"} maxLength={30} placeholder="4:21" value={clock} onChange={(event) => { setClock(event.target.value); setFinalReview(false); }} className="mt-1 w-full rounded-xl border border-white/20 bg-black/50 px-3 py-3 text-base" /></label>
+        <label className="text-xs font-bold">Clock<input name="clock" disabled={period === "Halftime"} maxLength={30} placeholder="Optional" value={clock} onChange={(event) => { setClock(event.target.value); setFinalReview(false); }} className="mt-1 w-full rounded-xl border border-white/20 bg-black/50 px-3 py-3 text-base" /></label>
       </div>
+      {game.clock && clockDraft === null && !clock && period !== "Halftime" && (
+        <p className="text-xs text-white/70">Score or period changed. Leave the clock blank if unknown. To confirm the same time, re-enter {game.clock}.</p>
+      )}
       <label className="block text-xs font-bold">Source note (optional)<input name="source_note" maxLength={1000} placeholder="At game, broadcast, school source…" className="mt-1 w-full rounded-xl border border-white/20 bg-black/50 px-3 py-3 text-base" /></label>
       {finalReview ? <div className="rounded-xl border border-amber-300/35 bg-amber-300/10 p-4">
         <p className="text-xs font-black uppercase tracking-widest text-amber-100">Confirm FINAL</p>

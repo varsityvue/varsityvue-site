@@ -1,5 +1,7 @@
 "use server";
 
+import { livePeriodClock } from "@/lib/live-period";
+import { parseClockIntent, type ClockIntent } from "@/lib/score-clock";
 import { isBusinessConflict } from "@/lib/business-conflict";
 
 import { revalidatePath } from "next/cache";
@@ -30,16 +32,21 @@ export async function correctScore(formData: FormData) {
       value("confirmed") !== "yes") {
     redirect(`${path}&message=${encodeURIComponent("Check the score and explicitly confirm the correction.")}`);
   }
-  const { error } = await supabase.rpc("correct_game_score", {
+  let clockIntent: ClockIntent | null;
+  try { clockIntent = parseClockIntent(formData); }
+  catch { redirect(`${path}&message=${encodeURIComponent("Invalid clock confirmation. Reopen the editor.")}`); }
+  if (status !== "live" && clockIntent !== null) clockIntent = "clear";
+  const { error } = await supabase.rpc(clockIntent === null ? "correct_game_score" : "correct_game_score_clock_v2", {
     p_game_id: gameId,
     p_expected_updated_at: value("expected_updated_at"),
     p_expected_outcome_revision: revision,
     p_status: status,
     p_away_score: away,
     p_home_score: home,
-    p_period: value("period"),
-    p_clock: value("clock"),
+    p_period: status === "live" ? value("period") || null : null,
+    p_clock: status === "live" ? livePeriodClock(value("period"), value("clock")) : null,
     p_reason: reason,
+    ...(clockIntent === null ? {} : { p_clock_intent: clockIntent }),
   }).retry(false);
   if (error) {
     const message = isBusinessConflict(error) ? "The game changed after you opened the editor. Refresh and review the current score." : error.message;
